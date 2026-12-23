@@ -45,8 +45,8 @@ Open the root folder in VS Code and press `F5` to launch the Extension Developme
 
 # Roadmap
 - [x] **v0.4.2:** Cargo Workspace architecture, full localization, homoglyph detection, and stability fixes.
-- [ ] **v0.5.0:** CLI compiler— Convert YTL to JSON/YAML
-- [ ] **v0.6.0:** N/A.
+- [ ] **v0.5:** CLI compiler— Convert YTL to JSON/YAML
+- [ ] **v0.6:** CLI compiler— Convert YTL to TOML / Lua tables.
 - [ ] **v0.7.0:** N/A.
 
 # License
