@@ -1,0 +1,79 @@
+# YTL v0.4 format stress fixture.
+# This file intentionally exercises every construct understood by the lexer,
+# CST parser and validator. It must stay syntactically valid and must not
+// produce ERROR diagnostics.
+Include "ytl://base_stats.ytl"
+
+/* Block comment with YTL-looking noise:
+   Server{Parent}: [::1]:8080 http://127.0.0.1/ y'[a-z]+'
+   Braces { } brackets [ ] parens ( ) must be ignored inside comments. */
+
+Version "0.4.0"
+
+Server{NetworkNode, Metrics}:
+    Const MaxPlayers 64
+    host "example.com"
+    ip 192.168.1.10
+    subnet 192.168.1.0/24
+    gateway 192.168.1.1
+    bind > ipv4 10.20.30.40
+    dns > ipv6 2001:db8::53
+    listen [::1]:8080
+    mac > mac 00:1A:2B:3C:4D:5E
+    request_id > uuid 550e8400-e29b-41d4-a716-446655440000
+    port > port 8080
+    endpoint > url https://example.com/api/v1?q=ytl&lang=en#fragment
+    contact > email ops@example.com
+    pattern y'^[a-zA-Z0-9_-]+$'
+    damage 13~30
+    drop_chance 50% 1~5
+    position (10, 5, 2)
+    color (255, 0, 0, 255)
+    flags [@true, @false, @true]
+    env $DB_HOST
+    config_path C:\YTL\configs\server.ytl
+    unix_path /usr/local/share/ytl/base.ytl
+    empty ""
+    zero 0
+    max_u32 4294967295
+    hex_color 0xDEADBEEF
+    ttl 300 // trailing line comment
+    quoted_hash "#not-a-comment"
+    quoted_slashes "value // still not a comment"
+    escaped "C:\\YTL\\configs\\server.ytl\n\tliteral\\backslash"
+    unicode_text "Привет, 世界 — YTL ⚙ ⚔"
+    long_text "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    long_url > url https://example.com/a/very/long/path/with/many/segments/and/query?alpha=1&beta=2&gamma=3&delta=4&epsilon=5&zeta=6&eta=7&theta=8
+
+    Realm "prod":
+        host "prod.example.com"
+        port > port 443
+        feature_flags [alpha, beta, gamma]
+        ttl 60
+
+    nested:
+        level2:
+            level3:
+                level4:
+                    level5:
+                        note "deeply nested value survives indentation"
+
+Warrior{Character}:
+    health 100
+    damage 13~30
+    tags [fire, melee, boss]
+
+Boss{Warrior, Character}:
+    health 500
+    phase 1
+    immune fire
+
+Goblin, Bat:
+    health 25
+    damage 1~5
+
+Slime, Ooze{Character}:
+    viscosity 0.75
+    split 2~4
+
+# Final comment after all blocks.

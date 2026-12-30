@@ -1,0 +1,38 @@
+﻿# Malformed YTL fixture: syntax and values are intentionally broken.
+# The lexer/parser/validator must return diagnostics and never panic.
+Include "unterminated
+Broken{MissingParent:
+    unclosed_bracket [1, 2, 3
+    unclosed_paren (10, 5, 2
+    unclosed_brace {
+    bad_ipv4 999.999.999.999
+    bad_ipv6 fd00::zzzz
+    typed_ipv4 > ipv4 999.999.999.999
+    typed_ipv6 > ipv6 zzzz::
+    typed_port > port 99999
+    typed_mac > mac GG:GG:GG:GG:GG:GG
+    typed_uuid > uuid not-a-uuid
+    typed_url > url http://[::1
+    regex y'[a-z
+    unknown_type > mystery value
+    missing_value >
+    bad_range 30~13
+    stray ] ) }
+    broken_string "never closed
+    nul_like \0
+    duplicate 1
+    duplicate 2
+
+Realm "orphan":
+    should_be_inside_block 1
+
+Dup:
+    value 1
+
+Dup:
+    value 2
+
+: leading_colon
+    orphan_indent 1
+
+	tab_indented	field	value

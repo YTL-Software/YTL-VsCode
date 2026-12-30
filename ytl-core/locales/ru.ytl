@@ -1,151 +1,951 @@
 # Russian localization for YTL LSP
 ErrorMessages:
+    # bracket, paren, brace
+    syntax_unclosed_bracket "YTL: незакрытая скобка '['"
+    syntax_unclosed_bracket_msg "Открывающая квадратная скобка '[' не имеет закрывающей пары ']'."
+    syntax_unopened_bracket "YTL: лишняя скобка ']'"
+    syntax_unopened_bracket_msg "Обнаружена закрывающая скобка ']' без открывающей '['."
+    syntax_unclosed_paren "YTL: незакрытая скобка '('"
+    syntax_unclosed_paren_msg "Открывающая круглая скобка '(' не имеет закрывающей пары ')'."
+    syntax_unopened_paren "YTL: лишняя скобка ')'"
+    syntax_unopened_paren_msg "Обнаружена закрывающая скобка ')' без открывающей '('."
+    syntax_unclosed_brace "YTL: незакрытая скобка '{'"
+    syntax_unclosed_brace_msg "Открывающая фигурная скобка '{' не имеет закрывающей пары '}'."
+    syntax_unopened_brace "YTL: лишняя скобка '}'"
+    syntax_unopened_brace_msg "Обнаружена закрывающая скобка '}' без открывающей '{'."
+
+    common_invisible_char "Недопустимый невидимый символ"
+    common_invisible_char_msg "Обнаружен скрытый Unicode-символ {}. Удалите его (часто попадает при копировании из браузера или мессенджеров)."
+    common_bad_char "{}: недопустимые символы" 
+    common_bad_char_msg "Обнаружены недопустимые символы в {}: {}{}"
+    hint_ytl_ext "Используйте только латинские буквы для расширения '.ytl'."
+    hint_digits "Используйте только '.' [U+002E] (разрешены только цифры 0-9)."
+    hint_hex "Уберите их или замените на разделитель ':' / '.' (разрешены только hex-цифры 0-9, a-f)."
+    hint_ascii "Разрешены только ASCII-символы (0-9, a-z, A-Z и пунктуация)."
+    hint_url "Используйте только ASCII (Punycode 'xn--' для доменов и '%XX' для пути)."
+    hint_port_digits "Уберите их (разрешены только цифры 0-9)."
+    common_unknown_timestamp "неизвестное время"
+
     # IPv4
     ipv4_octet_name "Октет"
     ipv4_invalid_format "IPv4: неверный формат"
     ipv4_expected_octets "Ожидалось 4 октета, найдено {}."
     ipv4_empty_octet "IPv4: пустой октет"
     ipv4_empty_octet_msg "Октет {} пуст. Проверьте на двойные точки (..)."
-    ipv4_octet_too_long "IPv4: октет слишком длинный"
-    ipv4_octet_too_long_msg "Октет {} содержит {} символов, но максимум 3."
     ipv4_leading_zero "IPv4: ведущий ноль"
-    ipv4_leading_zero_msg "Октет {} имеет ведущий ноль ('{}'). Используйте '{}'."
+    ipv4_leading_zero_msg "Октет {} содержит ведущие нули."
+    ipv4_leading_zeros_msg "Октеты {} содержат ведущие нули."
+    ipv4_all_leading_zeros_msg "Все октеты имеют ведущие нули."
+    ipv4_octet_too_long "IPv4: октет слишком длинный"
     ipv4_out_of_range "IPv4: октет вне диапазона"
-    ipv4_out_of_range_msg "Октет {} = {} (максимум 255)"
-    ipv4_all_out_of_range "IPv4: все октеты вне диапазона"
-    ipv4_all_out_of_range_msg "Все 4 октета превышают максимальное значение 255."
-    ipv4_multiple_out_of_range "IPv4: несколько октетов вне диапазона"
-    ipv4_multiple_out_of_range_msg "Октеты {} превышают максимальное значение 255."
-    ipv4_invalid_chars "IPv4: недопустимый символ"
-    ipv4_invalid_chars_msg "Октеты {} содержат нецифровые символы."
+    ipv4_out_of_range_msg "Октет {} превышает диапазон 255 (u8)."
+    ipv4_out_of_ranges_msg "Октеты {} превышают диапазон 255 (u8)."
+    ipv4_all_out_of_range_msg "Все октеты превышают диапазон 255 (u8)."
     ipv4_quotes_forbidden "IPv4: кавычки запрещены"
-    ipv4_quotes_forbidden_msg "Уберите кавычки, пример: 1.1.1.1"
+    ipv4_quotes_forbidden_msg "Уберите кавычки"
     ipv4_spaces_forbidden "IPv4: пробелы запрещены"
     ipv4_spaces_forbidden_msg "Удалите пробелы и спецсимволы (\t, \n) внутри значения."
     ipv4_port_forbidden "IPv4: двоеточие запрещено"
-    ipv4_port_forbidden_msg "Двоеточия запрещены в IPv4. Уберите порт или IPv6-префикс."
+    ipv4_port_forbidden_msg "Уберите порт или IPv6-префикс. Для адреса с портом используйте '> ipv4.port'."
+    ipv4_port_expected "IPv4: требуется порт"
+    ipv4_port_expected_msg "Ожидается формат 'ip:port'. Для адреса без порта используйте '> ipv4'."
+    ipv4_port_empty "IPv4: пустой порт"
+    ipv4_port_empty_msg "Укажите порт после ':' (1–65535, u16)."
     ipv4_cidr_forbidden "IPv4: CIDR запрещен"
-    ipv4_cidr_forbidden_msg "Уберите маску подсети (например, '/24'). Для масок используйте тип '> cidr'."
-    ipv4_number_instead "IPv4: неверный формат"
-    ipv4_number_instead_msg "Вы ввели число или HEX. Используйте формат '192.168.0.1' (4 октета через точку)."
+    ipv4_cidr_forbidden_msg "Уберите префикс подсети. Для подсети используйте '> cidr'."
     ipv4_start_end_dot "IPv4: пустой октет"
-    ipv4_start_end_dot_msg "Строка не может начинаться или заканчиваться точкой. Проверьте формат."
-    ipv4_bad_char "IPv4: недопустимый символ"
-    ipv4_bad_char_msg "Октет {} содержит недопустимый символ {}. Разрешены только цифры 0-9."
-    ipv4_octet_too_long_new "IPv4: октет слишком длинный"
-    ipv4_octet_too_long_new_msg "Октет {} содержит {} символов, но максимум 3. Значение '{}' слишком длинное."
-    ipv4_multiple_bad_chars "IPv4: найдены недопустимые символы"
-    ipv4_multiple_bad_chars_msg "В IP-адресе обнаружены недопустимые символы: {}"
-    ipv4_bad_dot "IPv4: неверный разделитель"
-    ipv4_bad_dot_msg "Вы использовали символ {} вместо обычной точки '.' (U+002E)."
-    
+    ipv4_start_end_dot_msg "Адрес не может начинаться или заканчиваться точкой."
+    ipv4_hex_forbidden "IPv4: устаревший формат записи"
+    ipv4_hex_forbidden_msg "Шестнадцатеричная и целочисленная (без точек) запись IPv4 устарела и запрещена. Используйте 4 десятичных октета (0–255)."
+    ipv4_not_an_ip "IPv4: ожидается IP-адрес"
+    ipv4_not_an_ip_msg "Ожидается IPv4-адрес (4 октета через точку)."
+    ipv4_url_forbidden "IPv4: URL запрещен"
+    ipv4_url_forbidden_msg "Уберите схему и путь. Для URL используйте '> url'."
+
     # IPv6
     ipv6_group_name "Группа"
     ipv6_whitespace "IPv6: пробелы запрещены"
     ipv6_whitespace_msg "Удалите пробелы внутри значения."
     ipv6_brackets "IPv6: скобки запрещены"
-    ipv6_brackets_msg "Используйте '::1' вместо '[::1]' в конфигах."
+    ipv6_brackets_msg "Уберите квадратные скобки вокруг адреса."
     ipv6_multiple_colons "IPv6: несколько '::'"
-    ipv6_multiple_colons_msg "Найдено {} вхождений '::', но разрешено только 1."
-    ipv6_triple_colons "IPv6: неверный формат (:::)"
-    ipv6_triple_colons_msg "Слишком много идущих подряд двоеточий (:::)."
+    ipv6_multiple_colons_msg "Сжатие нулей '::' допускается только один раз, иначе невозможно однозначно восстановить адрес."
+    ipv6_triple_colons "IPv6: слишком много двоеточий подряд"
+    ipv6_triple_colons_msg "Уберите лишние двоеточия ':' (допускается максимум два подряд для сжатия нулей)."
     ipv6_missing_group "IPv6: не хватает группы"
     ipv6_missing_group_msg "Ожидалось {} групп, найдено {}."
     ipv6_too_many_groups "IPv6: слишком много групп"
-    ipv6_too_many_groups_msg "Найдено {} групп, но при использовании '::' их должно быть меньше 8 (так как '::' заменяет нули). Уберите лишние группы или удалите '::'."
+    ipv6_too_many_groups_msg "Найдено {} групп, но при сжатии '::' их должно быть меньше 8. Уберите лишние группы или '::'."
     ipv6_empty_first_group "IPv6: пустая первая группа"
-    ipv6_empty_first_group_msg "Адрес не может начинаться с одного ':' (используйте '::' для сжатия)."
+    ipv6_empty_first_group_msg "Адрес не может начинаться с одиночного ':'. Уберите его или используйте '::'."
     ipv6_empty_last_group "IPv6: пустая последняя группа"
-    ipv6_empty_last_group_msg "Адрес не может заканчиваться на один ':' (используйте '::' для сжатия)."
+    ipv6_empty_last_group_msg "Адрес не может заканчиваться одиночным ':'. Уберите его или используйте '::'."
     ipv6_invalid_embedded_ipv4 "IPv6: неверный вложенный IPv4"
+    ipv6_invalid_embedded_ipv4_msg "Ошибка во вложенном IPv4-адресе:{}"
     ipv6_group_too_long "IPv6: группа слишком длинная"
-    ipv6_group_too_long_msg "Группа {} содержит {} hex-цифр, но максимум 4."
-    ipv6_invalid_char "IPv6: недопустимый символ"
-    ipv6_invalid_char_msg "Группа {} содержит '{}', но разрешены только hex-цифры."
-    ipv6_invalid_format "IPv6: неверный формат"
-    ipv6_invalid_format_msg "Проверьте структуру адреса."
+    ipv6_group_too_long_msg "Группа {} превышает допустимую длину (максимум 4 hex-цифры)."
+    ipv6_groups_too_long_msg "Группы {} превышают допустимую длину (максимум 4 hex-цифры)."
+    ipv6_all_groups_too_long_msg "Все группы превышают допустимую длину (максимум 4 hex-цифры)."
     ipv6_quotes_forbidden "IPv6: кавычки запрещены"
-    ipv6_quotes_forbidden_msg "Уберите кавычки, пример: ::1"
-    ipv6_bad_char "IPv6: недопустимый символ"
-    ipv6_bad_char_msg "Группа '{}' содержит недопустимый символ {}. Разрешены только hex-цифры (0-9, a-f)."
+    ipv6_quotes_forbidden_msg "Уберите кавычки"
     ipv6_cidr_forbidden "IPv6: CIDR запрещен"
-    ipv6_cidr_forbidden_msg "Уберите маску подсети (например, '/64'). Используйте тип '> cidr'."
+    ipv6_cidr_forbidden_msg "Уберите префикс подсети. Для подсети используйте '> cidr'."
     ipv6_bad_dot "IPv6: неверный разделитель"
-    ipv6_bad_dot_msg "Найдены поддельные двоеточия: {} Используйте обычное ':' (U+003A)."
-    ipv6_multiple_bad_chars "IPv6: найдены недопустимые символы"
-    ipv6_multiple_bad_chars_msg "В IPv6 обнаружены недопустимые символы: {}"
-    # CiDR
+    ipv6_bad_dot_msg "Найдены поддельные разделители: {}Используйте обычное ':' (U+003A) или '.' (U+002E)."
+    ipv6_ipv4_instead "IPv6: ожидается IPv6-адрес"
+    ipv6_ipv4_instead_msg "Обнаружен IPv4-адрес. Для IPv4 используйте '> ipv4', для IPv6 — например: {}"
+    ipv6_too_many_groups_no_compress "IPv6: слишком много групп"
+    ipv6_too_many_groups_no_compress_msg "Ожидалось {} групп, но найдено {}. Уберите лишние группы."
+    ipv6_embedded_ipv4_position "IPv6: неверная позиция вложенного IPv4"
+    ipv6_embedded_ipv4_position_msg "Вложенный IPv4 должен находиться в самом конце адреса (например, ::ffff:192.0.2.128)."
+    ipv6_not_an_ip "IPv6: ожидается IPv6-адрес"
+    ipv6_not_an_ip_msg "Ожидается IPv6-адрес (hex-группы через двоеточие, например 2001:db8::1)."
+    ipv6_zone_forbidden_global "IPv6: Zone ID запрещён для глобального адреса"
+    ipv6_zone_forbidden_global_msg "Scope/Zone ID ('%...') допускается только для link-local или multicast адресов. Уберите его."
+    ipv6_zone_empty "IPv6: пустой Zone ID"
+    ipv6_zone_empty_msg "Укажите имя или индекс интерфейса после '%'."
+    ipv6_port_expected "IPv6 с портом: ожидается '[ipv6]:port'"
+    ipv6_port_expected_msg "Ожидается формат '[ipv6]:port'. Для адреса без порта используйте '> ipv6'."
+    ipv6_port_empty "IPv6: пустой порт"
+    ipv6_port_empty_msg "Укажите порт после ']:' (1–65535, u16)."
+
+    # CIDR
     cidr_missing_prefix "CIDR: отсутствует префикс"
-    cidr_missing_prefix_msg "CIDR должен содержать префикс (например, 192.168.1.0/24)."
+    cidr_missing_prefix_msg "Укажите длину префикса через '/' (максимум /32 для IPv4, /128 для IPv6)."
     cidr_too_many_slashes "CIDR: слишком много слэшей"
-    cidr_too_many_slashes_msg "Используйте только один '/' (например, 192.168.1.0/24)."
+    cidr_too_many_slashes_msg "Используйте только один '/'"
     cidr_prefix_out_of_range_ipv4 "CIDR: префикс IPv4 вне диапазона"
-    cidr_prefix_out_of_range_ipv4_msg "Префикс IPv4 должен быть от 0 до 32, получено {}."
+    cidr_prefix_out_of_range_ipv4_msg "Префикс IPv4 должен быть от 0 до 32"
     cidr_prefix_out_of_range_ipv6 "CIDR: префикс IPv6 вне диапазона"
-    cidr_prefix_out_of_range_ipv6_msg "Префикс IPv6 должен быть от 0 до 128, получено {}."
-    cidr_invalid_prefix "CIDR: неверный префикс"
-    cidr_invalid_prefix_msg "Значение '{}' не является числом. Префикс должен быть положительным целым числом."
+    cidr_prefix_out_of_range_ipv6_msg "Префикс IPv6 должен быть от 0 до 128"
     cidr_leading_zero "CIDR: ведущий ноль в префиксе"
-    cidr_leading_zero_msg "Префикс '{}' содержит ведущий ноль. Используйте '{}'."
-    cidr_bad_char "CIDR: недопустимый символ в префиксе"
-    cidr_bad_char_msg "Префикс содержит недопустимый символ: {}"
+    cidr_leading_zero_msg "Префикс не должен содержать ведущие нули."
+    cidr_bad_char "CIDR: неверный разделитель"
+    cidr_bad_char_msg "Найдены поддельные слэши: {}Используйте обычный '/' (U+002F)."
     cidr_backslash "CIDR: неверный слэш"
     cidr_backslash_msg "Используйте прямой слэш '/', а не обратный '\'."
-    cidr_missing_prefix_ipv6 "CIDR: отсутствует префикс"
-    cidr_missing_prefix_ipv6_msg "Похоже, вы ввели IPv6-адрес. Для CIDR добавьте маску (например, /64)."
     cidr_empty_ip "CIDR: отсутствует IP-адрес"
-    cidr_empty_ip_msg "Перед маской должен быть IP-адрес (например, 192.168.1.0/24)."
+    cidr_empty_ip_msg "Укажите IPv4 или IPv6-адрес перед '/'."
     cidr_double_dot "CIDR: двойная точка"
     cidr_double_dot_msg "Двойная точка ('..') не допускается."
     cidr_empty_prefix "CIDR: пустой префикс"
-    cidr_empty_prefix_msg "После '/' должен быть указан префикс (например, 24)."
+    cidr_empty_prefix_msg "Укажите длину префикса после '/' (максимум 32 для IPv4, 128 для IPv6)."
     cidr_subnet_mask "CIDR: маска подсети запрещена"
-    cidr_subnet_mask_msg "Используйте длину префикса (например, /24), а не маску подсети (255.255.255.0)."
-    cidr_prefix_too_large_ipv4 "CIDR: префикс слишком большой"
-    cidr_prefix_too_large_ipv4_msg "Префикс IPv4 не может быть больше 32."
-    cidr_prefix_too_large_ipv6 "CIDR: префикс слишком большой"
-    cidr_prefix_too_large_ipv6_msg "Префикс IPv6 не может быть больше 128."
-    cidr_multiple_bad_chars "CIDR: недопустимые символы в префиксе"
-    cidr_multiple_bad_chars_msg "Префикс содержит недопустимые символы: {}"
+    cidr_subnet_mask_msg "Укажите длину префикса (максимум /32 для IPv4, /128 для IPv6), а не маску подсети."
+    cidr_zone_forbidden "CIDR: зона действия запрещена"
+    cidr_zone_forbidden_msg "Уберите зону интерфейса ('%...'). В CIDR она не допускается."
+    cidr_quotes_forbidden "CIDR: кавычки запрещены"
+    cidr_quotes_forbidden_msg "Уберите кавычки."
+    cidr_whitespace "CIDR: пробелы запрещены"
+    cidr_whitespace_msg "Удалите пробелы внутри CIDR-записи."
+    cidr_port_forbidden "CIDR: порт запрещен"
+    cidr_port_forbidden_msg "Уберите порт. Для подсети с портом используйте '> cidr.port'."
+    cidr_port_expected_msg "Ожидается формат 'cidr:port'. Для подсети без порта используйте '> cidr'."
+    cidr_port_empty "CIDR: пустой порт"
+    cidr_port_empty_msg "Укажите порт после ':' (1–65535, u16)."
+    cidr_not_a_cidr "CIDR: ожидается подсеть"
+    cidr_not_a_cidr_msg "Ожидается подсеть в формате IP/префикс (например, 192.168.1.0/24 или 2001:db8::/64)."
 
     # UUID
     uuid_quotes_forbidden "UUID: кавычки запрещены"
-    uuid_quotes_forbidden_msg "Уберите кавычки, пример: 2eb8aa08-aa98-11ea-b4aa-73b441d16380"
+    uuid_quotes_forbidden_msg "Уберите кавычки."
     uuid_whitespace "UUID: пробелы запрещены"
     uuid_whitespace_msg "Удалите пробелы из UUID."
     uuid_urn "UUID: префикс URN запрещен"
-    uuid_urn_msg "Используйте чистый UUID без 'urn:uuid:'"
+    uuid_urn_msg "Уберите префикс 'urn:uuid:'."
     uuid_braces "UUID: фигурные скобки запрещены"
-    uuid_braces_msg "Используйте чистый UUID без {}"
+    uuid_braces_msg "Уберите фигурные скобки '{{...}}'."
     uuid_invalid_length "UUID: неверная длина"
     uuid_invalid_length_msg "Ожидалось 36 символов, найдено {}."
-    uuid_missing_hyphens "UUID: не хватает дефисов"
-    uuid_missing_hyphens_msg "Ожидалось 4 дефиса, найдено {}."
+    uuid_missing_hyphens "UUID: неверное количество дефисов"
+    uuid_missing_hyphens_msg "Ожидалось 4 дефиса (формат 8-4-4-4-12), найдено {}."
     uuid_invalid_format "UUID: неверный формат"
-    uuid_invalid_format_msg "Дефисы должны стоять на позициях 8, 13, 18 и 23."
-    uuid_bad_char "UUID: недопустимый символ"
-    uuid_bad_char_msg "Символ {0} не является hex-цифрой. Разрешены только 0-9 и a-f."
+    uuid_invalid_format_msg "Дефисы стоят на неверных позициях (нужен формат 8-4-4-4-12)."
+    uuid_bad_hyphen "UUID: неверный разделитель"
+    uuid_bad_hyphen_msg "Найдены недопустимые тире: {}Используйте обычный дефис '-' [U+002D]."
+    uuid_not_a_uuid "UUID: ожидается UUID"
+    uuid_not_a_uuid_msg "Ожидается UUID в формате 8-4-4-4-12."
+    uuid_unhyphenated "UUID: отсутствуют дефисы"
+    uuid_unhyphenated_msg "Разделите группы дефисами в формате 8-4-4-4-12, используйте: {}"
+    uuid_wrong_separator "UUID: неверный разделитель групп"
+    uuid_wrong_separator_msg "Используйте обычный дефис '-' вместо '_' или ':'."
 
     # MAC
     mac_empty "MAC: пустой адрес"
     mac_empty_msg "MAC-адрес не может быть пустым."
-    mac_whitespace "MAC: содержит пробелы"
+    mac_whitespace "MAC: пробелы запрещены"
     mac_whitespace_msg "Удалите пробелы из MAC-адреса."
-    mac_invalid_char "MAC: недопустимый символ"
-    mac_invalid_char_msg "Разрешены только hex-цифры (0-9, a-f)."
     mac_invalid_length "MAC: неверная длина"
     mac_invalid_length_msg "Ожидалось 12, 16, 20 или 40 hex-цифр, найдено {}."
-    mac_unseparated_length_msg "MAC без разделителей должен быть 12 или 16 hex-цифр, найдено {}."
+    mac_unseparated_length_msg "MAC без разделителей должен содержать 12 или 16 hex-цифр, найдено {}."
     mac_mixed_separators "MAC: смешанные разделители"
     mac_mixed_separators_msg "Используйте только один тип разделителя (':', '-' или '.')."
     mac_invalid_grouping "MAC: неверная группировка"
-    mac_invalid_grouping_msg "Ожидалось {0} групп, найдено {1}. Пример: {2}"
     mac_empty_group_msg "MAC-адрес не может начинаться или заканчиваться разделителем."
     mac_invalid_group_len "MAC: неверная длина группы"
-    mac_invalid_group_len_msg "Группа '{0}' содержит {1} символов, но ожидалось {2}."
+    mac_invalid_group_len_msg "Ожидалось {} hex-цифры в каждой группе (формат 2-байтовых или 4-байтовых групп)."
     mac_quotes_forbidden "MAC: кавычки запрещены"
-    mac_quotes_forbidden_msg "Уберите кавычки, пример: 00:11:22:33:44:55"
-    mac_bad_char "MAC: недопустимый символ"
-    mac_bad_char_msg "Символ {0} не является hex-цифрой. Разрешены только 0-9, a-f."
+    mac_quotes_forbidden_msg "Уберите кавычки."
     mac_double_sep "MAC: двойной разделитель"
-    mac_double_sep_msg "Двойной разделитель (например, '::' или '..') не допускается."
+    mac_double_sep_msg "Уберите повторяющийся разделитель."
+    mac_only_separators "MAC: отсутствуют hex-цифры"
+    mac_only_separators_msg "Укажите hex-цифры MAC-адреса (например, 00:11:22:33:44:55)."
+    mac_ipv6_instead "MAC: ожидается MAC-адрес"
+    mac_ipv6_instead_msg "Обнаружен IPv6-адрес. Для IPv6 используйте '> ipv6'."
+
+    # PORT
+    port_quotes_forbidden "Port: кавычки запрещены"
+    port_quotes_forbidden_msg "Уберите кавычки, используйте: {}"
+    port_whitespace "Port: пробелы запрещены"
+    port_whitespace_msg "Удалите пробелы из значения порта."
+    port_bad_char "Port: недопустимый символ"
+    port_bad_char_msg "Символ {} не является цифрой. Разрешены только 0-9."
+    port_out_of_range "Port: вне диапазона"
+    port_out_of_range_msg "Порт {} превышает максимальное значение 65535."
+    port_invalid_format "Port: неверный формат"
+    port_invalid_format_msg "Значение не является числом. Порт должен быть целым числом от 0 до 65535."
+    port_too_long_msg "Порт содержит {} цифр, максимум 5 (65535)."
+
+    # REGEX
+    regex_empty "Regex: пустой regex"
+    regex_empty_msg "Регулярное выражение не может быть пустым."
+    regex_unclosed_class "Regex: незакрытая скобка '['"
+    regex_unclosed_class_msg "Открывающая квадратная скобка '[' не имеет закрывающей пары ']'."
+    regex_unopened_class "Regex: лишняя скобка ']'"
+    regex_unopened_class_msg "Обнаружена закрывающая скобка ']' без открывающей '['."
+    regex_reverse_range "Regex: неверный порядок диапазона"
+    regex_reverse_range_msg "Неверный порядок символов в диапазоне '{}' (используйте: '{}'). Начальный символ должен идти раньше конечного."
+    regex_repetition "Regex: квантификатор без символа"
+    regex_repetition_msg "Квантификатор (*, +, ?) стоит без выражения перед ним."
+    regex_unclosed_group "Regex: незакрытая скобка '('"
+    regex_unclosed_group_msg "Открывающая круглая скобка '(' не имеет закрывающей пары ')'."
+    regex_unopened_group "Regex: лишняя скобка ')'"
+    regex_unopened_group_msg "Обнаружена закрывающая скобка ')' без открывающей '('."
+    regex_trailing_backslash "Regex: висячий обратный слэш '\\'"
+    regex_trailing_backslash_msg "Висячий обратный слэш '\\' в конце выражения (или незакрытая кавычка y'...')."
+    regex_escape "Regex: неверная escape-последовательность"
+    regex_escape_msg "Нераспознанная или некорректная escape-последовательность (например, '\\d' должен быть корректно экранирован)."
+    regex_invalid "Regex: неверный синтаксис"
+    regex_invalid_msg "Ошибка в регулярном выражении: {}"
+    char_invisible "Regex: невидимый символ Unicode"
+    char_invisible_msg "Обнаружены скрытые или управляющие символы:{}Удалите их и перепечатайте строку вручную."
+
+    # EMAIL
+    email_empty "Email: пустой адрес"
+    email_empty_msg "Email не может быть пустым."
+    email_too_long "Email: слишком длинный"
+    email_too_long_msg "Email не может быть длиннее 254 символов (RFC 5321)."
+    email_local_too_long "Email: длинная локальная часть"
+    email_local_too_long_msg "Часть до '@' не может быть длиннее 64 символов."
+    email_domain_too_long "Email: длинный домен"
+    email_domain_too_long_msg "Часть после '@' не может быть длиннее 253 символов."
+    email_ip_literal "Email: IP-литерал запрещен"
+    email_ip_literal_msg "Использование IP-адресов в квадратных скобках (например, user@[127.0.0.1]) запрещено из-за риска SSRF."
+    email_quotes_forbidden "Email: кавычки запрещены"
+    email_quotes_forbidden_msg "Уберите кавычки, используйте: {}"
+    email_whitespace "Email: пробелы запрещены"
+    email_whitespace_msg "Удалите пробелы из email."
+    email_missing_at "Email: отсутствует @"
+    email_missing_at_msg "Email должен содержать символ '@'."
+    email_multiple_at "Email: несколько @"
+    email_multiple_at_msg "Email может содержать только один '@'."
+    email_empty_local "Email: пустая локальная часть"
+    email_empty_local_msg "Часть до '@' не может быть пустой."
+    email_bad_local "Email: неверная локальная часть"
+    email_bad_local_msg "Локальная часть не может начинаться/заканчиваться точкой или содержать '..'."
+    email_bad_local_char "Email: недопустимый символ в локальной части"
+    email_bad_local_char_msg "Символ {} не разрешен. Разрешены: a-z, 0-9, '.', '_', '-', '+'."
+    email_empty_domain "Email: пустой домен"
+    email_empty_domain_msg "Часть после '@' не может быть пустой."
+    email_no_dot "Email: нет точки в домене"
+    email_no_dot_msg "Домен должен содержать точку."
+    email_bad_domain "Email: неверный домен"
+    email_bad_domain_msg "Домен не может начинаться/заканчиваться точкой или содержать '..'."
+    email_bad_domain_char "Email: недопустимый символ в домене"
+    email_bad_domain_char_msg "Символ {} не разрешен. Разрешены: a-z, 0-9, '.' и '-'."
+    email_short_tld "Email: короткий домен верхнего уровня"
+    email_short_tld_msg "Домен верхнего уровня (после последней точки) должен быть не короче 2 символов."
+    email_number_instead "Email: введено число"
+    email_number_instead_msg "Похоже, вы ввели число. Email должен содержать буквы, символ '@' и домен."
+    email_local_starts_dot "Email: точка в начале"
+    email_local_starts_dot_msg "Локальная часть (до '@') не может начинаться с точки."
+    email_local_ends_dot "Email: точка перед @"
+    email_local_ends_dot_msg "Локальная часть не может заканчиваться точкой (перед '@')."
+    email_local_double_dot "Email: двойная точка"
+    email_local_double_dot_msg "В локальной части не может быть двух точек подряд ('..')."
+    email_numeric_tld "Email: числовой домен"
+    email_numeric_tld_msg "Часть после '@' не может быть IP-адресом. Укажите реальное доменное имя."
+    email_empty_part "Email: пустой элемент в списке"
+    email_empty_part_msg "Элемент {} в списке email-ов пуст. Уберите лишнюю запятую."
+    email_list_item_prefix "Элемент списка {}: {}"
+    email_domain_label_too_long "Email: слишком длинный сегмент домена"
+    email_domain_label_too_long_msg "Каждый сегмент домена между точками не может быть длиннее 63 символов (сейчас {})."
+
+    # URL
+    url_empty "URL: пустое значение"
+    url_empty_msg "URL не может быть пустым."
+    url_quotes_forbidden "URL: кавычки запрещены"
+    url_quotes_forbidden_msg "Уберите кавычки вокруг URL, используйте: {}"
+    url_whitespace "URL: пробелы запрещены"
+    url_whitespace_msg "Удалите пробелы внутри URL (при необходимости замените на '%20')."
+    url_missing_scheme "URL: отсутствует схема протокола"
+    url_missing_scheme_msg "URL должен начинаться со схемы протокола, используйте: https://{}"
+    url_invalid_scheme "URL: неверная схема протокола"
+    url_invalid_scheme_msg "Схема должна начинаться с буквы и содержать только латиницу, цифры, '+', '-' или '.', используйте: {}"
+    url_empty_host "URL: отсутствует хост"
+    url_empty_host_msg "После '://' перед портом или путём необходимо указать домен или IP-адрес."
+    url_invalid_host "URL: некорректное имя хоста"
+    url_invalid_host_msg "Хост '{}' содержит недопустимые символы или двойные точки."
+    url_unclosed_ipv6 "URL: отсутствует закрывающая скобка IPv6 ']'"
+    url_unclosed_ipv6_msg "IPv6-адрес внутри URL должен быть заключён в квадратные скобки '[...]'."
+    url_unbracketed_ipv6 "URL: IPv6 должен быть в скобках"
+    url_unbracketed_ipv6_msg "Заключите IPv6-адрес в квадратные скобки, используйте: {}"
+    url_encoded_control "URL: закодированный управляющий символ"
+    url_encoded_control_msg "URL содержит percent-кодированный управляющий символ ({}). Удалите его; байты ниже U+0020 и U+007F недопустимы."
+    url_double_scheme "URL: дублирующий разделитель '://' или лишний слэш"
+    url_double_scheme_msg "После схемы обнаружен лишний разделитель или слэш, используйте: {}"
+
+    # BLOCK
+    block_empty_name "YTL: пустое имя блока"
+    block_empty_name_msg "Имя блока не может быть пустым. Уберите лишние '<>'."
+    block_bad_char "YTL: недопустимый символ в имени блока"
+    block_bad_char_msg "Блок '{}' содержит недопустимые символы. Используйте буквы, цифры, '_', '-' или '.'."
+    attach_not_supported "Attach не поддерживается в 0.5.0."
+    realm_outside_block "YTL: Realm вне блока"
+    realm_outside_block_msg "Realm должен находиться внутри блока."
+    field_unexpected_indent "YTL: неожиданный отступ"
+    field_unexpected_indent_msg "Над этой строкой не открыт блок. Уберите отступ."
+    include_not_root "YTL: Include не в корне"
+    include_not_root_msg "Include должен быть на корневом уровне."
+    include_not_top "YTL: Include не в начале"
+    include_not_top_msg "Include должен быть в начале файла (до блоков)."
+    include_invalid_ext "YTL: неверный путь Include"
+    include_invalid_ext_msg "Include допускает только путь к файлу `.ytl`, получено `{}`."
+    type_syntax_error "YTL: ошибка синтаксиса типа"
+    type_syntax_error_msg "Ожидалось '> тип значение'."
+    type_missing_value "YTL: нет значения"
+    type_missing_value_msg "После типа должно быть значение."
+    range_invalid_bounds "YTL: некорректный диапазон"
+    range_invalid_bounds_msg "Диапазон {}~{}: начальное значение ({}) не может быть больше конечного ({})."
+    unknown_type "YTL: неизвестный тип '{}'"
+    allowed_types "Разрешены: ipv4, ipv4.port, ipv6, ipv6.port, cidr, cidr.port, mac, uuid, port, email, url, regex."
+    bare_boolean "YTL: логическое значение '{}' должно использовать '@'"
+    bare_boolean_msg "Используйте '@true' или '@false' вместо '{}' без префикса."
+    const_modify "YTL: изменение константы"
+    const_modify_msg "Нельзя изменить поле-константу '{}'."
+
+    # Field references
+    ref_block_not_found "Ссылка: блок не найден"
+    ref_block_not_found_msg "Поле '{}' использует ссылку '{}', но блок '{}' не найден."
+    ref_field_not_found "Ссылка: поле не найдено"
+    ref_field_not_found_msg "Поле '{}' использует ссылку '{}', но поле '{}' не найдено в блоке '{}'."
+    ref_cycle "Ссылка: обнаружен цикл"
+    ref_cycle_msg "Обнаружен цикл ссылок: {}."
+    ref_depth "Ссылка: превышена глубина"
+    ref_depth_msg "Цепочка ссылок для '{}' превышает максимальную глубину {}."
+    ref_type_mismatch "Ссылка: несовпадение типа"
+    ref_type_mismatch_msg "Поле '{}' объявляет тип '{}', но ссылка '{}' разрешается в тип '{}'."
+    ref_link_type_mismatch "Ссылка: несовпадение типа в цепочке"
+    ref_link_type_mismatch_msg "Ссылка в поле '{}' ожидает тип '{}', но связанное поле имеет тип '{}'."
+    ref_invalid "Ссылка: неверный синтаксис"
+    ref_invalid_msg "Неверная ссылка на поле '{}' в '{}'. Ожидается *Block.field или *Block.SubBlock.field."
+    ref_origin_msg "Значение получено из {}"
+
+    # Security (SSRF)
+    security_cloud_metadata "Безопасность: Облачные метаданные / оркестратор (SSRF)"
+    security_cloud_metadata_msg "Обнаружен критический служебный адрес: {}.
+    Риск: Если этот адрес попадет в URL или прокси, злоумышленник сможет прочитать временные IAM-токены, секреты кластера или ключи доступа (SSRF).
+    Стандарт: {} / Cloud IMDS & Orchestrator API. Не используйте этот IP в публичных или пользовательских конфигах."
+
+    security_link_local "Безопасность: Link-Local адрес ({})"
+    security_link_local_msg "Адрес {} относится к локальному каналу (APIPA / fe80::/10) и не маршрутизируется в интернете.
+    Риск: Диапазон 169.254.0.0/16 используется для автонастройки сети без DHCP и облачных сервисов метаданных; случайное использование может привести к утечке данных или отказу связи.
+    Стандарт: RFC 3927 (IPv4 Link-Local) / RFC 4291 §2.5.6 (IPv6 Link-Local)."
+
+    security_ipv4_mapped "Безопасность: IPv4-mapped IPv6 адрес"
+    security_ipv4_mapped_msg "Адрес {} инкапсулирует IPv4-адрес {} внутри IPv6-нотации.
+    Риск: Злоумышленники используют такую запись, чтобы обойти черные списки и SSRF-фильтры, которые проверяют только обычный IPv4.
+    Стандарт: RFC 4291 §2.5.5.2 (IPv4-Mapped IPv6 Address). Проверяйте и фильтруйте целевой IPv4-адрес напрямую."
+
+    security_ipv4_translated "Безопасность: IPv4-translated IPv6 адрес"
+    security_ipv4_translated_msg "Адрес {} инкапсулирует IPv4-адрес {} в нотации трансляции IP/ICMP.
+    Риск: Злоумышленники используют префикс ::ffff:0:0:0/96, чтобы обойти чёрные списки и SSRF-фильтры, проверяющие только обычный IPv4.
+    Стандарт: RFC 2765 (IP/ICMP Translation Algorithm). Проверяйте и фильтруйте целевой IPv4-адрес напрямую."
+
+    security_ipv4_compatible "Безопасность: Устаревший IPv4-compatible IPv6 адрес"
+    security_ipv4_compatible_msg "Адрес {} инкапсулирует IPv4-адрес {} в устаревшем формате ::/96.
+    Риск: Формат выведен из эксплуатации, но часть парсеров и фильтров обрабатывает его непредсказуемо и пропускает в обход IPv4-списков.
+    Стандарт: RFC 4291 §2.5.5.1 (IPv4-Compatible IPv6 Address, deprecated). Проверяйте и фильтруйте целевой IPv4-адрес напрямую."
+
+    security_ipv6_eui64 "Безопасность: IPv6 EUI-64 раскрывает MAC-адрес"
+    security_ipv6_eui64_msg "Адрес {} сформирован по алгоритму Modified EUI-64 (сигнатура FF:FE в идентификаторе интерфейса) и содержит MAC-адрес узла ({}).
+    Риск: Раскрывает идентификатор интерфейса (для UAA — физический MAC и производителя оборудования, для LAA — локальный или виртуальный адрес) и позволяет отслеживать устройство даже при смене префикса провайдера (Device Tracking).
+    Стандарт: RFC 4291 Appendix A / RFC 8981. Используйте временные приватные адреса (SLAAC Privacy Extensions) или случайные идентификаторы интерфейса (RFC 7217)."
+
+    security_reserved_block "Безопасность: Зарезервированный спец-блок ({})"
+    security_reserved_block_msg "Адрес {} попадает в специальный зарезервированный диапазон.
+    Риск: Эти адреса не предназначены для обычной маршрутизации в интернете и могут вызывать непредсказуемое поведение сетевого стека.
+    Стандарт: RFC 6890 (Special-Purpose IP Address Registries)."
+
+    security_loopback_edge "Безопасность: Граничный адрес Loopback ({})"
+    security_loopback_edge_msg "Указан крайний адрес подсети петли 127.0.0.0/8 ({}).
+    Риск: Некоторые ОС и сетевые библиотеки отклоняют адрес сети `127.0.0.0` или широковещательный адрес `127.255.255.255` либо ведут себя нестабильно при привязке сокета.
+    Стандарт: RFC 1122 §3.2.1.3. Используйте `127.0.0.1` (допустимы системные: `127.0.0.11` Docker DNS, `127.0.0.53` и `127.0.0.54` systemd-resolved, `127.0.1.1` hostname)."
+
+    security_loopback_alt "Безопасность: Нестандартный адрес Loopback ({})"
+    security_loopback_alt_msg "Указан нестандартный адрес подсети петли 127.0.0.0/8 ({}).
+    Риск: Вся подсеть 127.0.0.0/8 маршрутизируется на локальный интерфейс, поэтому адреса вроде `127.0.0.2` или `127.255.255.254` часто используют для обхода SSRF-фильтров, сравнивающих строку только с `127.0.0.1`.
+    Стандарт: RFC 1122 §3.2.1.3. Используйте `127.0.0.1` (допустимы системные: `127.0.0.11` Docker DNS, `127.0.0.53` и `127.0.0.54` systemd-resolved, `127.0.1.1` hostname)."
+
+    security_benchmark "Безопасность: Сеть для нагрузочного тестирования ({})"
+    security_benchmark_msg "Адрес {} входит в зарезервированный диапазон для стендовых тестов производительности.
+    Риск: Маршрутизация этого диапазона в продакшене запрещена; трафик будет отброшен провайдерами или попадет в тестовый контур.
+    Стандарт: RFC 2544 (IPv4 198.18.0.0/15) / RFC 5180 (IPv6 2001:2::/48)."
+
+    security_6to4_relay "Безопасность: Устаревший 6to4 Anycast Relay ({})"
+    security_6to4_relay_msg "Адрес {} относится к устаревшему механизму туннелирования 6to4 (IPv6 поверх IPv4).
+    Риск: Технология 6to4 официально признана устаревшей; пакеты могут перехватываться чужими ретрансляторами или теряться в черных дырах.
+    Стандарт: RFC 7526 / RFC 3056 (6to4 Tunneling & Relay)."
+
+    security_cgnat "Безопасность: Операторский NAT ({})"
+    security_cgnat_msg "Адрес {} относится к общей адресной зоне провайдеров (CGNAT 100.64.0.0/10).
+    Риск: Этот диапазон не является публичным в интернете и может конфликтовать с внутренними VPN-сетями (например, Tailscale использует 100.64.0.0/10).
+    Стандарт: RFC 6598 (IANA-Reserved IPv4 Prefix for Shared Address Space)."
+
+    security_unspecified "Безопасность: Неуказанный адрес ({})"
+    security_unspecified_msg "Адрес {} означает «все сетевые интерфейсы» при прослушивании порта или отсутствие маршрута.
+    Риск: Привязка сервиса к 0.0.0.0 или :: открывает его не только для localhost, но и для всех внешних сетевых карт и интернета.
+    Стандарт: RFC 1122 / RFC 4291 §2.5.2 (Unspecified Address). Для локального доступа укажите '127.0.0.1' или '::1'."
+
+    security_broadcast "Безопасность: Широковещательный адрес (255.255.255.255)"
+    security_broadcast_msg "Пакеты на 255.255.255.255 рассылаются всем устройствам в локальном сегменте сети.
+    Риск: Использование в списках доступа или маршрутах может спровоцировать широковещательный шторм или Smurf-усиление трафика.
+    Стандарт: RFC 919 (Broadcasting Internet Datagrams)."
+
+    security_multicast "Безопасность: Multicast-адрес ({})"
+    security_multicast_msg "Адрес {} относится к диапазону групповой рассылки (224.0.0.0/4 или ff00::/8).
+    Риск: Не подходит для обычных TCP-соединений или адресации отдельных хостов; может привести к утечке служебного трафика в локальной сети.
+    Стандарт: RFC 5771 / RFC 4291 §2.7 (Multicast Address Assignments)."
+
+    security_class_e "Безопасность: Экспериментальный диапазон Class E (240.0.0.0/4)"
+    security_class_e_msg "Адрес {} (первый октет {} >= 240) входит в блок 240.0.0.0/4, зарезервированный для будущих исследований.
+    Риск: Большинство операционных систем (включая Windows) и маршрутизаторов блокируют пакеты из этого диапазона на уровне ядра.
+    Стандарт: RFC 1112 §4 (Reserved for Future Use)."
+
+    security_test_net "Безопасность: Тестовая сеть из документации"
+    security_test_net_msg "Адрес {} принадлежит диапазону, зарезервированному исключительно для примеров в документации.
+    Риск: Адрес не маршрутизируется в реальном интернете; забытый тестовый IP в продакшен-конфиге сломает интеграцию.
+    Стандарт: RFC 5737 (TEST-NET для IPv4) / RFC 3849 (2001:db8::/32 для IPv6)."
+
+    security_mac_zero "Безопасность: Нулевой MAC (00:00:00:00:00:00)"
+    security_mac_zero_msg "Указан неинициализированный (нулевой) аппаратный адрес.
+    Риск: Обычно возникает из-за ошибки драйвера, сбоя чтения EEPROM или заглушки в шаблоне; в ACL и привязках DHCP это приведет к отказу сети или конфликтам.
+    Стандарт: IEEE 802 (All-Zeros MAC). Укажите реальный OUI/MAC сетевого интерфейса."
+
+    security_mac_broadcast "Безопасность: Широковещательный MAC (FF:FF:FF:FF:FF:FF)"
+    security_mac_broadcast_msg "Кадры на FF:FF:FF:FF:FF:FF доставляются всем устройствам в L2-сегменте (Broadcast-домене).
+    Риск: Не является адресом отдельного хоста; использование в фильтрах доступа или статическом ARP может вызвать широковещательный шторм и перегрузку коммутаторов.
+    Стандарт: IEEE 802.3 §3.2.4 (Broadcast Address)."
+
+    security_mac_multicast "Безопасность: Групповой Multicast MAC"
+    security_mac_multicast_msg "Первый октет ({}) является нечётным — он заканчивается на '{}' (признак группового адреса в IEEE 802).
+    Риск: Адрес предназначен для групповой рассылки и не может назначаться физическому сетевому интерфейсу как его собственный MAC (source MAC). Для обычного интерфейса первый октет должен быть чётным (например, {}).
+    Стандарт: IEEE 802 §8.2.2 (Individual/Group Address)."
+
+    security_mac_l2_proto "Безопасность: Зарезервированный адрес L2-протоколов"
+    security_mac_l2_proto_msg "Адрес {} зарезервирован для служебного протокола канального уровня: {}.
+    Риск: Коммутаторы перехватывают эти кадры и не передают их дальше. Использование этого адреса на хосте может привести к нарушению топологии сети (STP/LLDP Spoofing) или обходу списков контроля доступа (ACL).
+    Стандарт: IEEE 802.1D / IEEE 802.1Q (Reserved Group Addresses)."
+
+    security_mac_ipv6_mcast "Безопасность: IPv6 Multicast MAC (33:33:*)"
+    security_mac_ipv6_mcast_msg "Адрес {} зарезервирован для групповой рассылки IPv6 поверх Ethernet: {}.
+    Риск: Не может использоваться как source MAC интерфейса; кадры рассылаются по L2-сегменту (или фильтруются через MLD snooping), а подмена групповых адресов используется для атак на Neighbor Discovery и Router Advertisement.
+    Стандарт: RFC 2464 §7 (Transmission of IPv6 Packets over Ethernet Networks)."
+
+    security_mac_vrrp_hsrp "Безопасность: Виртуальный MAC-адрес шлюза (VRRP/HSRP)"
+    security_mac_vrrp_hsrp_msg "Адрес {} зарезервирован для виртуального шлюза протокола отказоустойчивости: {}.
+    Риск: Назначение этого адреса обычному устройству приведёт к конфликту с виртуальным шлюзом по умолчанию, перехвату всего исходящего трафика подсети (ARP/MAC Spoofing) и потере связности.
+    Стандарт: {}."
+
+    security_mac_dummy "Безопасность: Тестовый или фиктивный MAC-адрес"
+    security_mac_dummy_msg "Обнаружен известный шаблонный адрес ({}).
+    Риск: Высокая вероятность коллизии адресов в локальной сети при подключении других тестовых стендов или виртуальных машин, а также риск подмены устройства.
+    Стандарт: IETF RFC 7042 (устаревшие и тестовые идентификаторы EUI-48)."
+
+    security_uuid_nil "Безопасность: Нулевой Nil UUID (00000000-...)"
+    security_uuid_nil_msg "Указан специальный пустой Nil UUID (все биты равны 0).
+    Риск: Обычно используется как заглушка при отсутствии значения; в продакшене может привести к коллизиям идентификаторов или обходу проверки авторизации/владельца.
+    Стандарт: RFC 9562 §5.9 (Nil UUID). Сгенерируйте уникальный UUIDv4 или UUIDv7."
+
+    security_uuid_max "Безопасность: Максимальный Omni/Max UUID (ffffffff-...)"
+    security_uuid_max_msg "Указан граничный Max UUID (все 128 бит равны 1).
+    Риск: Зарезервирован как верхняя граница диапазона при сортировке и поиске; использование в качестве ID сущности может нарушить логику пагинации или фильтров.
+    Стандарт: RFC 9562 §5.10 (Max UUID). Используйте обычный UUIDv4 или UUIDv7."
+
+    security_uuid_v2 "Безопасность: UUIDv2 раскрывает UID/GID и время"
+    security_uuid_v2_msg "Обнаружен DCE Security UUIDv2 ({}), содержащий POSIX UID/GID и точное время создания.
+    Риск: раскрывает локальные идентификаторы пользователей и время генерации, что упрощает перебор и предсказание соседних UUID (CWE-200 / CWE-330).
+    **Стандарт:** RFC 9562 §5.2 (DCE Security). Используйте UUIDv4 или UUIDv7."
+
+    security_uuid_laa_virtual "LAA / виртуальный интерфейс"
+
+    security_uuid_v1 "Безопасность: {} раскрывает MAC-адрес и время создания"
+    security_uuid_v1_msg "Обнаружен {} с MAC-адресом узла ({}) и точной датой генерации ({}) (первый октет узла чётный).
+    Риск: Раскрывает идентификатор интерфейса (для UAA — физический MAC и производителя оборудования, для LAA — локальный или виртуальный адрес) и позволяет вычислять соседние UUID по времени генерации (атака IDOR / перебор токенов).
+    Стандарт: RFC 9562 {} / CWE-330. Используйте случайный UUIDv4 или временной UUIDv7."
+
+    security_uuid_v1_rand "Безопасность: {} раскрывает время создания (случайный Node ID)"
+    security_uuid_v1_rand_msg "Обнаружен {} со случайным идентификатором узла ({}, multicast-бит = 1), но с открытой 60-битной временной меткой ({}).
+    Риск: Хотя физический MAC-адрес скрыт, точное время генерации остаётся открытым, что облегчает предсказание соседних ID (атака Sandwich / IDOR).
+    Стандарт: RFC 9562 {} / CWE-330. Для безопасных идентификаторов используйте UUIDv4 или UUIDv7."
+
+    security_uuid_dummy_detail "уникальных hex-символов: {}/16"
+    security_uuid_doc_rfc4122_wikipedia "Пример UUID из RFC 4122 / Wikipedia"
+    security_uuid_doc_wikipedia_openapi "Пример UUID из Wikipedia / OpenAPI"
+    security_uuid_doc_rfc4122_example "Пример UUIDv4 из RFC 4122 §4.4"
+
+    security_uuid_dummy "Безопасность: Шаблонный или низкоэнтропийный UUIDv4"
+    security_uuid_dummy_msg "Обнаружен предсказуемый, введённый вручную или скопированный из документации UUID: {}.
+    Риск: Почти не содержит случайной энтропии — если использовать его как API-ключ, токен или секретный ID, злоумышленник легко подберёт его (CWE-330).
+    Стандарт: RFC 9562 §5.4 / CWE-330. Сгенерируйте криптографически случайный UUIDv4 (CSPRNG) или UUIDv7."
+
+    security_uuid_v7_time "Безопасность: Аномальная метка времени в UUIDv7"
+    security_uuid_v7_time_msg "UUIDv7 содержит подозрительное время создания: {}.
+    Риск: Нулевая дата (1970 год) или дата из далёкого будущего указывает на сбой системных часов или генератора, что ломает сортировку в БД и проверку срока жизни.
+    Стандарт: RFC 9562 §5.7 (UUIDv7)."
+
+    security_uuid_hash_based "Безопасность: Детерминированный хэш-UUID ({})"
+    security_uuid_hash_based_msg "Указан детерминированный идентификатор на базе криптографического хэша ({}).
+    Риск: Значение вычисляется из имени и пространства имён без случайной энтропии — если использовать его как токен доступа или секретный ключ, его можно подобрать перебором (особенно MD5).
+    Стандарт: RFC 9562 §5.3 & §5.5 (Name-Based UUID). Не используйте для секретов и сессий; предпочтите случайный UUIDv4."
+
+    security_uuid_variant_ncs "Обратная совместимость NCS (0xxx)"
+    security_uuid_variant_com "Устаревший Microsoft COM/DCOM (110x)"
+    security_uuid_variant_reserved "Зарезервированный будущий вариант (111x)"
+
+    security_uuid_variant "Безопасность: Нестандартный вариант UUID (не RFC 9562)"
+    security_uuid_variant_msg "Поле варианта UUID имеет устаревшее или зарезервированное значение ({}).
+    Риск: Идентификатор не соответствует стандартной спецификации RFC 4122 / RFC 9562 (варианты 8, 9, A, B) и может некорректно обрабатываться БД, сериализаторами или системами контроля доступа.
+    Стандарт: RFC 9562 §4.1 (Variant Field)."
+
+    security_port_zero "Безопасность: Нулевой порт (0)"
+    security_port_zero_msg "Порт 0 зарезервирован для автоматического выбора случайного свободного порта операционной системой.
+    Риск: В статических конфигурациях и правилах фаервола приводит к непредсказуемому порту при каждом запуске или отказу маршрутизации.
+    Стандарт: IANA Service Name and Transport Protocol Port Number Registry (RFC 6335 §6). Укажите фиксированный порт (например, 8080)."
+
+    security_port_privileged "Безопасность: Привилегированный системный порт (< 1024)"
+    security_port_privileged_msg "Порт {} относится к системному диапазону 1–1023 (Well-Known Ports).
+    Риск: Для привязки сокета требуются права суперпользователя (root / Administrator / CAP_NET_BIND_SERVICE); запуск сервиса от root увеличивает ущерб при компрометации.
+    Стандарт: RFC 6335 §6 (System Ports). Для пользовательских сервисов рекомендуется диапазон 1024–49151 (например, 8080 или 8443)."
+
+    security_port_ephemeral "Безопасность: Эфемерный динамический порт (49152–65535)"
+    security_port_ephemeral_msg "Порт {} попадает в диапазон динамических портов, которые ОС выдает исходящим клиентским соединениям.
+    Риск: Возможен конфликт портов (Address already in use) при перезапуске сервиса, если ОС уже заняла этот порт под временный сокет.
+    Стандарт: RFC 6335 §6 (Dynamic / Private Ports). Для постоянных сервисов используйте Registered Ports (1024–49151)."
+
+    security_port_cleartext "Безопасность: Незашифрованный системный протокол"
+    security_port_cleartext_msg "Порт {} закреплён за устаревшим протоколом, передающим данные и пароли открытым текстом (без шифрования), и относится к системному диапазону (< 1024).
+    Риск: Трафик легко перехватывается (MITM / Sniffing) в сети, а привязка порта требует прав суперпользователя (root).
+    Стандарт: OWASP Transport Layer Security / RFC 6335 §6. Используйте защищённые аналоги (SFTP, SSH, HTTPS, IMAPS, LDAPS) на портах >= 1024."
+
+    security_port_dangerous "Безопасность: Чувствительный порт управления или БД"
+    security_port_dangerous_msg "Порт {} закреплён за службой внутреннего контура или удалённого управления.
+    Риск: Публикация этого порта на внешних интерфейсах (0.0.0.0) без VPN, TLS или строгой аутентификации — частая причина утечки данных и захвата сервера.
+    Стандарт: CWE-284 (Improper Access Control) / CIS Benchmarks. Ограничьте доступ к порту локальным интерфейсом (127.0.0.1) или правилами фаервола."
+
+    security_port_teapot "Пасхалка: 418 I'm a teapot (HTCPCP)"
+    security_port_teapot_msg "Попытка заварить кофе на порту 418 пресечена заварным чайником.
+    Риск: Чайник категорически отказывается варить кофе и возвращает HTTP 418. Котик спокойно пьёт чай.
+    Стандарт: RFC 2324 §2.3.2 (Hyper Text Coffee Pot Control Protocol).
+
+        /\_/\        ( (  🍵✨
+       ( -.- )        ) )
+        >🍵 <       ._____.
+       /  |  \     (_______)"
+
+    security_port_coffee "Пасхалка: Кофеварка в сети (RFC 2324 HTCPCP)"
+    security_port_coffee_msg "Порт 2324 активирует удалённое управление кофемашиной (команды BREW и WHEN).
+    Риск: Завариваем свежий эспрессо без уязвимостей, если только не забыть вовремя отправить команду WHEN (хватит лить молоко).
+    Стандарт: RFC 2324 (Hyper Text Coffee Pot Control Protocol).
+
+        /\_/\      ( (
+       ( ^.^ )      ) )
+        > ☕ <    ._____.
+       /  |  \    |     |]"
+
+    security_port_pigeon "Пасхалка: Голубиная почта IPoAC (порт {})"
+    security_port_pigeon_msg "Пакеты на порту {} передаются по воздуху пернатыми носителями (с поддержкой QoS при кормежке).
+    Риск: Завариваем кофе, голуби улетают верно и без атак, всё хорошо — но возможен высокий пинг и перехват пакетов соседскими котами или ястребами.
+    Стандарт: RFC 1149 / RFC 2549 (IP over Avian Carriers with QoS).
+
+        ~(\o>)~ ✉️      ~(\o>)~ 📦
+            ~(\o>)~ ✉️"
+
+    security_port_evil "Пасхалка: Обнаружен злой трафик — Evil Bit (RFC 3514)"
+    security_port_evil_msg "На порту 3514 выставлен зарезервированный бит злонамеренности (Evil Bit = 1) в заголовке пакета.
+    Риск: Пакеты честно признались, что несут злой умысел. Фаервол обязан отбросить их, а добрые пакеты (Evil Bit = 0) пропустить.
+    Стандарт: RFC 3514 (The Security Flag in the IPv4 Header).
+
+        /\_/\   😈 «Я злой пакет, блокируйте меня!»
+       ( o_O )  🛡️ [Firewall: принято, дропаем]"     
+
+    security_port_truths "Пасхалка: 12 фундаментальных истин сетей (RFC 1925)"
+    security_port_truths_msg "Истина №3: С достаточной тягой даже кирпич полетит, но это не значит, что кирпичи хорошо летают.
+    Риск: Истина №6: Проще передвинуть проблему на другой уровень (например, с сетевого на финансовый), чем реально её решить.
+    Стандарт: RFC 1925 (The Twelve Networking Truths)." 
+
+    security_cidr_any "Безопасность: Открыт весь интернет ({})"
+    security_cidr_any_msg "Подсеть '{}' (префикс /0) охватывает абсолютно все возможные IP-адреса.
+    Риск: В правилах фаервола (Allow) или списках доверенных прокси это открывает доступ к сервису всему интернету или позволяет подделать IP-заголовки.
+    Стандарт: RFC 4632 (Default Route). Укажите конкретную подсеть (например, 10.0.0.0/8 или 192.168.1.0/24)."
+
+    security_cidr_too_large "Безопасность: Слишком широкая подсеть ({})"
+    security_cidr_too_large_msg "Подсеть '{}' охватывает {} IP-адресов — слишком большой диапазон.
+    Риск: Случайно открытый широкий префикс в правилах доступа может затронуть соседние подсети или миллионы внешних хостов.
+    Стандарт: RFC 4632 (CIDR). Проверьте длину маски (обычно используют /24 для IPv4 или /64 для IPv6)."
+
+    security_cidr_link_local "Безопасность: Link-Local подсеть"
+    security_cidr_link_local_msg "Подсеть '{}' относится к локальному каналу (APIPA 169.254.0.0/16 или fe80::/10) и внутренним сервисам облачных провайдеров.
+    Риск: Разрешение этого диапазона в прокси или правилах маршрутизации открывает вектор SSRF-атаки на службу облачных метаданных (169.254.169.254).
+    Стандарт: RFC 3927 (IPv4 Link-Local) / RFC 4291 §2.5.6 (IPv6 Link-Local)."
+
+    security_cidr_loopback "Безопасность: Loopback подсеть"
+    security_cidr_loopback_msg "Подсеть '{}' зарезервирована для локального сетевого интерфейса (петли) внутри самого хоста.
+    Риск: Трафик для этой подсети не покидает машину; использование в сетевых ACL или маршрутах между серверами сломает связь или позволит обойти проверку локальности.
+    Стандарт: RFC 1122 §3.2.1.3. Для одиночного локального хоста используйте '127.0.0.1/32'."
+
+    security_cidr_cgnat "Безопасность: Операторская подсеть CGNAT"
+    security_cidr_cgnat_msg "Подсеть '{}' входит в общее адресное пространство провайдеров (CGNAT 100.64.0.0/10).
+    Риск: Диапазон не маршрутизируется в публичном интернете и часто конфликтует с внутренними overlay/VPN-сетями (например, Tailscale).
+    Стандарт: RFC 6598 (IANA-Reserved IPv4 Prefix for Shared Address Space)."
+
+    security_cidr_host_bits "Безопасность: Ненулевые биты хоста в CIDR"
+    security_cidr_host_bits_msg "В адресе сети '{}' указан конкретный хост, а не начало подсети.
+    Риск: Многие фаерволы, маршрутизаторы и парсеры отклоняют CIDR с ненулевыми битами хоста или применяют правило с ошибкой.
+    Стандарт: RFC 4632 §3.1. Для обозначения подсети используйте: {}"
+
+    security_regex_redos "Безопасность: Уязвимость ReDoS (катастрофический бэктрекинг)"
+    security_regex_redos_msg "Регулярное выражение содержит вложенные или пересекающиеся квантификаторы: '{}'.
+    Риск: Специально подобранная входная строка вызовет экспоненциальный перебор веток (Catastrophic Backtracking) и 100% загрузку CPU (отказ в обслуживании — ReDoS).
+    Стандарт: OWASP Regular Expression Denial of Service (ReDoS) / CWE-1333. Упростите группировку и уберите вложенные квантификаторы."
+
+    security_regex_no_anchors "Безопасность: Отсутствуют якоря границ ('^' и '$')"
+    security_regex_no_anchors_msg "Регулярное выражение не закреплено якорями границ или содержит '|' без группировки (используйте: {}).
+    Риск: Проверка сработает на частичное совпадение внутри строки (например, 'admin' совпадет с 'superadmin' или вредоносной инъекцией).
+    Стандарт: OWASP Input Validation Cheat Sheet. Для валидации целого значения оберните шаблон в '^...$'."
+
+    security_regex_greedy "Безопасность: Неограниченный жадный квантификатор ('.*')"
+    security_regex_greedy_msg "Обнаружен неограниченный жадный шаблон {} без лимита длины или набора символов.
+    Риск: Может захватить произвольно большой объем текста (включая управляющие символы) и спровоцировать замедление или обход фильтра.
+    Стандарт: OWASP Input Validation / CWE-400. Замените '.*' / '.+' на конкретный класс символов и квантификатор с лимитом (например, '[a-zA-Z0-9_-]{1,64}')."
+
+    security_regex_unescaped_dot "Безопасность: Неэкранированная точка '.' в домене"
+    security_regex_unescaped_dot_msg "В фрагменте '{}' точка '.' не экранирована и совпадает с любым символом.
+    Риск: Позволяет обойти проверку домена с помощью подставных имён (например, 'exampleXcom' или 'example-com' вместо 'example.com').
+    Стандарт: OWASP Input Validation Cheat Sheet. Экранируйте точку обратным слэшем: '{}'."
+
+    security_time_zero "Безопасность: Нулевая метка времени (Unix Epoch 0)"
+    security_time_zero_msg "Timestamp 0 соответствует 1 января 1970 года 00:00:00 UTC.
+    Риск: Обычно возникает из-за неинициализированной переменной; в проверках срока действия токенов или сертификатов приводит к мгновенному истечению или ошибке логики.
+    Стандарт: IEEE Std 1003.1 (POSIX Unix Time). Укажите актуальную метку времени."
+
+    security_url_scheme_not_allowed "Безопасность: схема URL не входит в стандартный allowlist ({}://)"
+    security_url_scheme_not_allowed_msg "Схема '{}://' не входит в стандартный allowlist (https, http, ws, wss).
+    Риск: необычные схемы часто используются для SSRF, чтения локальных файлов или контрабанды протоколов.
+    **Стандарт:** OWASP SSRF Prevention Cheat Sheet / CWE-918. Добавляйте #allow<security.url> только если схема действительно нужна и доверена."
+
+    security_url_dangerous_scheme "Безопасность: Опасная схема URI ({}://)"
+    security_url_dangerous_scheme_msg "Схема '{}://' часто используется для эксплуатации SSRF, чтения локальных файлов или атак на внутренние сервисы.
+    Риск: Позволяет читать системные файлы (file://) или отправлять команды во внутренние Redis/Memcached/SMTP (gopher://, dict://).
+    Стандарт: OWASP SSRF Prevention Cheat Sheet / CWE-918. Разрешайте только схему 'https://'."
+
+    security_url_credentials "Безопасность: Пароль или логин в URL"
+    security_url_credentials_msg "Обнаружены учётные данные ('{}@') непосредственно внутри строки URL.
+    Риск: Пароли в URL попадают в логи веб-серверов, историю запросов, заголовок Referer и системы мониторинга.
+    Стандарт: RFC 3986 §3.2.1 / CWE-598. Передавайте секреты через переменные окружения или заголовки авторизации."
+
+    security_url_cleartext_http "Безопасность: Незашифрованный протокол HTTP"
+    security_url_cleartext_http_msg "Открытый 'http://' передаёт данные без TLS-шифрования (рекомендуется: {}).
+    Риск: Трафик уязвим для перехвата и подмены (MITM) в публичных и недоверенных сетях.
+    Стандарт: OWASP Transport Layer Protection / CWE-319. Используйте 'https://' для внешних адресов."
+
+    security_allow_warning "YTL: #allow"
+    security_allow_warning_msg "Внимание! Использование директивы #allow отключает проверки безопасности и может привести к утечке данных. Если вы опытный пользователь и понимаете риски — вы можете продолжить, но разработчики YTL не несут ответственности за возможные утечки данных."
+    security_unknown_rule "YTL: неизвестное правило безопасности '{}' в директиве #allow"
+    security_unknown_rule_msg "Правило '{}' не распознано. Используйте security.<категория>, security.<категория>.all или известное правило, например security.ipv4.metadata."
+    security_hover_rule_not_found "Правило безопасности не найдено: {}"
+    security_hover_rule_not_found_msg "Проверка безопасности для '{}' не зарегистрирована."
+
+    security_ssrf_oast "Безопасность: Внешний OAST / Callback-домен (SSRF)"
+    security_ssrf_oast_msg "Хост '{}' относится к сервису перехвата запросов или туннелирования (Burp Collaborator / Interactsh / ngrok).
+    Риск: Наличие таких доменов в конфиге позволяет эксфильтрировать данные через Blind SSRF или открывает неконтролируемый туннель наружу.
+    Стандарт: OWASP SSRF Prevention Cheat Sheet / CWE-918. Укажите доверенный продакшен-домен."
+
+    security_ssrf_obfuscated_ip "Безопасность: Обфусцированный IPv4-адрес (обход SSRF)"
+    security_ssrf_obfuscated_ip_msg "Хост '{}' использует нестандартную числовую запись IPv4-адреса ({}).
+    Риск: Злоумышленники применяют десятичный (DWORD), шестнадцатеричный (Hex) или восьмеричный (Octal) формат IP для обхода SSRF-фильтров и доступа к облачным метаданным (169.254.169.254).
+    Стандарт: RFC 3986 §3.2.2 / CWE-918. Используйте стандартную запись из 4 десятичных октетов или доменное имя."
+
+    security_ssrf_wildcard_dns "Безопасность: Вшитый IP в Wildcard DNS (обход SSRF)"
+    security_ssrf_wildcard_dns_msg "Доменное имя {} содержит вшитый служебный IP-адрес ({}).
+    Риск: Wildcard DNS-резолверы преобразуют октеты или hex из поддомена напрямую в A/AAAA-запись, позволяя обойти фильтрацию доменов и обратиться к внутренней сети или облачным метаданным (IMDS).
+    Стандарт: OWASP SSRF Prevention Cheat Sheet / CWE-918. Используйте собственный домен со статическими DNS-записями."
+
+    security_ssrf_internal_host "Безопасность: Внутренний служебный или облачный хост (SSRF)"
+    security_ssrf_internal_host_msg "Обнаружен критический внутренний хост: {}.
+    Риск: Обращение к этому имени из серверного запроса открывает доступ к облачным метаданным (временным IAM-токенам и секретам), шлюзу хост-машины контейнера или внутренним сервисам кластера.
+    Стандарт: {} / CWE-918. Не допускайте внутренние имена хостов в пользовательских URL."
+
+
+    info_anycast_protocol "Инфо: Anycast-адрес сервиса IANA ({})"
+    info_anycast_protocol_msg "Адрес {} является глобально маршрутизируемым anycast-адресом IANA внутри 192.0.0.0/24.
+    **Справка:** Предназначен только для обнаружения PCP (192.0.0.9) или TURN (192.0.0.10); убедитесь, что он указан намеренно.
+    **Стандарт:** RFC 6890 / RFC 7723 / RFC 8155."
+
+    info_mac_vendor "Инфо: Определён производитель оборудования ({})"
+    info_mac_vendor_msg "OUI-префикс {} закреплён за производителем: {}.
+    **Справка:** Помогает отличить физические сетевые карты от виртуальных машин и контейнеров в сетевых конфигах.
+    **Стандарт:** IEEE Registration Authority (MA-L / OUI)."
+
+    info_mac_laa "Инфо: Локально-администрируемый MAC-адрес (LAA)"
+    info_mac_laa_msg "В первом октете ({}) выставлен бит U/L = 1 (второй младший бит).
+    **Справка:** Такой MAC назначен программно, принадлежит виртуальному интерфейсу или сгенерирован случайно (Docker, WSL, рандомизация на смартфонах), а не прошит на заводе.
+    **Стандарт:** IEEE 802 §8.2.2 (Universal/Local Address)."
+
+    info_ip_dns "Инфо: Публичный DNS-резолвер — {}"
+    info_ip_dns_msg "Адрес {} принадлежит публичному DNS-серверу: {} — {}.
+    **Справка:** Используется для разрешения доменных имён в интернете; убедитесь, что использование стороннего DNS разрешено политикой безопасности.
+    **Стандарт:** IANA / BGP Anycast DNS."
+
+    info_ip_private "Инфо: Приватный локальный IP-адрес"
+    info_ip_private_msg "Адрес {} входит в приватный диапазон: {}.
+    **Справка:** Предназначен для внутренних локальных сетей и VPN; не маршрутизируется в публичном интернете без NAT.
+    **Стандарт:** {}."
+
+    info_ip_loopback "Инфо: Локальный адрес петли (Loopback)"
+    info_ip_loopback_msg "Адрес {} указывает на локальный сетевой интерфейс самого устройства ({}).
+    **Справка:** Трафик остаётся внутри хоста и недоступен из внешней сети.
+    **Стандарт:** RFC 1122 / RFC 4291."
+
+    info_ip_link_local "Инфо: Link-Local / APIPA адрес ({})"
+    info_ip_link_local_msg "Адрес {} относится к локальному каналу — {}.
+    **Справка:** Назначается автоматически без DHCP и часто используется облачными сервисами метаданных; не маршрутизируется в публичном интернете.
+    **Стандарт:** {}."
+
+    info_ip_multicast "Инфо: Multicast-адрес ({})"
+    info_ip_multicast_msg "Адрес {} зарезервирован для групповой рассылки «один-ко-многим»: {}.
+    **Справка:** Не используется как обычный unicast-адрес хоста; трафик доставляется всем подписчикам группы.
+    **Стандарт:** {}."
+
+    info_ip_broadcast "Инфо: Ограниченный широковещательный адрес ({})"
+    info_ip_broadcast_msg "Адрес {} является ограниченным широковещательным адресом: {}.
+    **Справка:** Кадры рассылаются всем устройствам локального сегмента и не выходят за его пределы.
+    **Стандарт:** {}."
+
+    info_ip_imds "Инфо: Служебный эндпоинт облака / оркестратора (IMDS / API)"
+    info_ip_imds_msg "Адрес {} является критическим внутренним эндпоинтом: {}.
+    **Справка:** Серверные запросы на этот адрес могут раскрыть IAM-токены облака или секреты кластера (SSRF); не допускайте его в пользовательских URL.
+    **Стандарт:** {} / Cloud IMDSv1/v2 & Kubernetes Service."
+    
+    info_ip_rfc1918_a "10.0.0.0/8 (Class A — 16 777 216 адресов)"
+    info_ip_rfc1918_b "172.16.0.0/12 (Class B — 1 048 576 адресов)"
+    info_ip_rfc1918_c "192.168.0.0/16 (Class C — 65 536 адресов)"
+
+    info_ip_cgnat "Инфо: Общее адресное пространство / CGNAT (100.64.0.0/10)"
+    info_ip_cgnat_msg "Адрес {} входит в общее адресное пространство провайдеров: {}.
+    **Справка:** Промежуточная зона между приватными сетями и интернетом (часто используется в CGNAT и VPN вроде Tailscale); не маршрутизируется в публичном интернете.
+    **Стандарт:** {}."
+
+    info_uuid_v7 "Инфо: Временной UUIDv7 (RFC 9562)"
+    info_uuid_v7_msg "Время генерации, извлечённое из 48-битного Unix-префикса: {} ({} мс).
+    **Справка:** UUIDv7 сочетает хронологическую сортировку с точностью до миллисекунды и 74 бита случайной энтропии без утечки MAC-адреса.
+    **Стандарт:** RFC 9562 §5.7."
+
+    info_uuid_v4 "Инфо: Случайный UUIDv4 (RFC 9562)"
+    info_uuid_v4_msg "Стандартный UUID 4-й версии со 122 битами случайной энтропии и вариантом RFC 9562.
+    **Справка:** Не раскрывает MAC-адрес и время создания; подходит для непредсказуемых идентификаторов и токенов при генерации через CSPRNG.
+    **Стандарт:** RFC 9562 §5.4."
+
+    info_uuid_v8 "Инфо: Кастомный UUIDv8 (RFC 9562)"
+    info_uuid_v8_msg "UUID 8-й версии, выделяющий 122 бита под пользовательский или экспериментальный формат данных.
+    **Справка:** Внутренняя структура битов определяется разработчиком, а не стандартом IETF — не стоит полагаться на сортировку по времени или криптостойкость без проверки генератора.
+    **Стандарт:** RFC 9562 §5.8."
+
+    info_url_port_default "{} (по умолчанию)"
+    info_url_port_none "нет"
+
+    info_port_valve_game "Инфо: Порт игрового сервера Valve (27015)"
+    info_port_valve_game_msg "Основной порт выделенных серверов на движках GoldSrc, Source и Source 2 (CS 1.6, CS:Source, CS:GO, CS2, L4D / L4D2, TF2, Garry's Mod, Dota 2).
+    **Протоколы:** UDP — игровой трафик и запросы состояния, TCP — RCON.
+    **Стандарт:** Valve Developer Community (Dedicated Server)."
+
+    info_port_valve_extra "Инфо: Дополнительный порт игрового сервера Valve ({})"
+    info_port_valve_extra_msg "Запасной порт ({}) для выделенных серверов GoldSrc, Source и Source 2, когда 27015 уже занят.
+    **Справка:** Серверы перебирают диапазон 27014–27019 в поисках свободного порта; 27017 также занят MongoDB, поэтому предупреждение по БД выводится отдельно.
+    **Стандарт:** Valve Developer Community (Dedicated Server)."
+
+    info_port_sourcetv "Инфо: Порт трансляций SourceTV / HLTV (27020)"
+    info_port_sourcetv_msg "Стандартный порт трансляций SourceTV, HLTV, GOTV (CS:GO) и CSTV (CS2), задаётся через +tv_port (UDP).
+    **Справка:** При закрытом просмотре ограничивайте доступ фаерволом или паролями tv_password / tv_relaypassword.
+    **Стандарт:** Valve Developer Community (SourceTV / HLTV)."
+
+    info_port_steam_client "Инфо: Клиентский порт Steam / Source (27005)"
+    info_port_steam_client_msg "Стандартный порт клиента Steam и игр на движках GoldSrc, Source и Source 2, задаётся через +clientport (UDP).
+    **Справка:** Для нескольких ПК за одним роутером назначают разные порты из 27005–27032 (кроме 27020).
+    **Стандарт:** Steam Support / Valve Developer Community."
+
+    info_port_steam_dedicated "Инфо: Исходящий порт выделенного сервера Steam (26900)"
+    info_port_steam_dedicated_msg "Служебный порт выделенного сервера для связи с инфраструктурой Steam, задаётся параметром -sport (UDP).
+    **Справка:** Нужен для мастер-сервера, VAC и мастерской; держите открытым на исходящий трафик.
+    **Стандарт:** Valve Developer Community (Dedicated Server)."
+
+    info_url_parsed "Инфо: Корректный URL-адрес"
+    info_url_parsed_msg "Схема: {} | Хост: {} | Порт: {} | Путь: {}.
+    **Справка:** Используется защищённый протокол или доверенный локальный интерфейс без встроенных паролей.
+    **Стандарт:** RFC 3986 (URI Generic Syntax)."
+
+    info_email_valid "Инфо: Корректный Email-адрес"
+    info_email_valid_msg "Адрес: {} | Локальная часть: {} | Домен: {}.
+    **Справка:** Синтаксис соответствует RFC 5321/5322 без кавычек, пробелов и IP-литералов; существование ящика и доставляемость нужно проверять отдельно.
+    **Стандарт:** RFC 5321 / RFC 5322 (SMTP / Internet Message Format)."
+
+    strict_type_ipv4 "IPv4-адрес"
+    strict_type_ipv4_port "IPv4-адрес с обязательным портом (ip:port)"
+    strict_type_ipv6 "IPv6-адрес"
+    strict_type_ipv6_port "IPv6-адрес с обязательным портом ([ipv6]:port)"
+    strict_type_cidr "CIDR-подсеть"
+    strict_type_cidr_port "CIDR-подсеть с обязательным портом (cidr:port)"
+    strict_type_mac "MAC-адрес"
+    strict_type_uuid "UUID"
+    strict_type_port "TCP/UDP порт"
+    strict_type_email "Email-адрес"
+    strict_type_url "URL"
+    strict_type_regex "Регулярное выражение"
+    template_type_string "Текстовая строка"
+    template_type_int "Целое число"
+    template_type_float "Число с плавающей точкой"
+    template_type_bool "Логическое значение (@true/@false)"
+    template_type_range "Числовой диапазон (например, 1~10)"
+    template_type_percentage "Процентное значение (например, 12%)"
+    template_type_vec2 "Двумерный вектор (например, (1, 2))"
+    template_type_vec3 "Трёхмерный вектор (например, (1, 2, 3))"
+
+    completion_example "Пример: `{}`"
+    completion_suggest "Предложить"
+    completion_suppress_security_type "Подавить предупреждения security.{} для следующего поля или блока"
+    completion_choose_security "Выберите проверку безопасности для подавления"
+    completion_suppress_security "Подавить предупреждения безопасности для следующего поля или блока"
+    completion_block "Блок"
+    completion_block_detail "Блок {}"
+    completion_block_doc "**Блок** `{}`"
+    completion_template "Шаблон {}"
+    completion_template_detail "Шаблон {}"
+    completion_template_doc "**Шаблон** `{}`"
+    completion_boolean_detail "Логическая константа `{}`"
+    completion_constant_detail "Константа `{}`"
+
+    hover_include_desc "Подключает другой YTL-файл на корневом уровне."
+    hover_const_desc "Это поле неизменяемое. Его нельзя изменить в дочерних блоках или Realm."
+    hover_realm_desc "Оверлей окружения ({}). Переопределяет поля без дублирования кода."
+    hover_field_reference_title "**Ссылка на поле** `{}`"
+    hover_type_line "- **Тип:** `{}`"
+    hover_value_line "- **Значение:** `{}`"
+    hover_declared_line "- **Объявлено в:** `{}` в `{}:{}`"
+    hover_chain_line "- **Цепочка:** `{}`"
+    hover_unresolved_title "**Неразрешённая ссылка на поле** `{}`"
+    hover_current_file "текущий файл"
+    reference_untyped "без типа"
+    reference_empty "(пусто)"
+    reference_field_title "**Поле** `{}.{}`"
+    reference_field_type_line "- Тип: `{}`"
+    reference_field_value_line "- Значение: `{}`"
+    reference_field_declared_line "- Объявлено в строке {}"
+
+    template_unknown "YTL: неизвестный шаблон"
+    template_unknown_msg "Шаблон '{}' не объявлен в этом документе."
+    template_arity "Шаблон '{}' ожидает {} аргумент(ов), получено {}"
+    template_arity_msg "Шаблон '{}' принимает {} параметр(ов)."
+    template_recursion "YTL: циклическое создание шаблона"
+    template_recursion_msg "Цикл раскрытия шаблона: {}."
+    template_duplicate "YTL: повторное имя шаблона"
+    template_duplicate_msg "Имя шаблона '{}' уже объявлено в этом документе."
+    template_param_type_required "YTL: обязателен явный тип параметра шаблона (шаблон '{}', параметр '{}')"
+    template_param_type_required_msg "Параметр '{}' шаблона '{}' не имеет явного типа. Укажите тип после '>'."
+    template_unknown_type "YTL: неизвестный тип параметра шаблона '{}' (шаблон '{}', параметр '{}')"
+    template_unknown_type_msg "Используйте один из поддерживаемых типов параметров шаблона: {}."
+    template_missing_colon "Пропущено ':' после заголовка Template"
+    template_missing_colon_msg "Добавьте ':' после закрывающей ')'."
+    template_empty_body_with_params "YTL: тело шаблона не может быть пустым (шаблон '{}')"
+    template_empty_body_with_params_msg "Шаблон '{}' объявляет параметры, но не имеет тела. Добавьте хотя бы одно поле."
+    template_empty_body "YTL: пустое тело шаблона (шаблон '{}')"
+    template_empty_body_msg "Шаблон '{}' не содержит полей, вложенных блоков или выражений."
+    template_unused_param "YTL: неиспользуемый параметр шаблона '{}' (шаблон '{}')"
+    template_unused_param_msg "Параметр '{}' шаблона '{}' нигде не используется в теле шаблона."
+    template_remove_unused_param_action "Удалить неиспользуемый параметр '{}' из шаблона '{}'"
+    template_type_mismatch "YTL: несовпадение типа аргумента шаблона (шаблон '{}', аргумент {}: ожидается '{}', получено '{}')"
+    template_type_mismatch_msg "Шаблон '{}' ожидает аргумент типа '{}', но получил '{}'. Преобразуйте значение или измените тип параметра в объявлении шаблона."
+    template_no_matching_overload "Шаблон '{}' не принимает {} аргумент(ов)"
+    template_no_matching_overload_msg "Доступные сигнатуры: {}"
+    template_arg_type_mismatch "Неверный тип аргумента '{}' в шаблоне '{}'"
+    template_arg_type_mismatch_msg "ожидается '{}', получено '{}'. Доступные сигнатуры: {}"
+
+    template_value_type_mismatch "YTL: значение не соответствует типу параметра шаблона '{}'"
+    template_value_type_mismatch_msg "Значение '{}' нельзя использовать там, где требуется тип параметра шаблона '{}'."
+
+    signature_help_prefix "Template {}("
+    signature_help_param_type "**Тип:** `{}` — {}"
+    signature_help_untyped "не указан"
+    signature_help_used_fields "**Используется в полях тела шаблона:**"
+    signature_help_not_used "Этот параметр не используется в теле шаблона."
+    signature_help_field "- `{}`: `{}`"
+    signature_help_field_same "- `{}`"
+
+    code_action_insert_inherited "Вставить все наследуемые поля ({})"
+    code_action_insert_parent "Вставить все поля из родителя ({})"
+    code_action_select_fields_prompt "Выбрать поля для вставки..."
+    code_action_select_fields "Выбрать поля"
+
+    log_server_ready "YTL Server {} (Cached CST) готов"
+    log_scanning_workspace "Сканирование рабочей области: {}"
+    log_diagnostics_header "--- Диагностика для {} ---"
+    log_line_format "[{}] Строка {}: {}"
+
+    block_duplicate_name "YTL: повторяющееся имя блока"
+    block_duplicate_name_msg "Имя блока '{}' уже используется в этом объявлении."
+
+    reference_error_depth "Глубина ссылки превышает {}."
+    reference_error_block_not_found "Блок '{}' не найден."
+    reference_error_field_not_found "Поле '{}' не найдено в блоке '{}'."
+    reference_error_cycle "Цикл ссылок: {}."
+    reference_error_type_mismatch "Поле '{}' ожидает тип '{}', но '{}' разрешается в '{}'."
+
+    rename_invalid_name "YTL: недопустимое имя для переименования"
+    rename_invalid_name_msg "Имя '{}' не является допустимым идентификатором YTL. Используйте буквы, цифры, '_' или '-', без пробелов, '>', ':', и кавычек; нельзя использовать ключевые слова и встроенные типы."
+    rename_not_renameable "YTL: переименование здесь недоступно"
+    rename_not_renameable_msg "Переименовывать можно только пользовательские имена шаблонов, реальмов, блоков, полей и переменных."
+
+    append_explicit_type "YTL: для добавляемого поля нельзя указывать тип"
+    append_explicit_type_msg "Поле '+{}' автоматически наследует тип от '{}'. Уберите '> {}'."
+    append_field_not_found "YTL: у добавляемого поля нет объявления"
+    append_field_not_found_msg "Поле '{}' не объявлено в текущем блоке, поэтому '+{}' не может наследовать тип."
+    append_field_untyped "YTL: невозможно унаследовать тип добавляемого поля"
+    append_field_untyped_msg "У поля '{}' нет явного типа после '>', поэтому '+{}' не может унаследовать тип."
+    append_missing_name "YTL: после '+' не указано имя поля"
+    append_missing_name_msg "Запишите '+<имя> <значение>', где <имя> — существующее поле в этом блоке."
+    remove_field_not_found "YTL: у удаляемого поля нет объявления"
+    remove_field_not_found_msg "Поле '{}' не объявлено в текущем блоке, поэтому '-{}' не может удалять элементы."
+    remove_field_not_array "YTL: нельзя удалять элементы из поля, которое не является массивом"
+    remove_field_not_array_msg "Поле '{}' должно быть массивом, чтобы использовать '-{}'."
+    remove_missing_name "YTL: после '-' не указано имя поля"
+    remove_missing_name_msg "Запишите '-<имя> [<значения>]', где <имя> — существующее поле-массив в этом блоке."
+    remove_would_empty "YTL: удаление опустошит массив"
+    remove_would_empty_msg "Нельзя удалить все элементы поля '{}': должен остаться хотя бы один элемент."
+    append_legacy_syntax "YTL: синтаксис ':[+...]' удалён"
+    append_legacy_syntax_msg "Встроенный синтаксис ':[+...]' больше не поддерживается. Записывайте каждое добавляемое значение отдельной строкой '+<имя> <значение>'."
+    hover_append_title "**Добавление `+{}` к `{}`**"
+    hover_append_type_line "Унаследованный тип: `{}`"
+    hover_append_missing_type "У поля `{}` нет явного типа после `>`, который можно унаследовать."
+    hover_append_not_found "Поле `{}` не объявлено в текущем блоке."
+    inlay_append_one "+{} элемент"
+    inlay_append_few "+{} элемента"
+    inlay_append_many "+{} элементов"

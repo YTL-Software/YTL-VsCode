@@ -2,19 +2,19 @@
   "name": "ytl",
   "displayName": "YTL",
   "description": "YTL (Yggdrasil Template Language) is a new minimalist text format designed for configurations, logs, and declarative data structures. Its defining feature is a tree-like architecture and unique inverted inheritance that completely eliminates code duplication and visual clutter.",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "icon": "icon.jpg",
   "publisher": "Regent",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Regentq/YTL"
+    "url": "git+https://github.com/Regentq/YTL.git"
   },
   "main": "./extension.js",
   "dependencies": {
     "vscode-languageclient": "^9.0.1"
   },
   "engines": {
-    "vscode": "^1.80.0"
+    "vscode": "^1.146.0"
   },
   "categories": [
     "Programming Languages"
@@ -24,16 +24,39 @@
       {
         "command": "ytl.switchLanguage",
         "title": "YTL: switch language (EN/RU)"
+      },
+      {
+        "command": "ytl.addCliToPath",
+        "title": "YTL: Add CLI to System PATH"
       }
     ],
     "configuration": {
-      "title": "YTL Configuration",
+      "title": "YTL: Settings",
       "properties": {
         "ytl.language": {
           "type": "string",
-          "enum": ["en", "ru"],
+          "enum": [
+            "en",
+            "ru"
+          ],
           "default": "en",
           "description": "Language for YTL diagnostics (English / Русский)"
+        },
+        "ytl.inlayHints.mode": {
+          "type": "string",
+          "enum": [
+            "offUnlessPressed",
+            "on",
+            "onUnlessPressed",
+            "off"
+          ],
+          "default": "on",
+          "description": "Inlay hints display mode (offUnlessPressed: show while Ctrl+Alt is held, on: always, onUnlessPressed: hide while Ctrl+Alt is held, off: disabled)"
+        },
+        "ytl.codeLens.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show CodeLens with the Template call reference count above Template declarations."
         }
       }
     },
@@ -59,10 +82,74 @@
     ],
     "configurationDefaults": {
       "[ytl]": {
-        "editor.formatOnType": true,
+        "editor.defaultFormatter": "Regent.ytl",
+        "editor.formatOnSave": true,
+        "editor.formatOnType": false,
+        "editor.codeLens": true,
         "editor.insertSpaces": true,
-        "editor.tabSize": 4
+        "editor.tabSize": 4,
+        "editor.semanticHighlighting.enabled": true,
+        "editor.inlayHints.enabled": "on",
+        "editor.inlayHints.maximumLength": 0
       }
-    }
-  }
+    },
+    "semanticTokenScopes": [
+      {
+        "language": "ytl",
+        "scopes": {
+          "typeAnnotation": [
+            "storage.type"
+          ],
+          "ipv4": [
+            "variable.other.enummember"
+          ],
+          "cidr": [
+            "constant.other.color"
+          ],
+          "ipv6": [
+            "constant.other.color"
+          ],
+          "mac": [
+            "entity.name.function"
+          ],
+          "uuid": [
+            "variable.other.constant"
+          ],
+          "env": [
+            "variable.parameter"
+          ],
+          "constField": [
+            "variable.language"
+          ],
+          "endpointPort": [
+            "constant.other.color"
+          ],
+          "booleanConstant": [
+            "constant.language.boolean.ytl"
+          ],
+          "nullConstant": [
+            "constant.language.null.ytl"
+          ],
+          "specialNumber": [
+            "constant.numeric.special.ytl"
+          ]
+        }
+      }
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/vscode": "^1.146.0",
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Regentq/YTL/issues"
+  },
+  "homepage": "https://github.com/Regentq/YTL#readme"
 }

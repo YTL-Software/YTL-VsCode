@@ -1,0 +1,353 @@
+# ============================================================================
+# YTL intentional failure corpus.
+# Every section contains invalid syntax, invalid typed values, broken
+# references or malformed directives. The parser and validator must recover,
+# report diagnostics and never panic.
+# Expected result: many ERROR diagnostics and no panic.
+# ============================================================================
+
+InvalidIpv4:
+    too_short > ipv4 1.2.3
+    too_long > ipv4 1.2.3.4.5
+    octet_over > ipv4 999.1.1.1
+    all_over > ipv4 999.999.999.999
+    leading_zero > ipv4 01.2.3.4
+    all_leading_zero > ipv4 001.002.003.004
+    empty_octet > ipv4 1..3.4
+    leading_dot > ipv4 .1.2.3
+    trailing_dot > ipv4 1.2.3.
+    only_dots > ipv4 ....
+    with_cidr > ipv4 1.2.3.4/24
+    with_port > ipv4 1.2.3.4:80
+    hex_octet > ipv4 0x7f.0.0.1
+    alpha_suffix > ipv4 1.2.3.4a
+    negative > ipv4 -1.2.3.4
+    plus_prefix > ipv4 +1.2.3.4
+    spaces_inside > ipv4 1.2.3. 4
+    too_many_chars > ipv4 1234.2.3.4
+    underscore > ipv4 1_2_3_4
+    quoted > ipv4 "1.2.3.4"
+    single_quoted > ipv4 '1.2.3.4'
+    unicode_digits > ipv4 ١.٢.٣.٤
+    fullwidth > ipv4 １.２.３.４
+    localhost_name > ipv4 localhost
+    dot_comma > ipv4 1,2,3,4
+    bracketed > ipv4 [1.2.3.4]
+    wildcard > ipv4 1.2.*.4
+    slash_only > ipv4 /
+    backslash > ipv4 1.2.3.4\\
+    empty > ipv4
+    missing_value_only_arrow > ipv4
+
+InvalidIpv6:
+    triple_colon > ipv6 2001:db8:::1
+    two_double_colons > ipv6 2001:db8::1::2
+    group_too_long > ipv6 12345::1
+    bad_hex > ipv6 gggg::1
+    too_few_groups > ipv6 2001:db8:1
+    too_many_groups > ipv6 1:2:3:4:5:6:7:8:9
+    missing_group > ipv6 1:2:3:4:5:6:7
+    embedded_bad_v4 > ipv6 ::ffff:999.1.1.1
+    with_cidr > ipv6 2001:db8::1/64
+    bracketed > ipv6 [::1]
+    trailing_colon > ipv6 2001:db8::1:
+    leading_colon > ipv6 :2001:db8::1
+    only_colons > ipv6 ::::
+    empty > ipv6
+    missing_value_only_arrow > ipv6
+    quoted > ipv6 "2001:db8::1"
+    single_quoted > ipv6 '2001:db8::1'
+    spaces > ipv6 2001:db8:: 1
+    zone_no_interface > ipv6 fe80::1%
+    zone_bad > ipv6 fe80::1%eth0:bad
+    embedded_v4_last > ipv6 2001:db8::1.2.3.4
+    embedded_v4_middle > ipv6 2001:db8::1.2.3.4:5
+    double_dot > ipv6 2001:db8::1..2
+    unicode_colon > ipv6 2001：db8::1
+    reversed_group > ipv6 2001:db8::1:0:0:0:0:0:0
+    too_many_chars > ipv6 fffff:fffff::1
+    bracket_unclosed > ipv6 [2001:db8::1
+    percent_bad > ipv6 fe80::1%%
+    port_suffix > ipv6 [::1]:8080
+
+InvalidCidr:
+    prefix_over_v4 > cidr 10.0.0.0/33
+    prefix_negative > cidr 10.0.0.0/-1
+    prefix_alpha > cidr 10.0.0.0/abc
+    prefix_empty > cidr 10.0.0.0/
+    ip_empty > cidr /24
+    double_prefix > cidr 10.0.0.0/24/32
+    missing_prefix > cidr 192.168.1.1
+    range_instead > cidr 1.1.1.0-1.1.1.255
+    tilde_range > cidr 1.1.1.0~1.1.1.255
+    netmask > cidr 10.0.0.0/255.255.255.0
+    space_before_prefix > cidr 10.0.0.0 /24
+    space_after_prefix > cidr 10.0.0.0/ 24
+    backslash > cidr 10.0.0.0\\24
+    bad_ip > cidr 999.0.0.0/24
+    short_ip > cidr 10.0.0/24
+    leading_zero_prefix > cidr 10.0.0.0/024
+    prefix_over_v6 > cidr 2001:db8::/129
+    prefix_empty_v6 > cidr 2001:db8::/
+    double_prefix_v6 > cidr 2001:db8::/64/32
+    bad_ip_v6 > cidr gggg::/64
+    only_slash > cidr /
+    empty > cidr
+    quoted > cidr "10.0.0.0/8"
+    missing_value_only_arrow > cidr
+    with_port > cidr 10.0.0.0/8:8080
+    double_dot > cidr 10..0.0/8
+    unicode_slash > cidr 10.0.0.0／8
+    plus_prefix > cidr 10.0.0.0/+24
+    too_many_chars > cidr 10.0.0.0/00000024
+
+InvalidUuid:
+    too_short > uuid 550e8400-e29b-41d4-a716-44665544000
+    too_long > uuid 550e8400-e29b-41d4-a716-4466554400000
+    unhyphenated > uuid 550e8400e29b41d4a716446655440000
+    braces > uuid {550e8400-e29b-41d4-a716-446655440000}
+    urn > uuid urn:uuid:550e8400-e29b-41d4-a716-446655440000
+    bad_hex > uuid 550e8400-e29b-41d4-a716-44665544000g
+    underscores > uuid 550e8400_e29b_41d4_a716_446655440000
+    colons > uuid 550e8400:e29b:41d4:a716:446655440000
+    too_few_groups > uuid 550e8400-e29b-41d4-a716
+    extra_group > uuid 550e8400-e29b-41d4-a716-446655440000-extra
+    bad_hyphens > uuid 550e8400–e29b–41d4–a716–446655440000
+    quoted > uuid "550e8400-e29b-41d4-a716-446655440000"
+    single_quoted > uuid '550e8400-e29b-41d4-a716-446655440000'
+    spaces > uuid 550e8400 e29b 41d4 a716 446655440000
+    name > uuid not-a-uuid
+    number > uuid 12345
+    empty > uuid
+    missing_value_only_arrow > uuid
+    wrong_hyphen_positions > uuid 550e840-0e29b-41d4-a716-446655440000
+    just_dashes > uuid -------- ---- ---- ---- ------------
+    unicode_hex > uuid 550e8400-e29b-41d4-a716-44665544000а
+    only_nil_text > uuid nil
+    upper_case_urn > uuid URN:UUID:550E8400-E29B-41D4-A716-446655440000
+    mixed_separator > uuid 550e8400-e29b_41d4-a716-446655440000
+    slash > uuid 550e8400/e29b/41d4/a716/446655440000
+
+InvalidMac:
+    too_short > mac 00:11:22:33:44
+    too_long > mac 00:11:22:33:44:55:66
+    bad_hex > mac GG:11:22:33:44:55
+    mixed_separators > mac 00-11-22-33-44:55
+    double_colons > mac 00::11:22:33:44:55
+    dot_grouping > mac 0011.2233.4455.66
+    short_group > mac 00:11:22:33:44:5
+    long_group > mac 00:11:22:33:44:555
+    too_many_groups > mac 00:11:22:33:44:55:66:77
+    dotted_wrong_group > mac 00.11.22.33.44.55
+    quoted > mac "00:11:22:33:44:55"
+    single_quoted > mac '00:11:22:33:44:55'
+    spaces > mac 00 11 22 33 44 55
+    negative > mac -1:22:33:44:55:66
+    empty > mac
+    missing_value_only_arrow > mac
+    only_separators > mac :: :: :: :: :: ::
+    all_dots > mac ...........
+    prefix_text > mac mac_00:11:22:33:44:55
+    unicode_hex > mac 00:11:22:33:44:5а
+    slash > mac 00/11/22/33/44/55
+    underscore > mac 00_11_22_33_44_55
+    trailing_separator > mac 00:11:22:33:44:55:
+    leading_separator > mac :00:11:22:33:44:55
+    wrong_eui64 > mac 00:11:22:33:44:55:66:77:88
+    empty_group > mac 00:11::33:44:55
+
+InvalidPort:
+    over > port 70000
+    max_plus_one > port 65536
+    negative > port -1
+    plus > port +1
+    alpha > port abc
+    suffix > port 12a
+    prefix > port a12
+    float > port 1.5
+    hex > port 0x50
+    quoted > port "8080"
+    single_quoted > port '8080'
+    spaces > port 80 80
+    too_many_digits > port 999999
+    leading_zero_long > port 000000
+    float_suffix > port 65535.0
+    fullwidth > port ８０
+    arabic_digits > port ٨٠
+    comma > port 80,443
+    slash > port 80/443
+    empty > port
+    missing_value_only_arrow > port
+    exponent > port 8e3
+    colon > port 80:443
+    unicode > port ８０８０
+    max_i32 > port 2147483647
+    min_i32 > port -2147483648
+
+InvalidUrl:
+    empty > url
+    missing_value_only_arrow > url
+    only_scheme > url https://
+    only_http_scheme > url http://
+    space_in_host > url https://exa mple.com/
+    port_over > url https://example.com:70000/
+    port_alpha > url https://example.com:abc/
+    encoded_control > url https://example.com/%00
+    unclosed_ipv6 > url https://[::1
+    bad_ipv4_host > url https://192.168.1.999/
+    leading_dash_host > url https://-bad.example.com/
+    double_dot_host > url https://bad..example.com/
+    missing_scheme > url example.com/path
+    one_slash > url http:/example.com
+    empty_scheme > url ://example.com
+    empty_path_host > url https:///path
+    backslash > url https://example.com\\path
+    quoted > url "https://example.com"
+    single_quoted > url 'https://example.com'
+    whitespace > url https://example.com path
+    ipv6_port_over > url https://[::1]:99999/
+    ipv6_port_negative > url https://[::1]:-1/
+    userinfo_only > url https://user@:80/
+    bad_scheme_chars > url ht!tp://example.com
+    double_scheme > url https://http://example.com
+    unicode_host > url https://пример.рф/
+    percent_bad > url https://example.com/%zz
+    empty_host > url https:/// 
+    newline_escape > url "https://example.com/\n"
+
+InvalidRegex:
+    empty > regex y''
+    unclosed_class > regex y'^[a-z+$'
+    reversed_range > regex y'^[z-a]+$'
+    double_quantifier > regex y'^a**$'
+    quantifier_anchor > regex y'^*abc$'
+    repeated_plus > regex y'^a++$'
+    unclosed_group > regex y'^(abc$'
+    unopened_group > regex y'^abc)$'
+    trailing_backslash > regex y'^abc\'
+    lookbehind > regex y'(?<=prefix)[a-z]+$'
+    lookahead_only > regex y'^(?=abc)def$'
+    negative_lookahead > regex y'^(?!abc)def$'
+    bad_unicode_property > regex y'^[\p{Bogus}]+$'
+    bad_posix_class > regex y'^[[:bogus:]]+$'
+    bad_escape > regex y'^\q+$'
+    bad_hex_escape > regex y'^\x{110000}$'
+    bad_unicode_escape > regex y'^\u{FFFFFFFF}$'
+    huge_repetition > regex y'^a{1000000000}$'
+    bad_class_range > regex y'^[a-\d]+$'
+    unclosed_unicode > regex y'^\p{L'
+    unicode_literal > regex y'^[а-я]+$'
+    emoji_literal > regex y'^🔥+$'
+    nested_unclosed > regex y'^((abc)$'
+    two_lookarounds > regex y'^(?=a)(?<=b)c$'
+    class_space > regex y'^[ ]+$'
+    duplicate_flags > regex y'^(?i)(?i)abc$'
+    empty_alternation > regex y'^a||b$'
+    control_literal > regex y'^[\x00]+$'
+    dot_unclosed > regex y'^abc.'
+
+ReferenceFailures:
+    good_port > port 8080
+    missing_block > port *NoSuchBlock.port
+    missing_field > port *ReferenceFailures.nope
+    missing_deep_block > port *NoSuchBlock.Nested.field
+    type_mismatch > port *MacTargets.mac_value
+    broken_reference > port *broken
+    dotted_broken > port *broken.ref.more
+    naked_star > port *
+    empty_reference > port *.
+    trailing_dot_reference > port *ReferenceFailures.
+    leading_dot_reference > port *..port
+    cycle_a > port *ReferenceFailures.cycle_b
+    cycle_b > port *ReferenceFailures.cycle_a
+    self_cycle > port *ReferenceFailures.self_cycle
+    invalid_char > port *ReferenceFailures.bad-name!field
+    space_reference > port *ReferenceFailures.good_port extra
+    quoted_reference > port "*ReferenceFailures.good_port"
+    reference_to_string > port *StringTargets.plain_text
+    reference_to_cidr > port *CidrTargets.network
+    reference_to_regex > port *RegexTargets.pattern
+    reference_to_uuid > port *UuidTargets.value
+
+MacTargets:
+    mac_value > mac 00:0C:29:AA:BB:CC
+    mac_broadcast > mac ff:ff:ff:ff:ff:ff
+
+StringTargets:
+    plain_text "not a typed value"
+
+CidrTargets:
+    network > cidr 10.0.0.0/24
+
+RegexTargets:
+    pattern > regex y'^[a-z]+$'
+
+UuidTargets:
+    value > uuid 9f1c2d3e-4a5b-4c6d-8e7f-0123456789ab
+
+MalformedTypes:
+    no_type_value > ipv4
+    no_type_and_value >
+    double_arrow > > ipv4 1.1.1.1
+    unknown_type > ipv44 1.1.1.1
+    unknown_type_caps > IPV4X 1.1.1.1
+    unknown_type_subnet > subnet 10.0.0.0/8
+    unknown_type_string > string "hello"
+    unknown_type_int > int 42
+    quoted_ipv4 > ipv4 "1.1.1.1"
+    quoted_port > port "8080"
+    quoted_uuid > uuid "550e8400-e29b-41d4-a716-446655440000"
+    quoted_mac > mac "00:11:22:33:44:55"
+    quoted_cidr > cidr "10.0.0.0/8"
+    quoted_regex > regex "y'^[a-z]+$'"
+    bad_typed_email > email not-an-email
+    bad_typed_email_short > email a@b
+    typed_value_extra > ipv4 1.1.1.1 2.2.2.2
+    typed_regex_text > regex not-a-regex-literal
+    typed_url_text > url not-a-url
+    typed_port_float > port 80.5
+    typed_empty_quotes > ipv4 ""
+    typed_only_spaces > ipv4 "   "
+    type_with_slash > ipv4/v6 1.1.1.1
+    type_with_brackets > [ipv4] 1.1.1.1
+    type_with_equals > =ipv4 1.1.1.1
+
+MalformedDirectivesAndPlacement:
+    #allow<security.unknown>
+    #allow<security.ipv4
+    #allow<security.ipv4>x
+    #allow<security.>
+    #allow<security>
+    #allow()
+    #allow(security.unknown)
+    # allow<security.ipv4>
+    ##allow<security.ipv4>
+    #allow<security.ipv4>> 
+    later_ipv4 > ipv4 169.254.169.254
+
+Bad@Name:
+    field_after_bad_block 1
+
+A, A:
+    duplicate_declaration 1
+
+Const port 8080
+ConstScoped:
+    port 8081
+
+Realm "prod":
+    outside_realm 1
+
+IncludeAllows:
+    Include malformed.ytl
+
+StrayBrackets:
+    close_bracket ]
+    close_paren )
+    close_brace }
+    nested_wrong ])
+    open_paren (
+
+UnclosedFinal:
+    array > ipv4 [1.1.1.1
+    text "never closed

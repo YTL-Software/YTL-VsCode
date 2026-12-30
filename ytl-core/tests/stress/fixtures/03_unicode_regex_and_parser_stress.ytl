@@ -1,0 +1,348 @@
+# ============================================================================
+# YTL parser / UTF-8 / UTF-16 position and regex stress fixture.
+# Contains Cyrillic, CJK, Arabic, combining marks, emoji sequences and
+# intentionally unsupported lookaround regex patterns to exercise error paths.
+# Expected result: no panic. Some regex/diagnostic errors are intentional.
+# ============================================================================
+
+UnicodeBlocks:
+    Привет > email user@example.com
+    Порт > port 8080
+    Адрес > url https://example.com/путь
+    Идентификатор > uuid 9f1c2d3e-4a5b-4c6d-8e7f-0123456789ab
+    Сеть > cidr 10.0.0.0/8
+    Адрес_узла > ipv4 10.1.2.3
+    Шестнадцатеричный > ipv6 2001:db8::1
+    Адрес_канальный > mac 00:0C:29:AA:BB:CC
+    Шаблон > regex y'^[\p{L}\p{N}_-]+$'
+    Обычный_текст "Кириллица, пробелы и знаки: Привет, мир!"
+
+服务器:
+    имя > email admin@example.com
+    端口 > port 443
+    地址 > url https://例子.测试/路径?查询=值
+    网络 > cidr 2001:db8::/32
+    主机 > ipv6 2001:db8::10
+    标识 > uuid 018f6e2c-1a2b-7c3d-8e4f-5a6b7c8d9e0f
+    普通字段 "你好，世界！这是一段中文文本。"
+    空值 ""
+
+الخادم_العربي:
+    المنفذ > port 8080
+    العنوان > url https://مثال.إختبار/مسار
+    الشبكة > cidr 192.168.0.0/16
+    المضيف > ipv4 192.168.1.1
+    المعرف > uuid 9f1c2d3e-4a5b-4c6d-8e7f-0123456789ab
+    النمط > regex y'^[\p{Arabic}\p{N}]+$'
+    نص_عادي "مرحبا بالعالم! هذه جملة عربية للاختبار."
+
+EmojiAndCombiningMarks:
+    family "👨‍👩‍👧‍👦"
+    flag "🇷🇺"
+    fire "🔥"
+    skin_tone "👩🏽‍💻"
+    rocket "🚀🚀🚀"
+    mixed "👨‍👩‍👧‍👦 🇷🇺 🔥 👩🏽‍💻"
+    combining "e\u{0301} a\u{0308} o\u{0302} n\u{0303}"
+    key_🔥 7
+    key_🇷🇺 8
+    key_👨‍👩‍👧‍👦 9
+    key_Привет 10
+    key_你好 11
+    key_مرحبا 12
+    comment_only_íîï 13
+
+ParseAndPositionStress:
+    before_emoji "🔥🔥🔥"
+    bad_after_emoji > ipv4 999.1.1.1
+    after_bad "нормально"
+    before_cjk "你好世界"
+    bad_after_cjk > uuid broken-uuid
+    after_cjk_bad "继续"
+    before_arabic "مرحبا"
+    bad_after_arabic > mac ZZ:11:22:33:44:55
+    before_combining "a\u{0301}b\u{0308}c\u{0302}"
+    bad_after_combining > cidr 10.0.0.0/99
+    before_family "👨‍👩‍👧‍👦"
+    bad_after_family > port 70000
+    after_all "конец секции"
+
+ComplexRegexes:
+    simple > regex y'^[a-z]+$'
+    unicode_letters > regex y'^[\p{L}\p{M}]+$'
+    unicode_scripts > regex y'^[\p{Cyrillic}\p{Greek}\p{Han}]+$'
+    digits_and_words > regex y'^\w+\s+\d{2,4}$'
+    escaped_quotes > regex y'^["\x27][a-z0-9 _-]{1,32}["\x27]$'
+    escaped_dot > regex y'^www\.example\.com$'
+    escaped_dash > regex y'^[a-z\-]+$'
+    brackets > regex y'^<([a-z]+)(?:\s+[^>]*)?>$'
+    nested_groups > regex y'^(?:[A-Z]{2,4}-(?:\d{2,4}|[a-f]{3,8}))+$'
+    alternation_group > regex y'^(?:foo|bar|baz)-\d{3}$'
+    optional_groups > regex y'^(?:ab)?(?:cd)*(?:ef)+$'
+    anchored_path > regex y'^/api/(?:v[0-9]+/)?[a-z0-9/_-]+$'
+    query_string > regex y'^(?:[?&][a-z0-9_]+=[^&]*)*$'
+    urlish > regex y'^https?://[^/]+/[a-z0-9._~-]+$'
+    repeated_class > regex y'^[A-F0-9]{8}-[A-F0-9]{4}$'
+    longest_literal > regex y'^(?:alpha|beta|gamma|delta|epsilon|zeta|eta|theta)+$'
+    lookahead > regex y'^(?=.*[A-Z])(?=.*\d).+$'
+    lookbehind > regex y'(?<=prefix)[a-z]+$'
+    empty_regex > regex y''
+    whitespace_regex > regex y'^[ \t\r\n]+$'
+    control_escape > regex y'^[\x00-\x1f]+$'
+    unicode_escape > regex y'^\x{1F525}+$'
+
+RegexAdjacentToUnicode:
+    кириллица_рядом > regex y'^[А-Яа-яЁё]+$'
+    中文_рядом > regex y'^[\p{Han}]+$'
+    عربي_рядом > regex y'^[\p{Arabic}]+$'
+    после_эмодзи "🔥" 
+    regex_после_эмодзи > regex y'^[a-z]+$'
+    порт_после_регекса > port 65535
+    ошибка_после_регекса > regex y'^[z-a]+$'
+
+EmptyAndBoundaryValues:
+    empty_untyped
+    empty_string ""
+    empty_spaces "   "
+    empty_quoted_tab "\t"
+    boundary_i64_min -9223372036854775808
+    boundary_i64_max 9223372036854775807
+    boundary_u64_max 18446744073709551615
+    boundary_float_small 0.00000000000000000001
+    boundary_float_large 99999999999999999999.999999999999
+    boundary_negative -0
+    boundary_plus +42
+    boundary_percent 0%
+    boundary_percent_100 100%
+    boundary_range 0~0
+    boundary_range_wide 0~18446744073709551615
+    boundary_vector (0, 0, 0)
+    boundary_rgba (0, 0, 0, 0)
+    boundary_port_min > port 0
+    boundary_port_max > port 65535
+    boundary_port_over > port 65536
+    boundary_ipv4_min > ipv4 0.0.0.0
+    boundary_ipv4_max > ipv4 255.255.255.255
+    boundary_ipv6_all > ipv6 ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
+    boundary_cidr_v4 > cidr 0.0.0.0/32
+    boundary_cidr_v6 > cidr ::/128
+
+UnicodeTypedMatrix:
+    u01 > email user1@example.com
+    u02 > email пользователь@example.com
+    u03 > url https://example.com/путь/一/مرحبا
+    u04 > url https://例子.测试/路径
+    u05 > regex y'^[\p{L}\p{N}._-]+$'
+    u06 > regex y'^[\p{Cyrillic}]+$'
+    u07 > regex y'^[\p{Han}]+$'
+    u08 > regex y'^[\p{Arabic}]+$'
+    u09 > regex y'^[\p{Greek}\p{Latin}]+$'
+    u10 > regex y'^[\p{Emoji}]+$'
+    u11 > port 80
+    u12 > port 8080
+    u13 > port 65535
+    u14 > cidr 10.0.0.0/8
+    u15 > cidr 2001:db8::/32
+    u16 > ipv4 10.0.0.1
+    u17 > ipv6 2001:db8::1
+    u18 > mac 00:0C:29:AA:BB:CC
+    u19 > uuid f47ac10b-58cc-11d4-a716-446655440000
+    u20 > uuid 9f1c2d3e-4a5b-4c6d-8e7f-0123456789ab
+    текст_один "один"
+    текст_два "два"
+    текст_три "три"
+    текст_четыре "четыре"
+    текст_пять "пять"
+    文本一 "一"
+    文本二 "二"
+    文本三 "三"
+    文本四 "四"
+    نص_واحد "واحد"
+    نص_اثنان "اثنان"
+    نص_ثلاثة "ثلاثة"
+    flag_us "🇺🇸"
+    flag_de "🇩🇪"
+    flag_jp "🇯🇵"
+    flag_ru "🇷🇺"
+    flag_fr "🇫🇷"
+    family_1 "👨‍👩‍👧‍👦"
+    family_2 "👩‍👩‍👦‍👦"
+    family_3 "👨‍👨‍👧‍👧"
+    profession_1 "👩🏽‍💻"
+    profession_2 "👨🏿‍🚀"
+    profession_3 "🧑‍🔬"
+    combining_1 "a\u{0301}"
+    combining_2 "e\u{0308}"
+    combining_3 "i\u{0302}"
+    combining_4 "o\u{0303}"
+    combining_5 "u\u{0304}"
+    rtl_1 "مرحبا"
+    rtl_2 "السلام عليكم"
+    ltr_in_rtl "abc مرحبا 123"
+    rtl_in_ltr "hello مرحبا world"
+
+RegexEscapeMatrix:
+    r01 > regex y'^[a-z]$'
+    r02 > regex y'^[A-Z]$'
+    r03 > regex y'^[0-9]$'
+    r04 > regex y'^[a-zA-Z0-9_]$'
+    r05 > regex y'^[^\s]+$'
+    r06 > regex y'^[^\n\r]+$'
+    r07 > regex y'^[^\x00-\x1f]+$'
+    r08 > regex y'^\d{1,3}(?:\.\d{1,3}){3}$'
+    r09 > regex y'^[0-9a-fA-F:]{2,39}$'
+    r10 > regex y'^[0-9a-fA-F-]{36}$'
+    r11 > regex y'^[A-Za-z0-9+/=]+$'
+    r12 > regex y'^(?:[^"\\]|\\.)*$'
+    r13 > regex y'^<[^>]+>$'
+    r14 > regex y'^\(\?:[^)]+\)$'
+    r15 > regex y'^\{\d+(?:,\d*)?\}$'
+    r16 > regex y'^[\[\]\(\)\{\}]+$'
+    r17 > regex y'^[\/\\]+$'
+    r18 > regex y'^(?:https?|wss?)://[^\s]+$'
+    r19 > regex y'^[\p{L}\p{N}\p{P}\p{S}]+$'
+    r20 > regex y'^\p{Script=Latin}+$'
+    r21 > regex y'^(?:\p{L}|\p{N})+$'
+    r22 > regex y'^[\x{1F525}\x{1F680}]+$'
+    r23 > regex y'^[\u{0300}-\u{036F}]+$'
+    r24 > regex y'^(?:a|b|c){1,100}$'
+    r25 > regex y'^(?:ab|cd|ef|gh|ij|kl|mn|op)+$'
+    r26 > regex y'^(?:[a-z]{1,8}\.){1,8}[a-z]{2,8}$'
+    r27 > regex y'^(?:[A-Z][a-z]+ ){1,8}[A-Z][a-z]+$'
+    r28 > regex y'^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$'
+    r29 > regex y'^(?:[0-9A-F]{1,4}:){7}[0-9A-F]{1,4}$'
+    r30 > regex y'^(?:[a-z0-9-]+\.)+[a-z]{2,24}$'
+    r31 > regex y'^(?=.*[A-Z]).+$'
+    r32 > regex y'(?<=start).+$'
+    r33 > regex y'^(?<!start).+$'
+    r34 > regex y'^[[:alpha:]]+$'
+    r35 > regex y'^[[:digit:]]+$'
+    r36 > regex y'^[[:alnum:]_]+$'
+    r37 > regex y'^(?:[[:alpha:]]+[[:space:]])+$'
+    r38 > regex y'^[\p{L}&&[^A-Z]]+$'
+    r39 > regex y'^[\p{L}--[A-Z]]+$'
+    r40 > regex y'^(?:x|y|z)*$'
+
+WhitespaceAndLayoutStress:
+    a 1
+    bb 22
+    ccc 333
+    dddd 4444
+    eeeee 55555
+    ffffff 666666
+    ggggggg 7777777
+    hhhhhhhh 88888888
+    iiiiiiiii 999999999
+    jjjjjjjjjj 1010101010
+    kkkkkkkkkkk 11111111111
+    llllllllllll 121212121212
+    mmmmmmmmmmmmm 131313131313
+    nnnnnnnnnnnnnn 141414141414
+    ooooooooooooooo 151515151515
+    pppppppppppppppp 161616161616
+    qqqqqqqqqqqqqqqqq 171717171717
+    rrrrrrrrrrrrrrrrrr 181818181818
+    sssssssssssssssssss 191919191919
+    tttttttttttttttttttt 202020202020
+    uuuuuuuuuuuuuuuuuuuuu 212121212121
+    vvvvvvvvvvvvvvvvvvvvvv 222222222222
+    wwwwwwwwwwwwwwwwwwwwwww 232323232323
+    xxxxxxxxxxxxxxxxxxxxxxxx 242424242424
+    yyyyyyyyyyyyyyyyyyyyyyyyy 252525252525
+    zzzzzzzzzzzzzzzzzzzzzzzzzz 262626262626
+    spaced_value    "multiple spaces before value"
+    trailing_spaces_1 1
+    trailing_spaces_2 2
+    trailing_spaces_3 3
+
+LongValues:
+    long_ascii "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    long_cyrillic "абвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя"
+    long_cjk "你好世界你好世界你好世界你好世界你好世界你好世界你好世界你好世界你好世界你好世界你好世界你好世界你好世界你好世界"
+    long_arabic "مرحبا بالعالم مرحبا بالعالم مرحبا بالعالم مرحبا بالعالم مرحبا بالعالم مرحبا بالعالم مرحبا بالعالم"
+    long_emoji "🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥"
+    long_url > url https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+    long_regex > regex y'^(?:[a-z0-9_-]+(?:\.[a-z0-9_-]+)*){1,32}$'
+    long_comment_line 1
+    long_space_key "value"
+
+DeepNesting:
+    level_01:
+        level_02:
+            level_03:
+                level_04:
+                    level_05:
+                        level_06:
+                            level_07:
+                                level_08:
+                                    level_09:
+                                        level_10:
+                                            level_11:
+                                                level_12:
+                                                    deep_port > port 8080
+                                                    deep_ipv4 > ipv4 10.1.2.3
+                                                    deep_ipv6 > ipv6 2001:db8::1
+                                                    deep_cidr > cidr 10.0.0.0/8
+                                                    deep_uuid > uuid 9f1c2d3e-4a5b-4c6d-8e7f-0123456789ab
+                                                    deep_mac > mac 00:0C:29:AA:BB:CC
+                                                    deep_url > url https://example.com/deep
+                                                    deep_regex > regex y'^[a-z]+$'
+                                                    deep_text "сад под снегом ❄️"
+                                                    deep_empty ""
+
+NestedUnicodeBlocks:
+    внешний:
+        внутренний:
+            глубокий:
+                поле > email deep@example.com
+                текст "вложенная кириллица"
+                emoji "🌲🌳🌴"
+    中文层级:
+        第一层:
+            第二层:
+                字段 > port 443
+                文本 "嵌套中文"
+    عربي_متداخل:
+        المستوى_الأول:
+            المستوى_الثاني:
+                الحقل > port 8443
+                النص "نص عربي متداخل"
+
+CommentsWithUnicode:
+    value_one 1
+    value_two 2
+    value_three 3
+    value_four 4
+    value_five 5
+    value_six 6
+    value_seven 7
+    value_eight 8
+
+WideIdentifierNeighbourhood:
+    a > ipv4 1.1.1.1
+    аб > ipv4 1.1.1.2
+    абв > ipv4 1.1.1.3
+    你好 > ipv4 1.1.1.4
+    مرحبا > ipv4 1.1.1.5
+    mixed_你好_مرحبا_Привет > ipv4 1.1.1.6
+    emoji_🔥 > ipv4 1.1.1.7
+    after_wide > ipv4 999.1.1.1
+
+EscapedAndQuotedText:
+    quotes "He said: \"hello\" and left."
+    single "It's a single quote inside double quotes."
+    backslash "C:\\Users\\Тест\\файл.ytl"
+    newline_escape "line1\nline2\tcolumn"
+    unicode_escape "fire=\u{1F525} flag=\u{1F1F7}\u{1F1FA}"
+    braces "text { with } braces"
+    brackets "text [ with ] brackets"
+    parens "text ( with ) parens"
+    angle "text < with > angle"
+    hash "text # not a comment"
+    slashes "text // not a comment"
+    block_comment "text /* not a comment */"
+    url_like "https://example.com/не-типизированный"
+    regex_like "y'^[a-z]+$'"
+    ip_like "169.254.169.254"
+    uuid_like "f47ac10b-58cc-11d4-a716-446655440000"
+    mac_like "ff:ff:ff:ff:ff:ff"

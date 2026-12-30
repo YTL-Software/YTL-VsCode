@@ -1,0 +1,134 @@
+# YTL (Yggdrasil Template Language)
+
+> Indented configuration language with native network/game literals, inheritance, realms, composition, templates, JSON/YAML export, and LSP security diagnostics. Full repository guide: [AGENTS.md](./AGENTS.md)
+
+## Build and Verify
+
+```powershell
+cargo check --workspace
+cargo test --workspace
+cargo test -p ytl-core --test resolved_model
+cargo test -p ytl-core --test format
+cargo test -p ytl-core --test typed_arrays
+cargo build --release -p ytl-cli-config   # ytl
+cargo build --release -p ytl-lsp          # ytl-lsp
+```
+
+- `ytl compile` validates syntax/resolution and security, then exports JSON/YAML; security findings block unless `--no-security`.
+- `ytl check` runs the same resolver and security checks without writing files (`--format text|json`, `--quiet`, `--realm`, `--no-security`); `ytl explain` prints security rule docs from `ytl-core/src/security_docs.rs`.
+- `ytl format` and LSP `textDocument/formatting` use `ytl-core/src/formatter.rs`; formatting errors return no edits and leave files unchanged. VS Code defaults to format on save via `Regent.ytl`.
+- `cst_validator::validate` (used by LSP) runs validation, references, templates, inheritance, `#allow`, and security checks.
+- Keep the CST lossless and preserve all input bytes during recovery.
+- Add new diagnostics to both `ytl-core/locales/en.ytl` and `ru.ytl`, then register in `locales.rs`.
+- Avoid workspace-wide formatting; unrelated work may be present.
+
+## Syntax Essentials
+
+- Indentation defines nesting; use spaces.
+- Field: `name value` (no `=` or colon). Block: `Name:`. Parent inheritance: `Child{Parent}:`, `Dual{ParentA, ParentB}:`.
+- Comments: `//`, `#`, `/* ... */` (not inside strings, URLs, regex, or hex colors).
+- Booleans: only `@true`/`@false`; bare `true`/`false` are diagnosed errors.
+- Strings: `"..."` or `'...'`; backslashes are literal (no C-style escape decoding). Multiline quoted strings dedent. `$ENV` is a plain string, not expanded.
+- Regex: `y'...'`; lookarounds are diagnosed.
+- Arrays: `key [1, 2,]`; multiline arrays allow commas or newlines, comments, blank lines, trailing commas.
+- Typed arrays: `key > ipv4 [1.1.1.1, 2.2.2.2]`; each element is validated.
+- List-block shorthand: `key:` followed only by indented bare values becomes an array.
+- Multiple names `A, B:` parse, but the resolver indexes only the first name.
+- Non-finite numbers (`NaN`, `inf`, `1e309`) are rejected in resolution.
+
+## Values and Types
+
+| Literal | Export shape |
+|---|---|
+| `42` / `3.5` / `1e3` | integer / float |
+| `13~30` | `{ "min": 13.0, "max": 30.0 }` |
+| `25%` | `25.0` |
+| `(1,2)` / `(1,2,3)` | `{ "x": ..., "y": ... }` / plus `z` |
+| `(255,0,0,255)` | `{ "r":255, "g":0, "b":0, "a":255 }` |
+| network literals | strings |
+| `[1, 2]` / list block | arrays |
+
+Strict types after `>` (the only types accepted by the validator):
+
+```text
+ipv4, ipv4.port, ipv6, ipv6.port, cidr, cidr.port,
+mac, uuid, port, email, url, regex
+```
+
+- Examples: `bind > ipv4 10.20.30.40`, `listen > ipv6.port [2001:db8::1]:8080`, `pattern > regex y'^[a-z]+$'`.
+- IPv6 with port must be bracketed under `ipv6.port`.
+- Do not use `int`, `float`, `bool`, `range`, `percentage`, `vec2`, `vec3`, `vector`, `rgba`, `string`, `integer`, or `number` after `>` in YTL fields; the LSP rejects them as unknown types.
+- Template parameter types: `string`, `int`, `float`, `bool`, `range`, `percentage`, `vec2`, `vec3`, `ipv4`, `ipv4.port`, `ipv6`, `ipv6.port`, `cidr`, `cidr.port`, `mac`, `uuid`, `port`, `email`, `url`, `regex`. (`var` and `rgba` are not template types.)
+
+## Advanced Constructs
+
+```ytl
+Include "base.ytl", "ytl://shared/stats.ytl"
+
+Template Weapon(name > string, damage > range):
+    label name
+    damage damage
+
+Base:
+    Const id > uuid 550e8400-e29b-41d4-a716-446655440000
+
+Child{Base}:
+    host "dev.local"
+    Realm "prod":
+        host "prod.example.com"
+    target *Other.value
+    port > port 8080
+    +port 8443
+
+Other:
+    value 42
+
+IronSword: Weapon("Iron Sword", 5~10)
+```
+
+- `Include` must be at document root before blocks; targets are `.ytl` files (optional `ytl://`, quoted for spaces/`#`) and make included blocks/templates available.
+- `Realm "name":` overlays fields only when selected with `--realm name` (exact name match); it cannot modify `Const`; overlays do not propagate through inheritance.
+- Inheritance order: parents (later overwrites earlier), template expansion, direct fields, active `Realm` declared in the block. A child inherits the parent's base fields, not the parent's realm overlay.
+- `Const field value` / `Const field > type value` is immutable.
+- References `*Block.field` and `*Block.Nested.field` resolve forward/backward and through chains; untyped references inherit target types; mismatches/cycles/unknown targets are diagnosed.
+- Template params require explicit types; `bool` accepts only `@true`/`@false`, and `vec2`/`vec3` require exact finite arity; calls are positional, support multiline/trailing commas, arity/type overload selection, and diagnostics for cycles/duplicates/unknowns.
+- Scalar `+field value` is validated against the earlier typed declaration in the same block; the resolver/export skips scalar `+` fields. For arrays, `+field [values]` appends elements and `-field [values]` removes matching elements as overlays in the same block, Realm overlays, and inherited fields; `+field [values]` creates the array when the field is absent from the base/parent. `-field [values]` cannot remove every element (at least one must remain); LSP completion inside the brackets suggests remaining declared elements from the block, Realm, or inherited parent.
+
+## Security and Directives
+
+- Security diagnostics are warnings/info from `cst_validator`/LSP, not `ytl compile`.
+- `#allow` syntax: `#allow<security.TYPE>`, `#allow<security.category.rule>`, `#allow<security.*>`, `#allow<security.category.ALL>`, `#allow<security.category>`, `#allow(security.TYPE)`.
+- Column-0 directive: document-wide. Indented directive: applies to the next non-comment code line (block header covers that block and descendants; field covers that field). Stacked directives accumulate.
+- `SECURITY_TYPES`: `cidr`, `ipv4`, `ipv6`, `uuid`, `port`, `url`, `mac`, `regex`.
+- Rules are grouped by type in `directives::SECURITY_RULES`; full exact lists are in `AGENTS.md`. Key checks include private/loopback/link-local/CGNAT/multicast/broadcast/reserved/TEST-NET ranges, cloud metadata, wildcard DNS/rebinding, OAST internal hostnames, obfuscated IPv4 forms, dangerous/privileged/ephemeral ports, URL credentials/cleartext/internal hosts/dangerous schemes, bad MACs/UUIDs, and ReDoS regexes.
+- Cloud metadata examples: `169.254.169.254`, `169.254.170.2`, `fd00:ec2::254`; internal hostname examples: `metadata.google.internal`, `metadata.google`, `instance-data`.
+- Unicode traps: fake separators include `U+2236`, `U+A789`, `U+FF1A`, `U+FE55`, `U+FF0E`, `U+2024`, `U+3002`; hyphen variants include `U+2013`, `U+2014`, `U+2011`, `U+2212`, `U+FE63`, `U+FF0D`; `warden` rejects hidden/bidi/control characters (`U+00A0`, `U+200B..U+200F`, `U+202A..U+202E`, `U+2060..U+2069`, `U+FEFF`, controls).
+- Only security diagnostics are suppressed by `#allow`; invalid values still produce errors.
+
+## CLI
+
+```powershell
+ytl compile <INPUT> [--realm <NAME> | --all-realms] [--pretty | --minify]
+                        [--to json|yaml] [-o <PATH> | --stdout]
+ytl build <INPUT> ...                 # alias for compile
+ytl format <INPUT> [--write | --check] [--indent <SPACES>]
+ytl fmt <INPUT> ...                   # alias for format
+ytl completions <bash|elvish|fish|powershell|zsh>
+```
+
+- Default: pretty JSON beside the input (`<stem>.json`), prints `Compiled <input> -> <output>`.
+- `--to yaml` writes `<stem>.yaml`; `--minify`/`--compact` with YAML fails with `YAML output does not support --minify/--compact`.
+- `--minify`/`--compact` gives compact JSON; `--pretty` is effectively ignored (pretty is default).
+- `--stdout` does not create a file and conflicts with `-o/--output`; `--realm X` writes `<stem>_<realm_lower>.json`/`.yaml` without overwriting the base artifact; unknown realms fail with `unknown realm 'X'`; `--all-realms` writes the base plus every realm artifact, fails with `no realms found in <input>` when no realm is declared, and conflicts with `--realm`, `-o/--output`, and `--stdout`.
+- Syntax/resolver errors print `<path>:<line>:<col>: <message>` to stderr and exit failure.
+- `format` prints formatted YTL to stdout by default without modifying the file. `--write` rewrites only when changed and prints `Formatted <input>`; `--check` exits failure with `<path>: needs formatting` when changes are needed. `--indent` defaults to 4. Format errors print `<path>:<line>:1: <message>`.
+- PowerShell completions show canonical long options only (including `--all-realms`), complete `compile`/`build` input with `.ytl` files, complete `-o/--output` with any files, suggest flags after the input, and complete `--to` with `json`/`yaml`; `--realm`/`--to` are excluded from file completion. `format`/`fmt` completes `.ytl` inputs; `--indent` values are not file-completed.
+
+## Source Pointers
+
+- Grammar/lexing: `ytl-core/src/lexer.rs`, `ytl-core/src/cst_parser.rs`
+- Validation/diagnostics: `ytl-core/src/cst_validator.rs`, `ytl-core/src/validators.rs`
+- Resolution/export: `ytl-core/src/resolver.rs`, `ytl-core/src/model.rs`, `ytl-core/src/export/`
+- Formatting: `ytl-core/src/formatter.rs`, `ytl-lsp/src/formatting.rs`
+- Security and directives: `ytl-core/src/security.rs`, `ytl-core/src/security_helpers.rs`, `ytl-core/src/directives.rs`, `ytl-core/src/warden.rs`
+- CLI/LSP: `ytl-cli-config/src/main.rs`, `ytl-lsp/`

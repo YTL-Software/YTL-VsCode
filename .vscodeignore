@@ -6,8 +6,17 @@ target/**
 **/*.rs
 **/Cargo.toml
 **/Cargo.lock
+.cargo/**
 .vscode/**
 .github/**
 .gitignore
 .gitattributes
+.vscodeignore
+AGENTS.md
+llms.txt
+rust-toolchain.toml
+tests/**
+secrets.txt
+*.vsix
+*.old
 *.pdb

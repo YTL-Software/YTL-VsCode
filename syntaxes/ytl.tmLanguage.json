@@ -3,8 +3,64 @@
     "name": "YTL",
     "patterns": [
         {
+            "name": "meta.typed-array.ytl",
+            "begin": "(>)\\s*(ipv4|ipv6|mac|uuid|cidr|port|email|url|regex)\\s*(\\[)",
+            "beginCaptures": {
+                "1": { "name": "keyword.operator.type.ytl" },
+                "2": { "name": "support.type.ytl" },
+                "3": { "name": "punctuation.definition.array.begin.ytl" }
+            },
+            "end": "(\\])",
+            "endCaptures": {
+                "1": { "name": "punctuation.definition.array.end.ytl" }
+            },
+            "patterns": [
+                { "include": "#comments" },
+                {
+                    "name": "punctuation.separator.comma.ytl",
+                    "match": ","
+                },
+                {
+                    "name": "constant.other.network.cidr.ytl",
+                    "match": "\\b\\d{1,3}(?:\\.\\d{1,3}){3}/\\d{1,3}\\b"
+                },
+                {
+                    "name": "constant.other.network.ip.ipv4.ytl",
+                    "match": "\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b"
+                },
+                {
+                    "name": "constant.other.network.ip.ipv6.ytl",
+                    "match": "\\b[0-9A-Fa-f]*:[0-9A-Fa-f:]*:[0-9A-Fa-f:]*\\b"
+                },
+                {
+                    "name": "constant.numeric.mac.classic.ytl",
+                    "match": "\\b[0-9A-Fa-f]{2}(?:[:-][0-9A-Fa-f]{2}){5}\\b"
+                },
+                {
+                    "name": "constant.other.uuid.ytl",
+                    "match": "\\b[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}\\b"
+                },
+                {
+                    "name": "string.unquoted.url.ytl",
+                    "match": "(?:https?|ytl)://[^\\s,\\]]+"
+                },
+                {
+                    "name": "string.quoted.email.ytl",
+                    "match": "[^\\s,\\]]+@[^\\s,\\]]+"
+                },
+                {
+                    "name": "string.regexp.ytl",
+                    "match": "y'[^']*'"
+                },
+                {
+                    "name": "constant.numeric.port.ytl",
+                    "match": "\\b\\d{1,5}\\b"
+                }
+            ]
+        },
+        {
             "name": "meta.typed-ipv4.ytl",
-            "match": ">\\s*ipv4\\s+(\"[^\"]*\"|\\S+)",
+            "match": ">\\s*ipv4\\s+(\"[^\"]*\"|(?!\\*)\\S+)",
             "captures": {
                 "0": { "name": "support.type.ipv4.ytl" },
                 "1": { "name": "constant.other.network.ip.ipv4.ytl" }
@@ -12,7 +68,7 @@
         },
         {
             "name": "meta.typed-ipv6.ytl",
-            "match": ">\\s*ipv6\\s+(\"[^\"]*\"|\\S+)",
+            "match": ">\\s*ipv6\\s+(\"[^\"]*\"|(?!\\*)\\S+)",
             "captures": {
                 "0": { "name": "support.type.ipv6.ytl" },
                 "1": { "name": "constant.other.network.ip.ipv6.ytl" }
@@ -20,7 +76,7 @@
         },
         {
             "name": "meta.typed-mac.ytl",
-            "match": ">\\s*mac\\s+(\"[^\"]*\"|\\S+)",
+            "match": ">\\s*mac\\s+(\"[^\"]*\"|(?!\\*)\\S+)",
             "captures": {
                 "0": { "name": "support.type.mac.ytl" },
                 "1": { "name": "constant.numeric.mac.classic.ytl" }
@@ -28,7 +84,7 @@
         },
         {
             "name": "meta.typed-uuid.ytl",
-            "match": ">\\s*uuid\\s+(\"[^\"]*\"|\\S+)",
+            "match": ">\\s*uuid\\s+(\"[^\"]*\"|(?!\\*)\\S+)",
             "captures": {
                 "0": { "name": "support.type.uuid.ytl" },
                 "1": { "name": "constant.other.uuid.ytl" }
@@ -36,37 +92,90 @@
         },
         {
             "name": "meta.typed-cidr.ytl",
-            "match": ">\\s*cidr\\s+(\"[^\"]*\"|\\S+)",
+            "match": ">\\s*cidr\\s+(\"[^\"]*\"|(?!\\*)\\S+)",
             "captures": {
                 "0": { "name": "support.type.cidr.ytl" },
                 "1": { "name": "constant.other.network.cidr.ytl" }
             }
         },
+        {
+            "name": "meta.typed-port.ytl",
+            "match": ">\\s*port\\s+(\"[^\"]*\"|(?!\\*)\\S+)",
+            "captures": {
+                "0": { "name": "support.type.port.ytl" },
+                "1": { "name": "constant.numeric.port.ytl" }
+            }
+        },
+        {
+            "name": "string.regexp.ytl",
+            "match": "y'([^']*)'",
+            "captures": {
+                "0": { "name": "string.regexp.ytl" },
+                "1": { "name": "constant.other.regex.ytl" }
+            }
+        },
+        {
+            "name": "meta.typed-email.ytl",
+            "match": ">\\s*email\\s+((?!\\*)[^\\s]+)",
+            "captures": {
+                "0": { "name": "support.type.email.ytl" },
+                "1": { "name": "string.quoted.email.ytl" }
+            }
+        },
+        {
+            "name": "meta.typed-url.ytl",
+            "match": ">\\s*url\\s+(\"[^\"]*\"|(?!\\*)\\S+)",
+            "captures": {
+                "0": { "name": "support.type.url.ytl" },
+                "1": { "name": "string.unquoted.url.ytl" }
+            }
+        },
+        { "include": "#directives" },
         { "include": "#comments" },
         { "include": "#modifiers"},
         { "include": "#imports"},
         { "include": "#types" },
-        { "include": "#uuid" },
         { "include": "#quoted-key" },
         { "include": "#strings" },
         { "include": "#entities" },
         { "include": "#properties" },
         { "include": "#loose-keys" },
         { "include": "#constants" },
+        { "include": "#references" },
         { "include": "#variables" },
-        { "include": "#mac-addresses" },
         { "include": "#paths"},
         { "include": "#dates" },
         { "include": "#resources" },
-        { "include": "#cidr" },
         { "include": "#vectors" },
-        { "include": "#networks" },
         { "include": "#numbers" },
+        { "include": "#multi-block" },
         { "include": "#block" },
         { "include": "#operators" },
-        { "include": "#brackets" }
+        { "include": "#brackets" },
+        { "include": "#template-declaration" },
+        { "include": "#template-call" }
     ],
     "repository": {
+        "directives": {
+            "patterns": [
+                {
+                    "name": "meta.directive.security-allow.ytl",
+                    "match": "^[ \\t]*(#allow)<(security\\.(?:cidr|ipv4|ipv6|uuid|port|url|mac|regex|\\*)(?:\\.[A-Za-z0-9_]+)?)>",
+                    "captures": {
+                        "1": { "name": "keyword.control.directive.allow.ytl" },
+                        "2": { "name": "support.type.security.ytl" }
+                    }
+                },
+                {
+                    "name": "meta.directive.security-allow.ytl",
+                    "match": "^[ \\t]*(#allow)\\((security\\.(?:cidr|ipv4|ipv6|uuid|port|url|mac|regex|\\*)(?:\\.[A-Za-z0-9_]+)?)\\)",
+                    "captures": {
+                        "1": { "name": "keyword.control.directive.allow.ytl" },
+                        "2": { "name": "support.type.security.ytl" }
+                    }
+                }
+            ]
+        },
         "comments": {
             "patterns": [
                 {
@@ -75,7 +184,7 @@
                 },
                 {
                     "name": "comment.line.number-sign.ytl",
-                    "match": "(?<!\\S)#([ \\t].*)?$"
+                    "match": "#(?!(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{4}|[0-9A-Fa-f]{3})\\b).*$"
                 },
                 {
                     "name": "comment.block.ytl",
@@ -134,6 +243,95 @@
                 { "include": "$self" }
             ]
         },
+        "multi-block": {
+            "begin": "^([ \\t]*)([a-zA-Z_][a-zA-Z0-9_]*)([ \\t]*,[ \\t]*)([a-zA-Z_][a-zA-Z0-9_]*)(\\s*\\{)",
+            "beginCaptures": {
+                "2": { "name": "entity.name.class.ytl" },
+                "3": { "name": "punctuation.separator.ytl" }, 
+                "4": { "name": "entity.name.class.ytl" },
+                "5": { "name": "punctuation.section.inheritance.begin.ytl" }
+            },
+            "end": "(\\})(\\s*:)?",
+            "endCaptures": {
+                "1": { "name": "punctuation.section.inheritance.end.ytl" },
+                "2": { "name": "punctuation.separator.key-value.ytl" }
+            },
+            "patterns": [
+                {
+                    "name": "entity.other.inherited-class.ytl",
+                    "match": "[a-zA-Z_][a-zA-Z0-9_]*"
+                },
+                {
+                    "name": "punctuation.separator.inheritance.ytl",
+                    "match": ","
+                }
+            ]
+        },
+        "template-declaration": {
+            "begin": "^([ \\t]*)(Template)([ \\t]+)([a-zA-Z_][a-zA-Z0-9_]*)([ \\t]*\\()",
+            "beginCaptures": {
+                "2": { "name": "keyword.control.template.ytl" },
+                "3": { "name": "punctuation.separator.ytl" },
+                "4": { "name": "entity.name.function.template.ytl" },
+                "5": { "name": "punctuation.section.parameters.begin.ytl" }
+            },
+            "end": "(\\))([ \\t]*:)",
+            "endCaptures": {
+                "1": { "name": "punctuation.section.parameters.end.ytl" },
+                "2": { "name": "punctuation.separator.key-value.ytl" }
+            },
+            "patterns": [
+                {
+                    "match": "(>)\\s*(string|int|float|bool|range|percentage|vec2|vec3|ipv4|ipv6|cidr|mac|uuid|port|email|url|regex)\\b",
+                    "captures": {
+                        "1": { "name": "keyword.operator.type.ytl" },
+                        "2": { "name": "support.type.template.ytl" }
+                    }
+                },
+                {
+                    "name": "keyword.operator.type.ytl",
+                    "match": ">"
+                },
+                {
+                    "name": "variable.parameter.ytl",
+                    "match": "[a-zA-Z_][a-zA-Z0-9_]*"
+                },
+                {
+                    "name": "punctuation.separator.ytl",
+                    "match": ","
+                }
+            ]
+        },
+        "template-call": {
+            "begin": "(:[ \\t]*)([a-zA-Z_][a-zA-Z0-9_]*)([ \\t]*\\()",
+            "beginCaptures": {
+                "1": { "name": "punctuation.separator.key-value.ytl" },
+                "2": { "name": "entity.name.function.template.ytl" },
+                "3": { "name": "punctuation.section.parameters.begin.ytl" }
+            },
+            "end": "(\\))",
+            "endCaptures": {
+                "1": { "name": "punctuation.section.parameters.end.ytl" }
+            },
+            "patterns": [
+                {
+                    "name": "string.quoted.double.ytl",
+                    "match": "\"[^\"]*\""
+                },
+                {
+                    "name": "constant.numeric.range.ytl",
+                    "match": "\\d+~\\d+"
+                },
+                {
+                    "name": "constant.numeric.ytl",
+                    "match": "\\d+"
+                },
+                {
+                    "name": "punctuation.separator.ytl",
+                    "match": ","
+                }
+            ]
+        },
         "entities": {
             "patterns": [
                 {
@@ -168,13 +366,97 @@
                     ]
                 },
                 {
-                    "name": "entity.name.class.ytl",
-                    "match": "^[a-zA-Z_][a-zA-Z0-9_]*\\b(?=\\s*(?:\\{|:(?=[ \\t]*$|[ \\t]+//.*$)))"
+                    "match": "^([ \\t]*)([a-zA-Z_][a-zA-Z0-9_]*)((?:[ \\t]*,[ \\t]*[a-zA-Z_][a-zA-Z0-9_]*)*)([ \\t]*\\{)([^}]*)(\\})([ \\t]*:)?",
+                    "captures": {
+                        "2": { "name": "entity.name.class.ytl" },
+                        "3": {
+                            "patterns": [
+                                {
+                                    "match": "[a-zA-Z_][a-zA-Z0-9_]*",
+                                    "name": "entity.name.class.ytl"
+                                },
+                                {
+                                    "match": ",",
+                                    "name": "punctuation.separator.ytl"
+                                }
+                            ]
+                        },
+                        "4": { "name": "punctuation.section.inheritance.begin.ytl" },
+                        "5": {
+                            "patterns": [
+                                {
+                                    "name": "entity.other.inherited-class.ytl",
+                                    "match": "[a-zA-Z_][a-zA-Z0-9_]*"
+                                },
+                                {
+                                    "name": "punctuation.separator.inheritance.ytl",
+                                    "match": ","
+                                }
+                            ]
+                        },
+                        "6": { "name": "punctuation.section.inheritance.end.ytl" },
+                        "7": { "name": "punctuation.separator.key-value.ytl" }
+                    }
+                },
+                {
+                    "match": "^([ \\t]*)([a-zA-Z_][a-zA-Z0-9_]*)((?:[ \\t]*,[ \\t]*[a-zA-Z_][a-zA-Z0-9_]*)+)\\s*(:)(?=[ \\t]*$|[ \\t]+//.*$)",
+                    "captures": {
+                        "2": { "name": "entity.name.class.ytl" },
+                        "3": {
+                            "patterns": [
+                                {
+                                    "match": "[a-zA-Z_][a-zA-Z0-9_]*",
+                                    "name": "entity.name.class.ytl"
+                                },
+                                {
+                                    "match": ",",
+                                    "name": "punctuation.separator.ytl"
+                                }
+                            ]
+                        },
+                        "4": { "name": "punctuation.separator.key-value.ytl" }
+                    }
                 }
             ]
         },
         "types": {
             "patterns": [
+                {
+                    "name": "support.type.string.ytl",
+                    "match": "(?<=\\>)\\s*(string)\\b"
+                },
+                {
+                    "name": "support.type.int.ytl",
+                    "match": "(?<=\\>)\\s*(int)\\b"
+                },
+                {
+                    "name": "support.type.float.ytl",
+                    "match": "(?<=\\>)\\s*(float)\\b"
+                },
+                {
+                    "name": "support.type.bool.ytl",
+                    "match": "(?<=\\>)\\s*(bool)\\b"
+                },
+                {
+                    "name": "support.type.range.ytl",
+                    "match": "(?<=\\>)\\s*(range)\\b"
+                },
+                {
+                    "name": "support.type.percentage.ytl",
+                    "match": "(?<=\\>)\\s*(percentage)\\b"
+                },
+                {
+                    "name": "support.type.vec2.ytl",
+                    "match": "(?<=\\>)\\s*(vec2)\\b"
+                },
+                {
+                    "name": "support.type.vec3.ytl",
+                    "match": "(?<=\\>)\\s*(vec3)\\b"
+                },
+                {
+                    "name": "support.type.regex.ytl",
+                    "match": "(?<=\\>)\\s*(regex)\\b"
+                },
                 {
                     "name": "support.type.ipv4.ytl",
                     "match": "(?<=\\>)\\s*(ipv4)\\b"
@@ -194,6 +476,18 @@
                 {
                     "name": "support.type.cidr.ytl",
                     "match": "(?<=\\>)\\s*(cidr)\\b"
+                },
+                {
+                    "name": "support.type.port.ytl",
+                    "match": "(?<=\\>)\\s*(port)\\b"
+                },
+                {
+                    "name": "support.type.email.ytl",
+                    "match": "(?<=\\>)\\s*(email)\\b"
+                },
+                {
+                    "name": "support.type.url.ytl",
+                    "match": "(?<=\\>)\\s*(url)\\b"
                 }
             ]
         },
@@ -240,6 +534,14 @@
                 {
                     "name": "constant.other.time.ytl",
                     "match": "\\b\\d{1,2}:\\d{2}(?::\\d{2})?\\b"
+                },
+                {
+                    "name": "constant.numeric.timestamp.ytl",
+                    "match": "\\b\\d{10}\\b"
+                },
+                {
+                    "name": "constant.numeric.timestamp.ytl",
+                    "match": "\\b\\d{13}\\b"
                 }
             ]
         },
@@ -298,16 +600,9 @@
         "imports": {
             "patterns": [
                 {
-                    "match": "^[ \\t]*(Include)[ \\t]+(.+)$",
+                    "match": "^[ \\t]*(Include)[ \\t]+(\"[^\"]*\"|.*?)(?=[ \\t]*(?:#|$))",
                     "captures": {
                         "1": { "name": "keyword.control.import.ytl" },
-                        "2": { "name": "string.unquoted.path.ytl" }
-                    }
-                },
-                {
-                    "match": "^[ \\t]*(Attach)[ \\t]+(.+)$",
-                    "captures": {
-                        "1": { "name": "keyword.control.attach.ytl" },
                         "2": { "name": "string.unquoted.path.ytl" }
                     }
                 }
@@ -318,62 +613,6 @@
                 {
                     "name": "storage.modifier.ytl",
                     "match": "\\bConst\\b"
-                }
-            ]
-        },
-        "networks": {
-            "patterns": [
-                {
-                    "name": "constant.other.network.url.ytl",
-                    "match": "\\bhttps?://[^\\s,\\]}]*"
-                },
-                {
-                    "name": "constant.other.network.url.ytl",
-                    "match": "(?<!\\w)://[^\\s,\\]}]*"
-                },
-                {
-                    "name": "constant.other.network.socket.ipv4.ytl",
-                    "match": "(?<![\\w.])\\d+(?:\\.\\d+){2,}:[^\\s,\\]}]*"
-                },
-                {
-                    "name": "constant.other.network.ip.ipv4.ytl",
-                    "match": "(?<![\\w.])(?:\\d+(?:\\.\\d+){3}(?:\\.[0-9]+)?(?:/[^\\s,\\]}]*)?|\\d+\\.\\d+\\.\\d+/[^\\s,\\]}]*)"
-                },
-                {
-                    "name": "constant.other.network.socket.ipv6.ytl",
-                    "match": "(?<![\\w\\]])\\[(?=[^\\s\\]]*:)[^\\s\\]]*\\](?::[^\\s,\\]}]*)?"
-                },
-                {
-                    "name": "constant.other.network.ip.ipv6.ytl",
-                    "match": "(?<![\\w:.])(?=[0-9a-fA-F:]*[0-9a-fA-F])(?=[0-9a-fA-F:]*:)[0-9a-fA-F:]+(?:/[^\\s,\\]}]*)?"
-                }
-            ]
-        },
-        "mac-addresses": {
-            "patterns": [
-                {
-                    "name": "constant.numeric.mac.classic.ytl",
-                    "match": "(?<![\\w:-])[0-9A-Za-z]{2}(?:::|:)[0-9A-Za-z]{2}(?:(?:::|[:-])[0-9A-Za-z]{2}){2,}(?![\\w:-])"
-                },
-                {
-                    "name": "constant.numeric.mac.alternative.ytl",
-                    "match": "(?<![\\w:-])[0-9A-Za-z]{2}-[0-9A-Za-z]{2}(?:(?:::|[:-])[0-9A-Za-z]{2}){2,}(?![\\w:-])"
-                },
-                {
-                    "name": "constant.numeric.mac.short.ytl",
-                    "match": "\\b[0-9A-Fa-f]{4}\\.[0-9A-Fa-f]{4}\\.[0-9A-Fa-f]{4}\\b"
-                }
-            ]
-        },
-        "cidr": {
-            "patterns": [
-                {
-                    "name": "constant.other.network.cidr.ytl",
-                    "match": "\\b(?:\\d{1,3}\\.){3}\\d{1,3}/\\d{1,2}\\b"
-                },
-                {
-                    "name": "constant.other.network.cidr.ipv6.ytl",
-                    "match": "\\b(?:[0-9a-fA-F]{1,4}:){1,7}:/[0-9]{1,3}\\b"
                 }
             ]
         },
@@ -394,18 +633,6 @@
                 {
                     "name": "string.unquoted.asset.ytl",
                     "match": "\\b(?:file|asset|texture|prefab)://[^\\s,\\]}]+"
-                }
-            ]
-        },
-        "uuid": {
-            "patterns": [
-                {
-                    "name": "constant.other.uuid.ytl",
-                    "match": "\\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\\b"
-                },
-                {
-                    "name": "constant.other.uuid.nil.ytl",
-                    "match": "\\b00000000-0000-0000-0000-000000000000\\b"
                 }
             ]
         },
@@ -430,12 +657,32 @@
                 {
                     "name": "punctuation.definition.variable.ytl",
                     "match": "\\}"
-                },
+                }
+            ]
+        },
+        "references": {
+            "patterns": [
                 {
-                    "match": "(\\*)([a-zA-Z_][a-zA-Z0-9_]*(?:\\.[a-zA-Z_][a-zA-Z0-9_]*)*(?:\\[\\d+\\])*)",
+                    "match": "(\\*)([a-zA-Z_][a-zA-Z0-9_]*(?:\\.[a-zA-Z_][a-zA-Z0-9_]*)+)((?:\\[\\d+\\])*)",
                     "captures": {
-                        "1": { "name": "keyword.operator.reference.ytl" },
-                        "2": { "name": "variable.other.readwrite.ytl" }
+                        "1": { "name": "keyword.operator.dereference.ytl" },
+                        "2": {
+                            "patterns": [
+                                {
+                                    "name": "punctuation.separator.dot.ytl",
+                                    "match": "\\."
+                                },
+                                {
+                                    "name": "entity.name.class.ytl",
+                                    "match": "[a-zA-Z_][a-zA-Z0-9_-]*(?=\\.[a-zA-Z_])"
+                                },
+                                {
+                                    "name": "variable.other.member.ytl",
+                                    "match": "[a-zA-Z_][a-zA-Z0-9_-]*"
+                                }
+                            ]
+                        },
+                        "3": { "name": "punctuation.section.index.ytl" }
                     }
                 }
             ]

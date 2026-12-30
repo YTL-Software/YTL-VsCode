@@ -1,0 +1,338 @@
+# ============================================================================
+# YTL #allow directive compatibility and scoping fixture.
+# Each #allow<security.TYPE> suppresses only its own security type.
+# Adjacent types must keep producing security warnings.
+# Legacy #allow(security.TYPE) syntax is exercised as well.
+# Expected result: WARNINGS only, no ERROR diagnostics.
+# ============================================================================
+
+#allow<security.ipv4>
+Ipv4AllowedOnly:
+    metadata > ipv4 169.254.169.254
+    unspecified > ipv4 0.0.0.0
+    broadcast > ipv4 255.255.255.255
+    multicast > ipv4 224.0.0.1
+    link_local > ipv4 169.254.1.1
+    loopback_edge > ipv4 127.0.0.0
+    private_control > ipv4 10.0.0.1
+    public_control > ipv4 1.1.1.1
+    still_mac > mac ff:ff:ff:ff:ff:ff
+    still_url > url http://169.254.169.254/latest/meta-data/
+    still_port > port 22
+    still_cidr > cidr 0.0.0.0/0
+
+#allow<security.ipv6>
+Ipv6AllowedOnly:
+    aws_metadata > ipv6 fd00:ec2::254
+    loopback > ipv6 ::1
+    link_local > ipv6 fe80::1
+    multicast > ipv6 ff02::1
+    documentation > ipv6 2001:db8::1
+    mapped > ipv6 ::ffff:169.254.169.254
+    ula > ipv6 fd00::1
+    public_control > ipv6 2606:4700:4700::1111
+    still_mac > mac 01:00:5e:00:00:01
+    still_url > url http://metadata.google.internal/
+    still_port > port 6379
+    still_cidr > cidr fd00:ec2::/64
+
+#allow<security.cidr>
+CidrAllowedOnly:
+    any > cidr 0.0.0.0/0
+    huge > cidr 1.1.1.1/1
+    metadata > cidr 169.254.169.0/24
+    host_bits > cidr 192.168.1.42/24
+    link_local > cidr 169.254.0.0/16
+    loopback > cidr 127.0.0.0/8
+    cgnat > cidr 100.64.0.0/10
+    v6_metadata > cidr fd00:ec2::/64
+    private_control > cidr 10.0.0.0/8
+    public_control > cidr 1.1.1.0/24
+    still_ipv4 > ipv4 169.254.169.254
+    still_mac > mac ff:ff:ff:ff:ff:ff
+    still_url > url http://169.254.169.254/
+    still_port > port 0
+
+#allow<security.mac>
+MacAllowedOnly:
+    zero > mac 00:00:00:00:00:00
+    broadcast > mac ff:ff:ff:ff:ff:ff
+    stp > mac 01:80:C2:00:00:00
+    vrrp > mac 00:00:5E:00:01:10
+    hsrp > mac 00:00:0C:07:AC:01
+    dummy > mac DE:AD:BE:EF:00:01
+    multicast > mac 33:33:00:00:00:01
+    vendor > mac 00:0C:29:AA:BB:CC
+    still_ipv4 > ipv4 169.254.169.254
+    still_ipv6 > ipv6 fd00:ec2::254
+    still_uuid > uuid f47ac10b-58cc-11d4-a716-446655440000
+    still_port > port 3389
+
+#allow<security.uuid>
+UuidAllowedOnly:
+    nil > uuid 00000000-0000-0000-0000-000000000000
+    max > uuid ffffffff-ffff-ffff-ffff-ffffffffffff
+    v1 > uuid f47ac10b-58cc-11d4-a716-446655440000
+    v3 > uuid f47ac10b-58cc-3372-a567-0e02b2c3d479
+    v4_dummy > uuid 550e8400-e29b-41d4-a716-446655440000
+    v5 > uuid f47ac10b-58cc-5372-a567-0e02b2c3d479
+    v7_future > uuid ffffffff-ffff-7fff-8fff-ffffffffffff
+    v4_random > uuid 9f1c2d3e-4a5b-4c6d-8e7f-0123456789ab
+    still_mac > mac ff:ff:ff:ff:ff:ff
+    still_url > url https://user:pass@example.com/
+    still_cidr > cidr 0.0.0.0/0
+
+#allow<security.port>
+PortAllowedOnly:
+    zero > port 0
+    ssh > port 22
+    telnet > port 23
+    smb > port 445
+    redis > port 6379
+    rdp > port 3389
+    mongodb > port 27017
+    teapot > port 418
+    pigeon > port 1149
+    ephemeral > port 49152
+    max > port 65535
+    still_ipv4 > ipv4 169.254.169.254
+    still_url > url https://example.com:6379/
+    still_cidr > cidr 192.168.1.42/24
+
+#allow<security.url>
+UrlAllowedOnly:
+    metadata > url http://169.254.169.254/latest/meta-data/
+    gcp > url http://metadata.google.internal/
+    wildcard > url https://127.0.0.1.nip.io/
+    oast > url https://demo.burpcollaborator.net/
+    credentials > url https://user:pass@example.com/
+    dangerous_port > url https://example.com:6379/
+    cleartext > url http://example.com/
+    safe > url https://example.com/
+    still_ipv4 > ipv4 169.254.169.254
+    still_mac > mac 01:00:5E:00:00:01
+    still_port > port 22
+    still_regex > regex y'(a+)+$'
+
+#allow<security.regex>
+RegexAllowedOnly:
+    redos > regex y'(a+)+$'
+    greedy > regex y'^.*$'
+    alternative > regex y'^admin|user$'
+    unescaped_dot > regex y'^www.example.com$'
+    redos_alt > regex y'^(\w|\d)+$'
+    redos_group > regex y'^(\w+\s?)*$'
+    clean > regex y'^[a-z0-9_-]{1,64}$'
+    unicode > regex y'^\p{L}+$'
+    still_ipv4 > ipv4 169.254.169.254
+    still_url > url http://169.254.169.254/
+    still_mac > mac ff:ff:ff:ff:ff:ff
+    still_cidr > cidr 0.0.0.0/0
+
+MixedFieldScopes:
+    #allow<security.ipv4>
+    allowed_ipv4 > ipv4 169.254.169.254
+    unallowed_mac > mac ff:ff:ff:ff:ff:ff
+    unallowed_url > url http://169.254.169.254/
+    unallowed_cidr > cidr 0.0.0.0/0
+
+    #allow<security.mac>
+    allowed_mac > mac 01:80:C2:00:00:00
+    unallowed_ipv4 > ipv4 169.254.169.254
+    unallowed_uuid > uuid 00000000-0000-0000-0000-000000000000
+
+    #allow<security.url>
+    allowed_url > url https://user:pass@example.com/
+    unallowed_port > port 22
+    unallowed_regex > regex y'(a+)+$'
+
+    #allow<security.port>
+    allowed_port > port 6379
+    unallowed_ipv6 > ipv6 fd00:ec2::254
+    unallowed_cidr > cidr 169.254.169.0/24
+
+    #allow<security.cidr>
+    allowed_cidr > cidr 0.0.0.0/0
+    unallowed_mac > mac ff:ff:ff:ff:ff:ff
+    unallowed_url > url http://metadata.google.internal/
+
+    #allow<security.uuid>
+    allowed_uuid > uuid f47ac10b-58cc-11d4-a716-446655440000
+    unallowed_ipv4 > ipv4 169.254.169.254
+    unallowed_regex > regex y'^.*$'
+
+    #allow<security.ipv6>
+    allowed_ipv6 > ipv6 fd00:ec2::254
+    unallowed_port > port 0
+    unallowed_mac > mac 00:00:00:00:00:00
+
+    #allow<security.regex>
+    allowed_regex > regex y'(a+)+$'
+    unallowed_cidr > cidr 1.1.1.1/1
+    unallowed_url > url http://169.254.169.254/
+
+StackedDirectives:
+    #allow<security.ipv4>
+    #allow<security.mac>
+    #allow<security.url>
+    ipv4_allowed > ipv4 169.254.169.254
+    mac_allowed_after_single_field 00:00:00:00:00:00
+    mac_typed > mac ff:ff:ff:ff:ff:ff
+    url_typed > url http://169.254.169.254/
+    ipv6_unallowed > ipv6 fd00:ec2::254
+    port_unallowed > port 22
+    regex_unallowed > regex y'(a+)+$'
+
+    #allow<security.cidr>
+    #allow<security.uuid>
+    cidr_typed > cidr 0.0.0.0/0
+    uuid_typed > uuid ffffffff-ffff-ffff-ffff-ffffffffffff
+    ipv4_unallowed > ipv4 169.254.169.254
+    mac_unallowed > mac ff:ff:ff:ff:ff:ff
+    url_unallowed > url http://metadata.google.internal/
+
+WildcardAllowBlock:
+    #allow<security.*>
+    all_ipv4 > ipv4 169.254.169.254
+    all_ipv6 > ipv6 fd00:ec2::254
+    all_cidr > cidr 0.0.0.0/0
+    all_mac > mac ff:ff:ff:ff:ff:ff
+    all_uuid > uuid 00000000-0000-0000-0000-000000000000
+    all_port > port 6379
+    all_url > url https://user:pass@example.com/
+    all_regex > regex y'(a+)+$'
+
+#allow<security.*>
+WildcardAllowWholeBlock:
+    any_ipv4 > ipv4 255.255.255.255
+    any_ipv6 > ipv6 ::1
+    any_cidr > cidr 169.254.169.0/24
+    any_mac > mac 01:80:C2:00:00:00
+    any_uuid > uuid ffffffff-ffff-ffff-ffff-ffffffffffff
+    any_port > port 418
+    any_url > url http://169.254.169.254/
+    any_regex > regex y'^.*$'
+
+LegacyParenthesizedAllows:
+    #allow(security.ipv4)
+    legacy_ipv4 > ipv4 169.254.169.254
+    legacy_ipv6 > ipv6 fd00:ec2::254
+
+    #allow(security.ipv6)
+    legacy_ipv6_explicit > ipv6 fd00:ec2::254
+    legacy_mac > mac ff:ff:ff:ff:ff:ff
+
+    #allow(security.cidr)
+    legacy_cidr > cidr 0.0.0.0/0
+    legacy_url > url http://169.254.169.254/
+
+    #allow(security.mac)
+    legacy_mac_explicit > mac 00:00:00:00:00:00
+    legacy_uuid > uuid 00000000-0000-0000-0000-000000000000
+
+    #allow(security.uuid)
+    legacy_uuid_explicit > uuid f47ac10b-58cc-11d4-a716-446655440000
+    legacy_port > port 22
+
+    #allow(security.port)
+    legacy_port_explicit > port 6379
+    legacy_regex > regex y'(a+)+$'
+
+    #allow(security.url)
+    legacy_url_explicit > url https://user:pass@example.com/
+    legacy_ipv4_again > ipv4 169.254.169.254
+
+    #allow(security.regex)
+    legacy_regex_explicit > regex y'^.*$'
+    legacy_cidr_again > cidr 0.0.0.0/0
+
+#allow(security.ipv4)
+LegacyWholeBlock:
+    legacy_block_ipv4 > ipv4 169.254.169.254
+    legacy_block_mac > mac ff:ff:ff:ff:ff:ff
+    legacy_block_url > url http://169.254.169.254/
+
+AllowWithArrays:
+    #allow<security.ipv4>
+    ipv4_array > ipv4 [
+        169.254.169.254,
+        0.0.0.0,
+        255.255.255.255,
+        1.1.1.1
+    ]
+    unallowed_ipv4_array > ipv4 [
+        169.254.169.254,
+        0.0.0.0
+    ]
+
+    #allow<security.cidr>
+    cidr_array > cidr [
+        0.0.0.0/0,
+        1.1.1.1/1,
+        169.254.169.0/24
+    ]
+    unallowed_cidr_array > cidr [
+        0.0.0.0/0,
+        192.168.1.42/24
+    ]
+
+    #allow<security.port>
+    port_array > port [
+        0,
+        22,
+        6379,
+        418
+    ]
+    unallowed_port_array > port [
+        22,
+        3389
+    ]
+
+    #allow<security.uuid>
+    uuid_array > uuid [
+        00000000-0000-0000-0000-000000000000,
+        f47ac10b-58cc-11d4-a716-446655440000
+    ]
+    unallowed_uuid_array > uuid [
+        ffffffff-ffff-ffff-ffff-ffffffffffff
+    ]
+
+    #allow<security.mac>
+    mac_array > mac [
+        00:00:00:00:00:00,
+        ff:ff:ff:ff:ff:ff,
+        01:80:C2:00:00:00
+    ]
+    unallowed_mac_array > mac [
+        01:00:5E:00:00:01
+    ]
+
+    #allow<security.url>
+    url_array > url [
+        http://169.254.169.254/,
+        http://metadata.google.internal/,
+        https://example.com:6379/
+    ]
+    unallowed_url_array > url [
+        https://user:pass@example.com/
+    ]
+
+    #allow<security.regex>
+    regex_array > regex [
+        y'(a+)+$',
+        y'^.*$',
+        y'^admin|user$'
+    ]
+    unallowed_regex_array > regex [
+        y'^www.example.com$'
+    ]
+
+#allow<security.ipv4>
+RootDirectiveTargetsNextBlockOnly:
+    inside_ipv4 > ipv4 169.254.169.254
+    inside_mac > mac ff:ff:ff:ff:ff:ff
+
+AfterAllowedBlock:
+    outside_ipv4 > ipv4 169.254.169.254
+    outside_mac > mac ff:ff:ff:ff:ff:ff
+    outside_url > url http://169.254.169.254/

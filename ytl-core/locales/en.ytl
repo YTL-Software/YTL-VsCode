@@ -1,153 +1,958 @@
 # English localization for YTL LSP
 ErrorMessages:
+    # bracket, brace, paren
+    syntax_unclosed_bracket "YTL: unclosed bracket '['"
+    syntax_unclosed_bracket_msg "Opening square bracket '[' has no matching closing bracket ']'."
+    syntax_unopened_bracket "YTL: unexpected bracket ']'"
+    syntax_unopened_bracket_msg "Found closing bracket ']' without a matching opening '['."
+    syntax_unclosed_paren "YTL: unclosed parenthesis '('"
+    syntax_unclosed_paren_msg "Opening parenthesis '(' has no matching closing ')'."
+    syntax_unopened_paren "YTL: unexpected parenthesis ')'"
+    syntax_unopened_paren_msg "Found closing parenthesis ')' without a matching opening '('."
+    syntax_unclosed_brace "YTL: unclosed brace '{'"
+    syntax_unclosed_brace_msg "Opening curly brace '{' has no matching closing '}'."
+    syntax_unopened_brace "YTL: unexpected brace '}'"
+    syntax_unopened_brace_msg "Found closing brace '}' without a matching opening '{'."
+
+    common_invisible_char "Invalid invisible character"
+    common_invisible_char_msg "Found a hidden Unicode character {}. Remove it (often introduced when copy-pasting from browsers or chats)."
+    common_bad_char "{}: invalid characters"
+    common_bad_char_msg "Found forbidden characters in {}: {}{}"
+    hint_digits "Use only '.' [U+002E] (only digits 0-9 are allowed)."
+    hint_hex "Remove them or replace with ':' / '.' separator (only hex digits 0-9, a-f are allowed)."
+    hint_ascii "Only standard ASCII characters (0-9, a-z, A-Z, punctuation) are allowed."
+    hint_url "Use ASCII only (Punycode 'xn--' for domains and '%XX' for paths)."
+    hint_port_digits "Remove them (only digits 0-9 are allowed)."
+    hint_ytl_ext "Use only Latin letters for the '.ytl' extension."
+    common_unknown_timestamp "unknown timestamp"
+
     # IPv4
     ipv4_octet_name "Octet"
     ipv4_invalid_format "IPv4: invalid format"
     ipv4_expected_octets "Expected 4 octets, found {}."
     ipv4_empty_octet "IPv4: empty octet"
     ipv4_empty_octet_msg "Octet {} is empty. Check for double dots (..)."
-    ipv4_octet_too_long "IPv4: octet too long"
-    ipv4_octet_too_long_msg "Octet {} has {} characters, but max is 3."
     ipv4_leading_zero "IPv4: leading zero"
-    ipv4_leading_zero_msg "Octet {} has a leading zero ('{}'). Use '{}'."
+    ipv4_leading_zero_msg "Octet {} contains leading zeros."
+    ipv4_leading_zeros_msg "Octets {} contain leading zeros."
+    ipv4_all_leading_zeros_msg "All octets have leading zeros."
+    ipv4_octet_too_long "IPv4: octet too long"
     ipv4_out_of_range "IPv4: octet out of range"
-    ipv4_out_of_range_msg "Octet {} = {} (maximum is 255)"
-    ipv4_all_out_of_range "IPv4: all octets out of range"
-    ipv4_all_out_of_range_msg "All 4 octets exceed the maximum value of 255."
-    ipv4_multiple_out_of_range "IPv4: multiple octets out of range"
-    ipv4_multiple_out_of_range_msg "Octets {} exceed the maximum value of 255."
-    ipv4_invalid_chars "IPv4: invalid character"
-    ipv4_invalid_chars_msg "Octets {} contain non-digit characters."
+    ipv4_out_of_range_msg "Octet {} exceeds the 255 (u8) range."
+    ipv4_out_of_ranges_msg "Octets {} exceed the 255 (u8) range."
+    ipv4_all_out_of_range_msg "All octets exceed the 255 (u8) range."
     ipv4_quotes_forbidden "IPv4: quotes forbidden"
-    ipv4_quotes_forbidden_msg "Remove the quotation marks. Example: 192.168.0.1"
+    ipv4_quotes_forbidden_msg "Remove quotes"
     ipv4_spaces_forbidden "IPv4: spaces forbidden"
     ipv4_spaces_forbidden_msg "Remove spaces and special characters (\t, \n) inside the value."
     ipv4_port_forbidden "IPv4: colon forbidden"
-    ipv4_port_forbidden_msg "Colons are forbidden in IPv4. Remove the port or IPv6 prefix."
+    ipv4_port_forbidden_msg "Remove the port or IPv6 prefix. For an address with a port, use '> ipv4.port'."
+    ipv4_port_expected "IPv4: port required"
+    ipv4_port_expected_msg "Expected 'ip:port' format. For an address without a port, use '> ipv4'."
+    ipv4_port_empty "IPv4: empty port"
+    ipv4_port_empty_msg "Specify a port after ':' (1–65535, u16)."
     ipv4_cidr_forbidden "IPv4: CIDR forbidden"
-    ipv4_cidr_forbidden_msg "Remove the subnet mask (e.g., '/24'). Use type '> cidr' for masks."
+    ipv4_cidr_forbidden_msg "Remove the subnet prefix. For a subnet, use '> cidr'."
     ipv4_number_instead "IPv4: invalid format"
-    ipv4_number_instead_msg "You entered a number or HEX. Use the format '192.168.0.1' (4 octets separated by dots)."
+    ipv4_number_instead_msg "Expected 4 octets separated by dots."
     ipv4_start_end_dot "IPv4: empty octet"
-    ipv4_start_end_dot_msg "String cannot start or end with a dot. Check the format."
-    ipv4_bad_char "IPv4: invalid character"
-    ipv4_bad_char_msg "Octet {} contains invalid character {}. Only digits 0-9 are allowed."
-    ipv4_octet_too_long_new "IPv4: octet too long"
-    ipv4_octet_too_long_new_msg "Octet {} has {} characters, but max is 3. Value '{}' is too long."
+    ipv4_start_end_dot_msg "Address cannot start or end with a dot."
     ipv4_multiple_bad_chars "IPv4: invalid characters found"
     ipv4_multiple_bad_chars_msg "Invalid characters found in the IP address: {}"
-    ipv4_bad_dot "IPv4: invalid separator"
-    ipv4_bad_dot_msg "You used the character {} instead of a regular dot '.' (U+002E)."
+    ipv4_hex_forbidden "IPv4: obsolete address format"
+    ipv4_hex_forbidden_msg "Hexadecimal and dotless integer IPv4 notations are obsolete and forbidden. Use 4 decimal octets (0–255)."
+    ipv4_not_an_ip "IPv4: IP address expected"
+    ipv4_not_an_ip_msg "Expected an IPv4 address (4 dot-separated octets)."
+    ipv4_url_forbidden "IPv4: URL forbidden"
+    ipv4_url_forbidden_msg "Remove the scheme and path. For a URL, use '> url'."
 
     # IPv6
     ipv6_group_name "Group"
     ipv6_whitespace "IPv6: whitespace not allowed"
     ipv6_whitespace_msg "Remove spaces inside the value."
     ipv6_brackets "IPv6: brackets not allowed"
-    ipv6_brackets_msg "Use '::1' instead of '[::1]' in configs."
+    ipv6_brackets_msg "Remove square brackets around the address."
     ipv6_multiple_colons "IPv6: multiple '::'"
-    ipv6_multiple_colons_msg "Found {} occurrences of '::', but only 1 is allowed."
-    ipv6_triple_colons "IPv6: invalid format (:::)"
-    ipv6_triple_colons_msg "Too many consecutive colons (:::) are not allowed."
+    ipv6_multiple_colons_msg "Zero compression '::' is allowed only once, otherwise the address cannot be unambiguously restored."
+    ipv6_triple_colons "IPv6: too many consecutive colons"
+    ipv6_triple_colons_msg "Remove extra colons ':' (at most two consecutive colons are allowed for zero compression)."
     ipv6_missing_group "IPv6: missing group"
     ipv6_missing_group_msg "Expected {} groups, found {}."
     ipv6_too_many_groups "IPv6: too many groups"
-    ipv6_too_many_groups_msg "Found {} groups, but with '::' there must be less than 8 (since '::' replaces zeros). Remove extra groups or remove '::'."
+    ipv6_too_many_groups_msg "Found {} groups, but there must be fewer than 8 when using '::'. Remove extra groups or '::'."
     ipv6_empty_first_group "IPv6: empty first group"
-    ipv6_empty_first_group_msg "Address cannot start with a single ':' (use '::' to compress)."
+    ipv6_empty_first_group_msg "Address cannot start with a single ':'. Remove it or use '::'."
     ipv6_empty_last_group "IPv6: empty last group"
-    ipv6_empty_last_group_msg "Address cannot end with a single ':' (use '::' to compress)."
+    ipv6_empty_last_group_msg "Address cannot end with a single ':'. Remove it or use '::'."
     ipv6_invalid_embedded_ipv4 "IPv6: invalid embedded IPv4"
+    ipv6_invalid_embedded_ipv4_msg "Invalid embedded IPv4 address:{}"
     ipv6_group_too_long "IPv6: group too long"
     ipv6_group_too_long_msg "Group {} has {} hex digits, but maximum is 4."
-    ipv6_invalid_char "IPv6: invalid character"
-    ipv6_invalid_char_msg "Group {} contains '{}', but only hex digits are allowed."
-    ipv6_invalid_format "IPv6: invalid format"
-    ipv6_invalid_format_msg "Check the address structure."
+    ipv6_group_too_long_msg "Group {} exceeds the maximum length (at most 4 hex digits)."
+    ipv6_groups_too_long_msg "Groups {} exceed the maximum length (at most 4 hex digits)."
+    ipv6_all_groups_too_long_msg "All groups exceed the maximum length (at most 4 hex digits)."
     ipv6_quotes_forbidden "IPv6: quotes forbidden"
-    ipv6_quotes_forbidden_msg "Remove quotes, example: ::1"
-    ipv6_bad_char "IPv6: invalid character"
-    ipv6_bad_char_msg "Group '{}' contains invalid character {}. Only hex digits (0-9, a-f) are allowed."
+    ipv6_quotes_forbidden_msg "Remove quotes"
     ipv6_cidr_forbidden "IPv6: CIDR forbidden"
-    ipv6_cidr_forbidden_msg "Remove the subnet mask (e.g., '/64'). Use type '> cidr'."
+    ipv6_cidr_forbidden_msg "Remove the subnet prefix. For a subnet, use '> cidr'."
     ipv6_bad_dot "IPv6: invalid separator"
-    ipv6_bad_dot_msg "Fake colons found: {} Use a regular ':' (U+003A)."
-    ipv6_multiple_bad_chars "IPv6: invalid characters found"
-    ipv6_multiple_bad_chars_msg "Invalid characters found in IPv6: {}"
+    ipv6_bad_dot_msg "Found fake separators: {}Use standard ':' (U+003A) or '.' (U+002E)."
+    ipv6_ipv4_instead "IPv6: expected IPv6 address"
+    ipv6_ipv4_instead_msg "IPv4 address detected. For IPv4, use '> ipv4'; for IPv6, e.g.: {}"
+    ipv6_too_many_groups_no_compress "IPv6: too many groups"
+    ipv6_too_many_groups_no_compress_msg "Expected {} groups, but found {}. Remove extra groups."
+    ipv6_embedded_ipv4_position "IPv6: invalid embedded IPv4 position"
+    ipv6_embedded_ipv4_position_msg "Embedded IPv4 must be placed at the very end of the address (e.g., ::ffff:192.0.2.128)."
+    ipv6_not_an_ip "IPv6: expected IPv6 address"
+    ipv6_not_an_ip_msg "Expected an IPv6 address (colon-separated hex groups, e.g., 2001:db8::1)."
+    ipv6_zone_forbidden_global "IPv6: Zone ID forbidden for global address"
+    ipv6_zone_forbidden_global_msg "Scope/Zone ID ('%...') is only allowed for link-local or multicast addresses. Remove it."
+    ipv6_zone_empty "IPv6: empty Zone ID"
+    ipv6_zone_empty_msg "Specify an interface name or index after '%'."
+    ipv6_port_expected "IPv6 with port: '[ipv6]:port' expected"
+    ipv6_port_expected_msg "Expected '[ipv6]:port' format. For an address without a port, use '> ipv6'."
+    ipv6_port_empty "IPv6: empty port"
+    ipv6_port_empty_msg "Specify a port after ']:' (1–65535, u16)."
+
     # CIDR
     cidr_missing_prefix "CIDR: missing prefix"
-    cidr_missing_prefix_msg "CIDR must contain a prefix (e.g., 192.168.1.0/24)."
+    cidr_missing_prefix_msg "Specify a prefix length after '/' (max /32 for IPv4, /128 for IPv6)."
     cidr_too_many_slashes "CIDR: too many slashes"
-    cidr_too_many_slashes_msg "Use only one '/' (e.g., 192.168.1.0/24)."
-    cidr_invalid_ipv4 "CIDR: invalid IPv4"
-    cidr_invalid_ipv6 "CIDR: invalid IPv6"
+    cidr_too_many_slashes_msg "Only one '/' character is allowed."
     cidr_prefix_out_of_range_ipv4 "CIDR: IPv4 prefix out of range"
-    cidr_prefix_out_of_range_ipv4_msg "IPv4 prefix must be between 0 and 32, got {}."
+    cidr_prefix_out_of_range_ipv4_msg "IPv4 prefix must be between 0 and 32."
     cidr_prefix_out_of_range_ipv6 "CIDR: IPv6 prefix out of range"
-    cidr_prefix_out_of_range_ipv6_msg "IPv6 prefix must be between 0 and 128, got {}."
-    cidr_invalid_prefix "CIDR: invalid prefix"
-    cidr_invalid_prefix_msg "'{}' is not a valid number. Prefix must be a positive integer."
+    cidr_prefix_out_of_range_ipv6_msg "IPv6 prefix must be between 0 and 128."
     cidr_leading_zero "CIDR: leading zero in prefix"
-    cidr_leading_zero_msg "Prefix '{}' has a leading zero. Use '{}'."
-    cidr_bad_char "CIDR: invalid character in prefix"
-    cidr_bad_char_msg "Prefix contains invalid character: {}"
+    cidr_leading_zero_msg "Prefix must not contain leading zeros."
+    cidr_bad_char "CIDR: invalid separator"
+    cidr_bad_char_msg "Found fake slashes: {}Use standard '/' (U+002F)."
     cidr_backslash "CIDR: invalid slash"
     cidr_backslash_msg "Use a forward slash '/', not a backslash '\'."
-    cidr_missing_prefix_ipv6 "CIDR: missing prefix"
-    cidr_missing_prefix_ipv6_msg "Looks like an IPv6 address. Add a mask for CIDR (e.g., /64)."
     cidr_empty_ip "CIDR: missing IP address"
-    cidr_empty_ip_msg "There must be an IP address before the mask (e.g., 192.168.1.0/24)."
+    cidr_empty_ip_msg "Specify an IPv4 or IPv6 address before '/'."
     cidr_double_dot "CIDR: double dot"
     cidr_double_dot_msg "Double dot ('..') is not allowed."
     cidr_empty_prefix "CIDR: empty prefix"
-    cidr_empty_prefix_msg "A prefix must be specified after '/' (e.g., 24)."
+    cidr_empty_prefix_msg "Specify a prefix length after '/' (max 32 for IPv4, 128 for IPv6)."
     cidr_subnet_mask "CIDR: subnet mask forbidden"
-    cidr_subnet_mask_msg "Use prefix length (e.g., /24), not a subnet mask (255.255.255.0)."
-    cidr_prefix_too_large_ipv4 "CIDR: prefix too large"
-    cidr_prefix_too_large_ipv4_msg "IPv4 prefix cannot be greater than 32."
-    cidr_prefix_too_large_ipv6 "CIDR: prefix too large"
-    cidr_prefix_too_large_ipv6_msg "IPv6 prefix cannot be greater than 128."
-    cidr_multiple_bad_chars "CIDR: invalid characters in prefix"
-    cidr_multiple_bad_chars_msg "Prefix contains invalid characters: {}"
-    
+    cidr_subnet_mask_msg "Specify a prefix length (max /32 for IPv4, /128 for IPv6) instead of a subnet mask."
+    cidr_zone_forbidden "CIDR: zone ID forbidden"
+    cidr_zone_forbidden_msg "Remove the interface zone ('%...'). It is not allowed in CIDR."
+    cidr_quotes_forbidden "CIDR: quotes forbidden"
+    cidr_quotes_forbidden_msg "Remove quotes."
+    cidr_whitespace "CIDR: whitespace is forbidden"
+    cidr_whitespace_msg "Remove whitespace inside the CIDR notation."
+    cidr_port_forbidden "CIDR: port is forbidden"
+    cidr_port_forbidden_msg "Remove the port. For a subnet with a port, use '> cidr.port'."
+    cidr_port_expected "CIDR: port required"
+    cidr_port_expected_msg "Expected 'cidr:port' format. For a subnet without a port, use '> cidr'."
+    cidr_port_empty "CIDR: empty port"
+    cidr_port_empty_msg "Specify a port after ':' (1–65535, u16)."
+    cidr_not_a_cidr "CIDR: subnet expected"
+    cidr_not_a_cidr_msg "Expected a subnet in IP/prefix format (e.g., 192.168.1.0/24 or 2001:db8::/64)."
+
     # UUID
     uuid_quotes_forbidden "UUID: quotes forbidden"
-    uuid_quotes_forbidden_msg "Remove quotes, example: 2eb8aa08-aa98-11ea-b4aa-73b441d16380"
-    uuid_whitespace "UUID: whitespace not allowed"
+    uuid_quotes_forbidden_msg "Remove quotes."
+    uuid_whitespace "UUID: spaces forbidden"
     uuid_whitespace_msg "Remove spaces from the UUID."
-    uuid_urn "UUID: URN prefix not allowed"
-    uuid_urn_msg "Use raw UUID without 'urn:uuid:'"
-    uuid_braces "UUID: curly braces not allowed"
-    uuid_braces_msg "Use raw UUID without {}"
+    uuid_urn "UUID: URN prefix forbidden"
+    uuid_urn_msg "Remove the 'urn:uuid:' prefix."
+    uuid_braces "UUID: braces forbidden"
+    uuid_braces_msg "Remove curly braces '{{...}}'."
     uuid_invalid_length "UUID: invalid length"
     uuid_invalid_length_msg "Expected 36 characters, found {}."
-    uuid_missing_hyphens "UUID: missing hyphens"
-    uuid_missing_hyphens_msg "Expected 4 hyphens, found {}."
+    uuid_missing_hyphens "UUID: wrong number of hyphens"
+    uuid_missing_hyphens_msg "Expected 4 hyphens (8-4-4-4-12 format), found {}."
     uuid_invalid_format "UUID: invalid format"
-    uuid_invalid_format_msg "Hyphens must be at positions 8, 13, 18, and 23."
-    uuid_bad_char "UUID: invalid character"
-    uuid_bad_char_msg "Character {0} is not a hex digit. Only 0-9 and a-f are allowed."
+    uuid_invalid_format_msg "Hyphens are at invalid positions (8-4-4-4-12 format required)."
+    uuid_bad_hyphen "UUID: invalid separator"
+    uuid_bad_hyphen_msg "Invalid dashes found: {}Use a standard hyphen '-' [U+002D]."
+    uuid_not_a_uuid "UUID: UUID expected"
+    uuid_not_a_uuid_msg "Expected a UUID in 8-4-4-4-12 format."
+    uuid_unhyphenated "UUID: missing hyphens"
+    uuid_unhyphenated_msg "Separate groups with hyphens in 8-4-4-4-12 format, use: {}"
+    uuid_wrong_separator "UUID: invalid group separator"
+    uuid_wrong_separator_msg "Use a standard hyphen '-' instead of '_' or ':'."
 
     # MAC
     mac_empty "MAC: empty address"
     mac_empty_msg "MAC address cannot be empty."
-    mac_whitespace "MAC: contains whitespace"
+    mac_whitespace "MAC: spaces forbidden"
     mac_whitespace_msg "Remove spaces from the MAC address."
-    mac_invalid_char "MAC: invalid character"
-    mac_invalid_char_msg "Only hex digits (0-9, a-f) are allowed."
     mac_invalid_length "MAC: invalid length"
-    mac_invalid_length_msg "Expected 12, 16, 20 or 40 hex digits, found {}."
+    mac_invalid_length_msg "Expected 12, 16, 20, or 40 hex digits, found {}."
     mac_unseparated_length_msg "Unseparated MAC must be 12 or 16 hex digits, found {}."
     mac_mixed_separators "MAC: mixed separators"
-    mac_mixed_separators_msg "Use only one type of separator (' : ', ' - ' or ' . ')."
+    mac_mixed_separators_msg "Use only one separator type (':', '-', or '.')."
     mac_invalid_grouping "MAC: invalid grouping"
-    mac_invalid_grouping_msg "Expected {0} groups, found {1}. Example: {2}"
     mac_empty_group_msg "MAC address cannot start or end with a separator."
     mac_invalid_group_len "MAC: invalid group length"
-    mac_invalid_group_len_msg "Group '{0}' has {1} chars, but expected {2}."
+    mac_invalid_group_len_msg "Group '{}' must contain {} hex digits."
     mac_quotes_forbidden "MAC: quotes forbidden"
-    mac_quotes_forbidden_msg "Remove quotes, example: 00:11:22:33:44:55"
-    mac_bad_char "MAC: invalid character"
-    mac_bad_char_msg "Character {0} is not a hex digit. Only 0-9, a-f are allowed."
+    mac_quotes_forbidden_msg "Remove quotes."
     mac_double_sep "MAC: double separator"
-    mac_double_sep_msg "Double separator (e.g., '::' or '..') is not allowed."
+    mac_double_sep_msg "Remove the repeated separator."
+    mac_only_separators "MAC: missing hex digits"
+    mac_only_separators_msg "Specify MAC hex digits (e.g., 00:11:22:33:44:55)."
+    mac_ipv6_instead "MAC: MAC address expected"
+    mac_ipv6_instead_msg "IPv6 address detected. For IPv6, use '> ipv6'."
+
+    # PORT
+    port_quotes_forbidden "Port: quotes forbidden"
+    port_quotes_forbidden_msg "Remove quotes, use: {}"
+    port_whitespace "Port: spaces forbidden"
+    port_whitespace_msg "Remove spaces from the port value."
+    port_bad_char "Port: invalid character"
+    port_bad_char_msg "Character {} is not a digit. Only 0-9 are allowed."
+    port_out_of_range "Port: out of range"
+    port_out_of_range_msg "Port {} exceeds the maximum value of 65535."
+    port_invalid_format "Port: invalid format"
+    port_invalid_format_msg "Value is not a number. Port must be an integer from 0 to 65535."
+    port_too_long_msg "Port contains {} digits, maximum is 5 (65535)."
+
+    # REGEX
+    regex_empty "Regex: empty regex"
+    regex_empty_msg "Regular expression cannot be empty."
+    regex_unclosed_class "Regex: unclosed character class '['"
+    regex_unclosed_class_msg "Opening square bracket '[' has no matching closing bracket ']'."
+    regex_unopened_class "Regex: unexpected bracket ']'"
+    regex_unopened_class_msg "Found closing bracket ']' without a matching opening '['."
+    regex_reverse_range "Regex: invalid character range"
+    regex_reverse_range_msg "Character range '{}' is out of order (use: '{}'). Start character must come before end character."
+    regex_repetition "Regex: missing expression before quantifier"
+    regex_repetition_msg "Quantifier (*, +, ?) has no expression before it to repeat."
+    regex_unclosed_group "Regex: unclosed group '('"
+    regex_unclosed_group_msg "Opening parenthesis '(' has no matching closing ')'."
+    regex_unopened_group "Regex: unexpected parenthesis ')'"
+    regex_unopened_group_msg "Found closing parenthesis ')' without a matching opening '('."
+    regex_trailing_backslash "Regex: trailing backslash '\\'"
+    regex_trailing_backslash_msg "Trailing backslash '\\' at the end of regex escapes the closing quote or is incomplete."
+    regex_escape "Regex: invalid escape sequence"
+    regex_escape_msg "Unrecognized or malformed escape sequence."
+    regex_invalid "Regex: invalid pattern"
+    regex_invalid_msg "Error in regular expression: {}"
+    char_invisible "Regex: invisible Unicode character"
+    char_invisible_msg "Detected hidden or control characters:{}Remove them and retype the string manually."
+
+    # EMAIL
+    email_empty "Email: empty address"
+    email_empty_msg "Email cannot be empty."
+    email_too_long "Email: too long"
+    email_too_long_msg "Email cannot be longer than 254 characters (RFC 5321)."
+    email_local_too_long "Email: local part too long"
+    email_local_too_long_msg "Part before '@' cannot be longer than 64 characters."
+    email_domain_too_long "Email: domain too long"
+    email_domain_too_long_msg "Part after '@' cannot be longer than 253 characters."
+    email_ip_literal "Email: IP literal forbidden"
+    email_ip_literal_msg "Using IP addresses in square brackets (e.g., user@[127.0.0.1]) is forbidden due to SSRF risk."
+    email_quotes_forbidden "Email: quotes forbidden"
+    email_quotes_forbidden_msg "Remove quotes, use: {}"
+    email_whitespace "Email: whitespace not allowed"
+    email_whitespace_msg "Remove spaces from the email."
+    email_missing_at "Email: missing @"
+    email_missing_at_msg "Email must contain an '@' symbol."
+    email_multiple_at "Email: multiple @"
+    email_multiple_at_msg "Email can contain only one '@'."
+    email_empty_local "Email: empty local part"
+    email_empty_local_msg "Part before '@' cannot be empty."
+    email_bad_local "Email: invalid local part"
+    email_bad_local_msg "Local part cannot start/end with a dot or contain '..'."
+    email_bad_local_char "Email: invalid character in local part"
+    email_bad_local_char_msg "Character {} is not allowed. Allowed: a-z, 0-9, '.', '_', '-', '+'."
+    email_empty_domain "Email: empty domain"
+    email_empty_domain_msg "Part after '@' cannot be empty."
+    email_no_dot "Email: no dot in domain"
+    email_no_dot_msg "Domain must contain a dot."
+    email_bad_domain "Email: invalid domain"
+    email_bad_domain_msg "Domain cannot start/end with a dot or contain '..'."
+    email_bad_domain_char "Email: invalid character in domain"
+    email_bad_domain_char_msg "Character {} is not allowed. Allowed: a-z, 0-9, '.' and '-'."
+    email_short_tld "Email: short top-level domain"
+    email_short_tld_msg "Top-level domain (after the last dot) must be at least 2 characters long."
+    email_number_instead "Email: number entered"
+    email_number_instead_msg "Looks like you entered a number. Email must contain letters, '@' symbol, and a domain."
+    email_local_starts_dot "Email: dot at start"
+    email_local_starts_dot_msg "Local part (before '@') cannot start with a dot."
+    email_local_ends_dot "Email: dot before @"
+    email_local_ends_dot_msg "Local part cannot end with a dot (before '@')."
+    email_local_double_dot "Email: double dot"
+    email_local_double_dot_msg "Local part cannot contain two consecutive dots ('..')."
+    email_numeric_tld "Email: numeric domain"
+    email_numeric_tld_msg "The part after '@' cannot be an IP address. Specify a real domain name."
+    email_empty_part "Email: empty list item"
+    email_empty_part_msg "Item {} in the email list is empty. Remove the extra comma."
+    email_list_item_prefix "List item {}: {}"
+    email_domain_label_too_long "Email: domain label too long"
+    email_domain_label_too_long_msg "Each domain label between dots cannot be longer than 63 characters (currently {})"
+
+    # URL
+    url_empty "URL: empty value"
+    url_empty_msg "URL cannot be empty."
+    url_quotes_forbidden "URL: quotes forbidden"
+    url_quotes_forbidden_msg "Remove quotes around URL, use: {}"
+    url_whitespace "URL: whitespace not allowed"
+    url_whitespace_msg "Remove spaces inside the URL (encode them as '%20' if needed)."
+    url_missing_scheme "URL: missing protocol scheme"
+    url_missing_scheme_msg "URL must include a scheme prefix, use: https://{}"
+    url_invalid_scheme "URL: invalid protocol scheme"
+    url_invalid_scheme_msg "Scheme must start with a letter and contain only ASCII letters, digits, '+', '-' or '.', use: {}"
+    url_empty_host "URL: missing host"
+    url_empty_host_msg "Specify a domain or IP address after '://' before the port or path."
+    url_invalid_host "URL: invalid host name"
+    url_invalid_host_msg "Host '{}' has invalid syntax or consecutive dots."
+    url_unclosed_ipv6 "URL: missing closing IPv6 bracket ']'"
+    url_unclosed_ipv6_msg "IPv6 literal inside a URL must be enclosed in '[...]'."
+    url_unbracketed_ipv6 "URL: IPv6 must be in brackets"
+    url_unbracketed_ipv6_msg "Enclose the IPv6 address inside square brackets, use: {}"
+    url_double_scheme "URL: duplicate '://' delimiter or extra slash"
+    url_double_scheme_msg "Unexpected delimiter or leading slash after scheme, use: {}"
+    url_encoded_control "URL: encoded control character"
+    url_encoded_control_msg "URL contains a percent-encoded control character ({}). Remove it; bytes below U+0020 and U+007F are not allowed."
+    
+    # BLOCK
+    block_empty_name "YTL: empty block name"
+    block_empty_name_msg "Block name cannot be empty. Remove extra '<>'."
+    block_bad_char "YTL: invalid character in block name"
+    block_bad_char_msg "Block '{}' contains invalid characters. Use letters, digits, '_', '-' or '.'."
+    attach_not_supported "Attach is not supported in 0.5.0."
+    realm_outside_block "YTL: Realm outside block"
+    realm_outside_block_msg "Realm must be inside a block."
+    field_unexpected_indent "YTL: unexpected indentation"
+    field_unexpected_indent_msg "No block is open above this line. Remove the indentation."
+    include_not_root "YTL: Include not at root"
+    include_not_root_msg "Include must be at the root level."
+    include_not_top "YTL: Include not at the top"
+    include_not_top_msg "Include must be at the top of the file (before any blocks)."
+    include_invalid_ext "YTL: invalid Include path"
+    include_invalid_ext_msg "Include only accepts a path to a `.ytl` file, got `{}`."
+    type_syntax_error "YTL: type syntax error"
+    type_syntax_error_msg "Expected '> type value'."
+    type_missing_value "YTL: missing value"
+    type_missing_value_msg "Missing value after type."
+    range_invalid_bounds "YTL: invalid range"
+    range_invalid_bounds_msg "Range {}~{}: start ({}) cannot be greater than end ({})."
+    unknown_type "YTL: unknown type '{}'"
+    allowed_types "Allowed types: ipv4, ipv4.port, ipv6, ipv6.port, cidr, cidr.port, mac, uuid, port, email, url, regex."
+    bare_boolean "YTL: boolean literal '{}' must use '@'"
+    bare_boolean_msg "Write '@true' or '@false' instead of bare '{}'."
+    const_modify "YTL: constant modification"
+    const_modify_msg "Cannot modify constant field '{}'."
+
+    # Field references
+    ref_block_not_found "Reference: block not found"
+    ref_block_not_found_msg "Field '{}' uses reference '{}' but block '{}' was not found."
+    ref_field_not_found "Reference: field not found"
+    ref_field_not_found_msg "Field '{}' uses reference '{}' but field '{}' was not found in block '{}'."
+    ref_cycle "Reference: cycle detected"
+    ref_cycle_msg "Reference cycle detected: {}."
+    ref_depth "Reference: depth limit exceeded"
+    ref_depth_msg "Reference chain for '{}' exceeds the maximum depth of {}."
+    ref_type_mismatch "Reference: type mismatch"
+    ref_type_mismatch_msg "Field '{}' declares type '{}' but reference '{}' resolves to type '{}'."
+    ref_link_type_mismatch "Reference: chain type mismatch"
+    ref_link_type_mismatch_msg "Reference in field '{}' expects type '{}' but the linked field has type '{}'."
+    ref_invalid "Reference: invalid syntax"
+    ref_invalid_msg "Invalid field reference '{}' in '{}'. Expected *Block.field or *Block.SubBlock.field."
+    ref_origin_msg "Resolved from {}"
+
+    # Security (SSRF)
+    security_cloud_metadata "Security: Cloud Metadata / Orchestrator Endpoint (SSRF)"
+    security_cloud_metadata_msg "Detected critical internal service address: {}.
+    Risk: If this address reaches a URL fetcher or proxy, an attacker may read temporary IAM tokens, cluster secrets, or access keys (SSRF).
+    Standard: {} / Cloud IMDS & Orchestrator API. Do not use this IP in public or user-facing configs."
+
+
+    security_link_local "Security: Link-Local Address ({})"
+    security_link_local_msg "Address {} belongs to the non-routable local link range (APIPA 169.254.0.0/16 or fe80::/10).
+    Risk: Used for automatic IP configuration without DHCP and cloud metadata endpoints; unintended use may cause connectivity failures or metadata leaks.
+    **Standard:** RFC 3927 (IPv4 Link-Local) / RFC 4291 §2.5.6 (IPv6 Link-Local)."
+
+    security_ipv4_mapped "Security: IPv4-Mapped IPv6 Address"
+    security_ipv4_mapped_msg "Address {} encapsulates IPv4 address {} inside IPv6 notation.
+    Risk: Attackers use this notation to bypass IPv4-only blocklists and SSRF filters.
+    **Standard:** RFC 4291 §2.5.5.2 (IPv4-Mapped IPv6 Address). Validate and filter the underlying IPv4 address directly."
+
+    security_ipv4_translated "Security: IPv4-Translated IPv6 Address"
+    security_ipv4_translated_msg "Address {} encapsulates IPv4 address {} using stateless IP/ICMP translation notation.
+    Risk: Attackers use the ::ffff:0:0:0/96 prefix to bypass IPv4-only blocklists and SSRF filters.
+    Standard: RFC 2765 (IP/ICMP Translation Algorithm). Validate and filter the underlying IPv4 address directly."
+
+    security_ipv4_compatible "Security: Deprecated IPv4-Compatible IPv6 Address"
+    security_ipv4_compatible_msg "Address {} encapsulates IPv4 address {} using the deprecated ::/96 notation.
+    Risk: Although deprecated, some parsers and filters still interpret this notation inconsistently and bypass IPv4-only rules.
+    Standard: RFC 4291 §2.5.5.1 (IPv4-Compatible IPv6 Address, deprecated). Validate and filter the underlying IPv4 address directly."
+
+    security_ipv6_eui64 "Security: IPv6 EUI-64 Leaks Node MAC Address"
+    security_ipv6_eui64_msg "Address {} uses a Modified EUI-64 interface identifier (FF:FE signature) embedding the node MAC address ({}).
+    Risk: Exposes the interface identifier (physical NIC and hardware vendor for UAA, or a local/virtual address for LAA) and enables persistent device tracking even when the IPv6 prefix changes.
+    Standard: RFC 4291 Appendix A / RFC 8981. Use SLAAC Privacy Extensions or opaque interface IDs (RFC 7217) instead."
+
+    security_reserved_block "Security: Reserved Special-Purpose Block ({})"
+    security_reserved_block_msg "Address {} falls within a reserved special-purpose range.
+    Risk: Not valid for standard internet routing and may cause unexpected OS network stack behavior.
+    **Standard:** RFC 6890 (Special-Purpose IP Address Registries)."
+
+    security_loopback_edge "Security: Loopback Boundary Address ({})"
+    security_loopback_edge_msg "You specified a boundary address ({}) of the 127.0.0.0/8 loopback subnet.
+    Risk: Some operating systems and socket libraries reject the network (`127.0.0.0`) or broadcast (`127.255.255.255`) loopback addresses or behave inconsistently when binding a socket.
+    Standard: RFC 1122 §3.2.1.3. Use `127.0.0.1` (system exceptions: `127.0.0.11` Docker DNS, `127.0.0.53` and `127.0.0.54` systemd-resolved, `127.0.1.1` hostname)."
+
+    security_loopback_alt "Security: Non-Standard Loopback Address ({})"
+    security_loopback_alt_msg "You specified a non-standard address ({}) inside the 127.0.0.0/8 loopback subnet.
+    Risk: The entire 127.0.0.0/8 range routes to the local loopback interface, so addresses like `127.0.0.2` or `127.255.255.254` are commonly used to bypass SSRF filters that only check for `127.0.0.1`.
+    Standard: RFC 1122 §3.2.1.3. Use `127.0.0.1` (system exceptions: `127.0.0.11` Docker DNS, `127.0.0.53` and `127.0.0.54` systemd-resolved, `127.0.1.1` hostname)."
+
+    security_benchmark "Security: Network Benchmarking Range ({})"
+    security_benchmark_msg "Address {} belongs to a range reserved strictly for isolated network performance testing.
+    Risk: Not routable on the public internet; packets will be dropped by upstream routers in production.
+    **Standard:** RFC 2544 (IPv4 198.18.0.0/15) / RFC 5180 (IPv6 2001:2::/48)."
+
+    security_6to4_relay "Security: Deprecated 6to4 Anycast Relay ({})"
+    security_6to4_relay_msg "Address {} belongs to the legacy 6to4 IPv6-over-IPv4 tunneling mechanism.
+    Risk: 6to4 is officially deprecated; traffic can be intercepted by rogue relays or blackholed.
+    **Standard:** RFC 7526 / RFC 3056 (6to4 Tunneling & Relay)."
+
+    security_cgnat "Security: Carrier-Grade NAT Range ({})"
+    security_cgnat_msg "Address {} belongs to shared ISP address space (CGNAT 100.64.0.0/10).
+    Risk: Not globally routable on the internet and may collide with overlay VPN networks (such as Tailscale).
+    **Standard:** RFC 6598 (IANA-Reserved IPv4 Prefix for Shared Address Space)."
+
+    security_unspecified "Security: Unspecified Address ({})"
+    security_unspecified_msg "Address {} represents all available network interfaces when binding a socket or a default route.
+    Risk: Binding a service to 0.0.0.0 or :: exposes it beyond localhost to external network interfaces and the internet.
+    **Standard:** RFC 1122 / RFC 4291 §2.5.2 (Unspecified Address). Use '127.0.0.1' or '::1' for local-only access."
+
+    security_broadcast "Security: Limited Broadcast Address (255.255.255.255)"
+    security_broadcast_msg "Traffic sent to 255.255.255.255 is broadcast to every host on the local subnet.
+    Risk: Misuse in ACLs or routing rules can trigger broadcast storms or traffic amplification.
+    Standard: RFC 919 (Broadcasting Internet Datagrams)."
+
+    security_multicast "Security: Multicast Address ({})"
+    security_multicast_msg "Address {} is reserved for one-to-many multicast group communication (224.0.0.0/4 or ff00::/8).
+    Risk: Invalid for standard unicast TCP connections and may leak local control traffic.
+    Standard: RFC 5771 / RFC 4291 §2.7 (Multicast Address Assignments)."
+
+    security_class_e "Security: Experimental Class E Range (240.0.0.0/4)"
+    security_class_e_msg "Address {} (first octet {} >= 240) belongs to the 240.0.0.0/4 block reserved for future research.
+    Risk: Most operating systems (including Windows) and routers drop packets in this range at the kernel level.
+    Standard: RFC 1112 §4 (Reserved for Future Use)."
+
+    security_test_net "Security: Documentation Test Network"
+    security_test_net_msg "Address {} is reserved exclusively for documentation examples and tutorials.
+    Risk: Not routable on the real internet; leaving a documentation IP in production configs will break connectivity.
+    Standard: RFC 5737 (IPv4 TEST-NET) / RFC 3849 (2001:db8::/32 for IPv6)."
+
+    security_mac_zero "Security: All-Zeros MAC (00:00:00:00:00:00)"
+    security_mac_zero_msg "An uninitialized all-zeros hardware address was specified.
+    Risk: Typically indicates a driver error, corrupted EEPROM, or an unfilled template placeholder; using it in ACLs or DHCP reservations breaks connectivity.
+    Standard: IEEE 802 (All-Zeros MAC). Provide a valid interface OUI/MAC address."
+
+    security_mac_broadcast "Security: Broadcast MAC (FF:FF:FF:FF:FF:FF)"
+    security_mac_broadcast_msg "Frames sent to FF:FF:FF:FF:FF:FF are flooded to every device in the L2 broadcast domain.
+    Risk: Does not identify a single host; misuse in access filters or static ARP entries can trigger broadcast storms and switch CPU overload.
+    Standard: IEEE 802.3 §3.2.4 (Broadcast Address)."
+
+    security_mac_multicast "Security: Multicast Group MAC"
+    security_mac_multicast_msg "The first octet ({}) is odd — it ends with '{}' (group address indicator in IEEE 802).
+    Risk: This address is intended for multicast traffic and cannot be assigned to a physical network interface as its own source MAC. For a standard interface, the first octet must be even (e.g., {}).
+    Standard: IEEE 802 §8.2.2 (Individual/Group Address)."
+
+    security_mac_l2_proto "Security: Reserved Layer 2 Protocol MAC"
+    security_mac_l2_proto_msg "The address {} is reserved for a link-layer control protocol: {}.
+    Risk: Switches intercept and process these frames locally without forwarding. Using this address on a host can disrupt network topology (STP/LLDP Spoofing) or bypass ACLs.
+    Standard: IEEE 802.1D / IEEE 802.1Q (Reserved Group Addresses)."
+
+    security_mac_ipv6_mcast "Security: IPv6 Multicast MAC (33:33:*)"
+    security_mac_ipv6_mcast_msg "The address {} is reserved for IPv6 multicast over Ethernet: {}.
+    Risk: Cannot be assigned as an interface source MAC; frames are flooded within the L2 segment (or filtered by MLD snooping), and spoofing group addresses facilitates Neighbor Discovery and Router Advertisement attacks.
+    Standard: RFC 2464 §7 (Transmission of IPv6 Packets over Ethernet Networks)."
+
+    security_mac_vrrp_hsrp "Security: Virtual Gateway MAC Address (VRRP/HSRP)"
+    security_mac_vrrp_hsrp_msg "The address {} is reserved for a gateway redundancy protocol: {}.
+    Risk: Assigning this address to a regular host conflicts with the virtual default gateway, leading to subnet traffic interception (ARP/MAC Spoofing) and loss of connectivity.
+    Standard: {}."
+
+    security_mac_dummy "Security: Dummy or Test MAC Address"
+    security_mac_dummy_msg "A well-known placeholder address was detected ({}).
+    Risk: High probability of address collisions on the local network with other test benches or virtual machines, as well as device spoofing risks.
+    Standard: IETF RFC 7042 (obsolete and documentation EUI-48 identifiers)."
+
+    security_uuid_nil "Security: Nil UUID (00000000-...)"
+    security_uuid_nil_msg "The special all-zeros Nil UUID was specified.
+    Risk: Commonly used as a placeholder for missing values; leaving it in production configs can cause ID collisions or bypass ownership/auth checks.
+    Standard: RFC 9562 §5.9 (Nil UUID). Generate a unique UUIDv4 or UUIDv7 instead."
+
+    security_uuid_max "Security: Max / Omni UUID (ffffffff-...)"
+    security_uuid_max_msg "The boundary Max UUID (all 128 bits set to 1) was specified.
+    Risk: Reserved as an upper sentinel value for sorting and range queries; using it as an entity ID can break pagination or range filters.
+    **Standard:** RFC 9562 §5.10 (Max UUID). Use a standard UUIDv4 or UUIDv7 instead."
+
+    security_uuid_v2 "Security: UUIDv2 Leaks UID/GID and Timestamp"
+    security_uuid_v2_msg "Detected a DCE Security UUIDv2 ({}) that embeds a POSIX UID/GID and an exact creation timestamp.
+    Risk: Exposes local account identifiers and generation time, which aids user enumeration and adjacent UUID prediction (CWE-200 / CWE-330).
+    **Standard:** RFC 9562 §5.2 (DCE Security). Use UUIDv4 or UUIDv7 instead."
+
+    security_uuid_laa_virtual "LAA / Virtual Interface"
+
+    security_uuid_v1 "Security: {} Leaks Node MAC Address and Timestamp"
+    security_uuid_v1_msg "Detected a {} embedding a node MAC address ({}) and exact creation timestamp ({}) (even first node octet).
+    Risk: Exposes the interface identifier (physical NIC and hardware vendor for UAA, or a local/virtual address for LAA) and allows attackers to predict adjacent UUIDs from generation timestamps (IDOR / token prediction).
+    Standard: RFC 9562 {} / CWE-330. Use random UUIDv4 or time-ordered UUIDv7 instead."
+
+    security_uuid_v1_rand "Security: {} Leaks Creation Timestamp (Random Node ID)"
+    security_uuid_v1_rand_msg "Detected a {} using a randomized node ID ({}, multicast bit = 1), but still exposing an exact 60-bit creation timestamp ({}).
+    Risk: While the physical MAC is masked, exact generation timestamps remain exposed, aiding adjacent ID prediction (Sandwich / IDOR attacks).
+    **Standard:** RFC 9562 {} / CWE-330. Prefer random UUIDv4 or time-ordered UUIDv7."
+
+    security_uuid_dummy_detail "unique hex characters: {}/16"
+    security_uuid_doc_rfc4122_wikipedia "RFC 4122 / Wikipedia Example UUID"
+    security_uuid_doc_wikipedia_openapi "Wikipedia / OpenAPI Example UUID"
+    security_uuid_doc_rfc4122_example "RFC 4122 §4.4 Example UUIDv4"
+
+    security_uuid_dummy "Security: Low-Entropy or Example UUIDv4"
+    security_uuid_dummy_msg "Detected a predictable, manually typed, or documentation example UUID: {}.
+    Risk: Contains almost zero cryptographic randomness; if used as an API key, session token, or secret ID, attackers can easily guess it (CWE-330).
+    **Standard:** RFC 9562 §5.4 / CWE-330. Generate a true cryptographically random UUIDv4 (CSPRNG) or UUIDv7."
+
+    security_uuid_v7_time "Security: Anomalous Timestamp in UUIDv7"
+    security_uuid_v7_time_msg "UUIDv7 embeds an abnormal creation timestamp: {}.
+    Risk: A zero (1970) or far-future timestamp indicates an uninitialized clock or broken generator, breaking time-based database sorting and TTL logic.
+    **Standard:** RFC 9562 §5.7 (UUIDv7)."
+    
+    security_uuid_hash_based "Security: Deterministic Hash-Based UUID ({})"
+    security_uuid_hash_based_msg "Detected a deterministic name-based identifier generated via {}.
+    Risk: Derived purely from a namespace and name without random entropy — if used as an access token or secret key, it is vulnerable to dictionary/brute-force guessing (especially MD5).
+    **Standard:** RFC 9562 §5.3 & §5.5 (Name-Based UUID). Never use for secrets or sessions; prefer random UUIDv4."
+
+    security_uuid_variant_ncs "NCS Backward Compatibility (0xxx)"
+    security_uuid_variant_com "Microsoft COM/DCOM Legacy (110x)"
+    security_uuid_variant_reserved "Reserved Future Variant (111x)"
+
+    security_uuid_variant "Security: Non-Standard UUID Variant (Non-RFC 9562)"
+    security_uuid_variant_msg "The UUID variant nibble uses a legacy or reserved layout ({}).
+    Risk: Does not conform to RFC 4122 / RFC 9562 (variants 8, 9, A, B) and may break database indexing, serializers, or access control checks.
+    **Standard:** RFC 9562 §4.1 (Variant Field)."
+
+    security_port_zero "Security: Ephemeral Zero Port (0)"
+    security_port_zero_msg "Port 0 instructs the OS to dynamically allocate any available random port.
+    Risk: In static configs and firewall rules, this causes an unpredictable port on every restart or broken routing.
+    **Standard:** IANA Port Number Registry (RFC 6335 §6). Specify a fixed port (e.g. 8080)."
+
+    security_port_privileged "Security: Privileged System Port (< 1024)"
+    security_port_privileged_msg "Port {} belongs to the Well-Known System Ports range (1–1023).
+    Risk: Binding requires root / Administrator privileges (or CAP_NET_BIND_SERVICE); running application processes as root increases blast radius if compromised.
+    **Standard:** RFC 6335 §6 (System Ports). Prefer Registered Ports 1024–49151 (e.g. 8080 or 8443) for user-space services."
+
+    security_port_ephemeral "Security: Ephemeral Dynamic Port (49152–65535)"
+    security_port_ephemeral_msg "Port {} falls within the dynamic range used by the OS for outbound client connections.
+    Risk: Services binding to ephemeral ports risk port collisions ('Address already in use') after restarts.
+    **Standard:** RFC 6335 §6 (Dynamic / Private Ports). Use Registered Ports (1024–49151) for persistent listeners."
+
+    security_port_cleartext "Security: Unencrypted Legacy System Protocol"
+    security_port_cleartext_msg "Port {} is assigned to a legacy cleartext protocol (transmitting credentials and data without encryption) and requires privileged access (< 1024).
+    Risk: Traffic is vulnerable to network sniffing and MITM interception, while binding requires root privileges.
+    **Standard:** OWASP Transport Layer Security / RFC 6335 §6. Prefer encrypted alternatives (SFTP, SSH, HTTPS, IMAPS, LDAPS) on ports >= 1024."
+
+    security_port_dangerous "Security: Sensitive Management or Database Port"
+    security_port_dangerous_msg "Port {} is commonly associated with an internal datastore or remote management service.
+    Risk: Exposing this port on external interfaces (0.0.0.0) without VPN, TLS, or strict authentication frequently leads to data breaches or remote compromise.
+    **Standard:** CWE-284 (Improper Access Control) / CIS Benchmarks. Restrict binding to localhost (127.0.0.1) or firewall allow-lists."
+
+    security_port_teapot "Easter Egg: 418 I'm a teapot (HTCPCP)"
+    security_port_teapot_msg "Attempt to brew coffee on port 418 was rejected by a teapot.
+    Risk: The teapot strictly refuses to brew coffee and returns HTTP 418. The cat is calmly sipping tea.
+    **Standard:** RFC 2324 §2.3.2 (Hyper Text Coffee Pot Control Protocol).
+
+        /\_/\        ( (  🍵✨
+       ( -.- )        ) )
+        >🍵 <       ._____.
+       /  |  \     (_______)"
+
+    security_port_coffee "Easter Egg: Networked Coffee Pot (RFC 2324 HTCPCP)"
+    security_port_coffee_msg "Port 2324 activates remote coffee machine control (BREW and WHEN methods).
+    Risk: Brewing fresh espresso with zero vulnerabilities, just don't forget to send WHEN before the milk overflows.
+    **Standard:** RFC 2324 (Hyper Text Coffee Pot Control Protocol).
+
+        /\_/\      ( (
+       ( ^.^ )      ) )
+        > ☕ <    ._____.
+       /  |  \    |     |]"
+
+    security_port_pigeon "Easter Egg: Carrier Pigeon Routing IPoAC (port {})"
+    security_port_pigeon_msg "Packets on port {} are routed over the air via avian carriers (with QoS support when fed properly).
+    Risk: Brewing coffee, pigeons are flying off accurately with zero attacks, everything is fine — though high latency and hawk interception remain possible.
+    **Standard:** RFC 1149 / RFC 2549 (IP over Avian Carriers with QoS).
+
+        ~(\o>)~ ✉️      ~(\o>)~ 📦
+            ~(\o>)~ ✉️"
+    
+    security_port_evil "Easter Egg: Malicious Traffic Detected — Evil Bit (RFC 3514)"
+    security_port_evil_msg "Port 3514 has the reserved Evil Bit set to 1 in the packet header.
+    Risk: The packets have honestly declared malicious intent. Firewalls must drop them while allowing benign packets (Evil Bit = 0).
+    **Standard:** RFC 3514 (The Security Flag in the IPv4 Header).
+
+        /\_/\   😈 'I am an evil packet, please block me!'
+       ( o_O )  🛡️ [Firewall: understood, dropping]"
+
+    security_port_truths "Easter Egg: The Twelve Networking Truths (RFC 1925)"
+    security_port_truths_msg "Truth #3: With sufficient thrust, pigs fly just fine. However, this is not necessarily a good idea.
+    Risk: Truth #6: It is easier to move a problem around (for example, by moving it to a different problem area) than it is to solve it.
+    **Standard:** RFC 1925 (The Twelve Networking Truths)."
+
+    security_cidr_any "Security: Entire Internet Exposed ({})"
+    security_cidr_any_msg "Subnet '{}' (prefix /0) matches every possible IP address globally.
+    Risk: In firewall allow-lists or trusted proxy configs, this exposes internal services to the public internet or allows IP spoofing.
+    **Standard:** RFC 4632 (Default Route). Restrict to a specific subnet (e.g. 10.0.0.0/8 or 192.168.1.0/24)."
+
+    security_cidr_too_large "Security: Overly Broad Subnet ({})"
+    security_cidr_too_large_msg "Subnet '{}' covers {} IP addresses — an unusually large address range.
+    Risk: An overly broad mask in access rules can unintentionally expose neighboring subnets or millions of external hosts.
+    **Standard:** RFC 4632 (CIDR). Verify the prefix length (typically /24 for IPv4 or /64 for IPv6)."
+
+    security_cidr_link_local "Security: Link-Local Subnet"
+    security_cidr_link_local_msg "Subnet '{}' belongs to the link-local range (APIPA 169.254.0.0/16 or fe80::/10) and cloud provider metadata services.
+    Risk: Allowing this range in proxies or routing rules opens an SSRF attack vector against cloud metadata endpoints (169.254.169.254).
+    **Standard:** RFC 3927 (IPv4 Link-Local) / RFC 4291 §2.5.6 (IPv6 Link-Local)."
+
+    security_cidr_loopback "Security: Loopback Subnet"
+    security_cidr_loopback_msg "Subnet '{}' is reserved strictly for local host loopback interfaces.
+    Risk: Traffic in this range never leaves the host; using it in inter-server ACLs or routing breaks connectivity or weakens localhost checks.
+    **Standard:** RFC 1122 §3.2.1.3. Use '127.0.0.1/32' for a single local loopback host."
+
+    security_cidr_cgnat "Security: Carrier-Grade NAT Subnet"
+    security_cidr_cgnat_msg "Subnet '{}' falls within shared ISP address space (CGNAT 100.64.0.0/10).
+    Risk: Not globally routable on the internet and frequently collides with internal VPN/overlay networks (such as Tailscale).
+    **Standard:** RFC 6598 (IANA-Reserved IPv4 Prefix for Shared Address Space)."
+    
+    security_cidr_host_bits "Security: Non-Zero Host Bits in CIDR"
+    security_cidr_host_bits_msg "Network address '{}' specifies a host IP rather than the subnet base address.
+    Risk: Many firewalls, routers, and strict parsers reject CIDR blocks with non-zero host bits.
+    **Standard:** RFC 4632 §3.1. To represent the subnet, use: {}"
+
+    security_regex_redos "Security: ReDoS Vulnerability (Catastrophic Backtracking)"
+    security_regex_redos_msg "Regular expression contains nested or overlapping quantifiers: '{}'.
+    Risk: Crafted input strings can trigger exponential backtracking and 100% CPU exhaustion (Regular Expression Denial of Service).
+    **Standard:** OWASP ReDoS Guide / CWE-1333. Flatten nested quantifiers or use bounded character classes."
+
+    security_regex_no_anchors "Security: Missing Boundary Anchors ('^' and '$')"
+    security_regex_no_anchors_msg "Regular expression lacks boundary anchors or uses '|' without grouping (use: {}).
+    Risk: Validation will match partial substrings (e.g. allowing payloads before or after the expected pattern).
+    **Standard:** OWASP Input Validation Cheat Sheet. Wrap full-value validation patterns in '^...$'."
+
+    security_regex_greedy "Security: Unbounded Greedy Wildcard ('.*')"
+    security_regex_greedy_msg "Detected unbounded greedy wildcard {} without length limits or character restrictions.
+    Risk: Can consume arbitrarily large inputs or unexpected characters, leading to filter bypasses or performance degradation.
+    **Standard:** OWASP Input Validation / CWE-400. Replace '.*' / '.+' with an explicit character class and upper bound (e.g. '[a-zA-Z0-9_-]{1,64}')."
+
+    security_regex_unescaped_dot "Security: Unescaped Dot '.' in Domain Pattern"
+    security_regex_unescaped_dot_msg "In fragment '{}', the dot '.' is unescaped and matches any single character.
+    Risk: Allows domain allow-list bypasses via lookalike strings (e.g. 'exampleXcom' or 'example-com' matching 'example.com').
+    **Standard:** OWASP Input Validation Cheat Sheet. Escape the dot with a backslash: '{}'."
+
+    security_time_zero "Security: Zero Timestamp (Unix Epoch 0)"
+    security_time_zero_msg "Timestamp 0 corresponds to January 1, 1970 00:00:00 UTC.
+    Risk: Usually indicates an uninitialized default value; in token or certificate expiration checks, this causes immediate expiry or logic bugs.
+    **Standard:** IEEE Std 1003.1 (POSIX Unix Time). Provide a valid current timestamp."
+
+    security_url_scheme_not_allowed "Security: URL Scheme Not in Default Allowlist ({}://)"
+    security_url_scheme_not_allowed_msg "Scheme '{}://' is not in the default allowlist (https, http, ws, wss).
+    Risk: Unusual schemes are frequently used for SSRF, local file access, or protocol smuggling.
+    **Standard:** OWASP SSRF Prevention Cheat Sheet / CWE-918. Add #allow<security.url> only if this scheme is intentional and trusted."
+
+    security_url_dangerous_scheme "Security: Dangerous URI Scheme ({}://)"
+    security_url_dangerous_scheme_msg "Scheme '{}://' is frequently abused in SSRF, local file read (LFI), or protocol smuggling attacks.
+    Risk: Allows attackers to read local files (file://) or send raw commands to internal Redis/Memcached/SMTP services (gopher://, dict://).
+    **Standard:** OWASP SSRF Prevention Cheat Sheet / CWE-918. Restrict URLs strictly to 'https://'."
+
+    security_url_credentials "Security: Embedded Credentials in URL"
+    security_url_credentials_msg "Detected embedded user credentials ('{}@') directly inside the URL.
+    Risk: Credentials in URLs leak into server access logs, browser history, Referer headers, and monitoring traces.
+    **Standard:** RFC 3986 §3.2.1 / CWE-598. Pass secrets via environment variables or Authorization headers instead."
+
+    security_url_cleartext_http "Security: Unencrypted HTTP Endpoint"
+    security_url_cleartext_http_msg "Plaintext 'http://' transmits data without TLS encryption (prefer: {}).
+    Risk: Traffic is vulnerable to eavesdropping and Man-in-the-Middle (MITM) tampering on untrusted networks.
+    **Standard:** OWASP Transport Layer Protection / CWE-319. Use 'https://' for external endpoints."
+
+    security_allow_warning "YTL: #allow"
+    security_allow_warning_msg "Warning! Using the #allow directive disables security checks and may lead to data leaks. If you are an experienced user and understand the risks, you may proceed, however the YTL developers are not responsible for any potential data leaks."
+    security_unknown_rule "YTL: unknown security rule '{}' in #allow directive"
+    security_unknown_rule_msg "Rule '{}' is not recognized. Use security.<category>, security.<category>.all, or a known rule such as security.ipv4.metadata."
+    security_hover_rule_not_found "Security rule not found: {}"
+    security_hover_rule_not_found_msg "No security check is registered for '{}'."
+
+    security_ssrf_oast "Security: Out-of-Band / OAST Callback Domain (SSRF)"
+    security_ssrf_oast_msg "Host '{}' belongs to a known security testing or out-of-band exfiltration service (Burp Collaborator / Interactsh / tunnel).
+    Risk: Leaving callback domains in configs enables blind SSRF data exfiltration or unauthorized external tunneling.
+    **Standard:** OWASP SSRF Prevention Cheat Sheet / CWE-918. Replace with a trusted production domain."
+
+    security_ssrf_obfuscated_ip "Security: Obfuscated IPv4 Address (SSRF Bypass)"
+    security_ssrf_obfuscated_ip_msg "Host '{}' uses non-standard numeric encoding ({}) to represent an IPv4 address.
+    Risk: Attackers use decimal, hex, or octal IP formats to bypass naive SSRF blocklists and reach internal services or cloud metadata (169.254.169.254).
+    **Standard:** RFC 3986 §3.2.2 / CWE-918. Use standard dotted-decimal IPv4 notation or a domain name."
+
+    security_ssrf_wildcard_dns "Security: Wildcard DNS Embedded IP (SSRF Bypass)"
+    security_ssrf_wildcard_dns_msg "Hostname {} embeds a restricted IP address ({}).
+    Risk: Wildcard DNS resolvers translate embedded subdomain octets/hex directly into A/AAAA records, bypassing hostname allow-lists to reach internal networks or cloud IMDS.
+    **Standard:** OWASP SSRF Prevention Cheat Sheet / CWE-918. Use a dedicated domain with static DNS records."
+
+    security_ssrf_internal_host "Security: Internal Infrastructure / Cloud Hostname (SSRF)"
+    security_ssrf_internal_host_msg "Critical internal hostname detected: {}.
+    Risk: Resolving this hostname inside server-side requests exposes cloud instance metadata (IAM credentials, secrets), container host gateways, or internal cluster services.
+    **Standard:** {} / CWE-918. Never allow internal service hostnames in external-facing URLs."
+
+
+    info_anycast_protocol "Info: IANA Anycast Service Address ({})"
+    info_anycast_protocol_msg "Address {} is a globally reachable IANA anycast service address inside 192.0.0.0/24.
+    **Note:** Intended only for PCP (192.0.0.9) or TURN (192.0.0.10) discovery; verify it was specified intentionally.
+    **Standard:** RFC 6890 / RFC 7723 / RFC 8155."
+
+    info_mac_vendor "Info: Hardware Vendor Identified ({})"
+    info_mac_vendor_msg "OUI prefix {} belongs to: {}.
+    **Note:** Useful for verifying physical NICs vs virtualized/container interfaces in network configs.
+    **Standard:** IEEE Registration Authority (MA-L / OUI)."
+
+    info_mac_laa "Info: Locally Administered MAC Address (LAA)"
+    info_mac_laa_msg "The first octet ({}) has the U/L bit set to 1 (second least significant bit).
+    **Note:** This MAC is software-assigned, virtualized, or randomized (e.g., Docker, WSL, or mobile privacy MAC) rather than burned into hardware.
+    **Standard:** IEEE 802 §8.2.2 (Universal/Local Address)."
+
+    info_ip_dns "Info: Public DNS Resolver — {}"
+    info_ip_dns_msg "Address {} belongs to a public DNS resolver: {} — {}.
+    **Note:** Used for external domain name resolution; verify that third-party DNS traffic complies with your network security policy.
+    **Standard:** IANA / BGP Anycast DNS."
+
+    info_ip_private "Info: Private Local IP Address"
+    info_ip_private_msg "Address {} belongs to private address space: {}.
+    **Note:** Intended for internal local networks and VPNs; not globally routable over the public internet without NAT.
+    **Standard:** {}."
+
+    info_ip_loopback "Info: Local Loopback Address"
+    info_ip_loopback_msg "Address {} refers to the host's own local loopback interface — {}.
+    **Note:** Traffic stays entirely within the local machine and cannot be reached externally.
+    **Standard:** RFC 1122 / RFC 4291."
+
+    info_ip_link_local "Info: Link-Local / APIPA Address ({})"
+    info_ip_link_local_msg "Address {} belongs to the non-routable link-local range: {}.
+    **Note:** Automatically assigned without DHCP and commonly used by cloud metadata services; not routable on the public internet.
+    **Standard:** {}."
+
+    info_ip_multicast "Info: Multicast Address ({})"
+    info_ip_multicast_msg "Address {} is reserved for one-to-many multicast group communication: {}.
+    **Note:** Not usable as a regular unicast host address; traffic is delivered to all subscribed group members.
+    **Standard:** {}."
+
+    info_ip_broadcast "Info: Limited Broadcast Address ({})"
+    info_ip_broadcast_msg "Address {} is the limited broadcast destination: {}.
+    **Note:** Frames are flooded to every device in the local segment and do not leave the local network.
+    **Standard:** {}."
+
+    info_ip_imds "Info: Cloud Metadata / Orchestrator Endpoint (IMDS / API)"
+    info_ip_imds_msg "Address {} is a critical internal service endpoint: {}.
+    **Note:** Server-side requests to this address can expose cloud IAM tokens or cluster secrets (SSRF); block it in user-supplied URLs.
+    **Standard:** {} / Cloud IMDSv1/v2 & Kubernetes Service."
+
+    info_ip_rfc1918_a "10.0.0.0/8 (Class A — 16,777,216 addresses)"
+    info_ip_rfc1918_b "172.16.0.0/12 (Class B — 1,048,576 addresses)"
+    info_ip_rfc1918_c "192.168.0.0/16 (Class C — 65,536 addresses)"
+
+    info_ip_cgnat "Info: Shared Address Space / CGNAT (100.64.0.0/10)"
+    info_ip_cgnat_msg "Address {} belongs to shared ISP address space: {}.
+    **Note:** Used between customer networks and carrier-grade NAT (and by overlay VPNs like Tailscale); not globally routable on the public internet.
+    **Standard:** {}."
+
+    info_uuid_v7 "Info: Time-Ordered UUIDv7 (RFC 9562)"
+    info_uuid_v7_msg "Creation timestamp decoded from the 48-bit Unix epoch prefix: {} ({} ms).
+    **Note:** UUIDv7 combines millisecond-precision chronological sorting with 74 bits of random entropy without leaking MAC addresses.
+    **Standard:** RFC 9562 §5.7."
+
+    info_uuid_v4 "Info: Cryptographically Random UUIDv4 (RFC 9562)"
+    info_uuid_v4_msg "Standard version 4 UUID with 122 bits of random entropy and RFC 9562 variant layout.
+    **Note:** Safe against MAC/timestamp leaks and suitable for non-guessable identifiers and tokens when generated via CSPRNG.
+    **Standard:** RFC 9562 §5.4."
+
+    info_uuid_v8 "Info: Custom Vendor-Specific UUIDv8 (RFC 9562)"
+    info_uuid_v8_msg "Version 8 UUID providing 122 bits for custom, application-specific, or experimental layouts.
+    **Note:** Internal bit structure is defined by the vendor rather than IETF; do not assume chronological sorting or cryptographic randomness unless guaranteed by your generator.
+    **Standard:** RFC 9562 §5.8."
+
+    info_url_port_default "{} (default)"
+    info_url_port_none "none"
+
+    info_port_valve_game "Info: Valve Game Server Port (27015)"
+    info_port_valve_game_msg "Primary port for dedicated servers on GoldSrc, Source, and Source 2 (CS 1.6, CS:Source, CS:GO, CS2, L4D / L4D2, TF2, Garry's Mod, Dota 2).
+    **Protocols:** UDP — game traffic and status queries, TCP — RCON.
+    **Standard:** Valve Developer Community (Dedicated Server)."
+
+    info_port_valve_extra "Info: Additional Valve Game Server Port ({})"
+    info_port_valve_extra_msg "Fallback port ({}) for GoldSrc, Source, and Source 2 dedicated servers when 27015 is already occupied.
+    **Note:** Servers cycle through 27014–27019 to find a free port; 27017 is also used by MongoDB, so the database warning is reported separately.
+    **Standard:** Valve Developer Community (Dedicated Server)."
+
+    info_port_sourcetv "Info: SourceTV / HLTV Broadcast Port (27020)"
+    info_port_sourcetv_msg "Default broadcast port for SourceTV, HLTV, GOTV (CS:GO), and CSTV (CS2), set via +tv_port (UDP).
+    **Note:** For private viewing, restrict access with a firewall or tv_password / tv_relaypassword.
+    **Standard:** Valve Developer Community (SourceTV / HLTV)."
+
+    info_port_steam_client "Info: Steam / Source Client Port (27005)"
+    info_port_steam_client_msg "Default client port for Steam and GoldSrc, Source, and Source 2 games, set via +clientport (UDP).
+    **Note:** When multiple PCs share one router, assign distinct ports in 27005–27032 (skipping 27020).
+    **Standard:** Steam Support / Valve Developer Community."
+
+    info_port_steam_dedicated "Info: Steam Dedicated Server Outgoing Port (26900)"
+    info_port_steam_dedicated_msg "Service port used by a dedicated server to talk to Steam infrastructure, set via -sport (UDP).
+    **Note:** Used for the master server, VAC, and Workshop; keep it open for outbound traffic.
+    **Standard:** Valve Developer Community (Dedicated Server)."
+
+    info_url_parsed "Info: Valid URL Endpoint"
+    info_url_parsed_msg "Scheme: {} | Host: {} | Port: {} | Path: {}.
+    **Note:** Transport uses encrypted HTTPS or trusted local loopback without embedded credentials.
+    **Standard:** RFC 3986 (URI Generic Syntax)."
+
+    info_email_valid "Info: Valid Email Address"
+    info_email_valid_msg "Address: {} | Local part: {} | Domain: {}.
+    **Note:** Syntax follows RFC 5321/5322 without quotes, whitespace, or IP literals; mailbox existence and deliverability must be verified separately.
+    **Standard:** RFC 5321 / RFC 5322 (SMTP / Internet Message Format)."
+
+    strict_type_ipv4 "IPv4 address"
+    strict_type_ipv4_port "IPv4 address with mandatory port (ip:port)"
+    strict_type_ipv6 "IPv6 address"
+    strict_type_ipv6_port "IPv6 address with mandatory port ([ipv6]:port)"
+    strict_type_cidr "CIDR subnet"
+    strict_type_cidr_port "CIDR subnet with mandatory port (cidr:port)"
+    strict_type_mac "MAC address"
+    strict_type_uuid "UUID"
+    strict_type_port "TCP/UDP port"
+    strict_type_email "Email address"
+    strict_type_url "URL"
+    strict_type_regex "Regular expression"
+    template_type_string "Text string"
+    template_type_int "Integer number"
+    template_type_float "Floating-point number"
+    template_type_bool "Boolean value (@true/@false)"
+    template_type_range "Numeric range (e.g. 1~10)"
+    template_type_percentage "Percentage value (e.g. 12%)"
+    template_type_vec2 "2D vector (e.g. (1, 2))"
+    template_type_vec3 "3D vector (e.g. (1, 2, 3))"
+
+    completion_example "Example: `{}`"
+    completion_suggest "Suggest"
+    completion_suppress_security_type "Suppress security.{} warnings for the next field or block"
+    completion_choose_security "Choose the security check to suppress"
+    completion_suppress_security "Suppress security warnings for the next field or block"
+    completion_block "Block"
+    completion_block_detail "Block {}"
+    completion_block_doc "**Block** `{}`"
+    completion_template "Template {}"
+    completion_template_detail "Template {}"
+    completion_template_doc "**Template** `{}`"
+    completion_boolean_detail "Boolean constant `{}`"
+    completion_constant_detail "Constant `{}`"
+
+    hover_include_desc "Includes another YTL file at the root level."
+    hover_const_desc "This field is immutable. It cannot be changed in child blocks or Realms."
+    hover_realm_desc "Environment overlay ({}). Overrides fields without duplicating code."
+    hover_field_reference_title "**Field reference** `{}`"
+    hover_type_line "- **Type:** `{}`"
+    hover_value_line "- **Resolved value:** `{}`"
+    hover_declared_line "- **Declared in:** `{}` at `{}:{}`"
+    hover_chain_line "- **Chain:** `{}`"
+    hover_unresolved_title "**Unresolved field reference** `{}`"
+    hover_current_file "current file"
+    reference_untyped "untyped"
+    reference_empty "(empty)"
+    reference_field_title "**Field** `{}.{}`"
+    reference_field_type_line "- Type: `{}`"
+    reference_field_value_line "- Value: `{}`"
+    reference_field_declared_line "- Declared on line {}"
+
+    template_unknown "YTL: unknown template"
+    template_unknown_msg "Template '{}' is not declared in this document."
+    template_arity "Template '{}' expects {} argument(s), got {}"
+    template_arity_msg "Template '{}' takes {} parameter(s)."
+    template_recursion "YTL: cyclic template instantiation"
+    template_recursion_msg "Template expansion cycle: {}."
+    template_duplicate "YTL: duplicate template name"
+    template_duplicate_msg "Template name '{}' is already declared in this document."
+    template_param_type_required "YTL: template parameter type is required (template '{}', parameter '{}')"
+    template_param_type_required_msg "Parameter '{}' of template '{}' has no explicit type. Write an explicit type after '>'."
+    template_unknown_type "YTL: unknown template parameter type '{}' (template '{}', parameter '{}')"
+    template_unknown_type_msg "Use one of the supported template parameter types: {}."
+    template_missing_colon "Missing ':' after Template header"
+    template_missing_colon_msg "Add ':' after the closing ')'."
+    template_empty_body_with_params "YTL: template body cannot be empty (template '{}')"
+    template_empty_body_with_params_msg "Template '{}' declares parameters, but has no body. Add at least one field."
+    template_empty_body "YTL: empty template body (template '{}')"
+    template_empty_body_msg "Template '{}' has no fields, nested blocks or expressions."
+    template_unused_param "YTL: unused template parameter '{}' (template '{}')"
+    template_unused_param_msg "Parameter '{}' of template '{}' is not used anywhere in the template body."
+    template_remove_unused_param_action "Remove unused parameter '{}' from template '{}'"
+    template_type_mismatch "YTL: template argument type mismatch (template '{}', argument {}: expected '{}', got '{}')"
+    template_type_mismatch_msg "Template '{}' expects an argument of type '{}' but received '{}'. Convert the value or update the parameter type in the template declaration."
+    template_no_matching_overload "Template '{}' does not accept {} argument(s)"
+    template_no_matching_overload_msg "Available signatures: {}"
+    template_arg_type_mismatch "Invalid type of argument '{}' in template '{}'"
+    template_arg_type_mismatch_msg "expected '{}', got '{}'. Available signatures: {}"
+
+    template_value_type_mismatch "YTL: value does not match template parameter type '{}'"
+    template_value_type_mismatch_msg "The value '{}' cannot be used where the template parameter type '{}' is required."
+
+    signature_help_prefix "Template {}("
+    signature_help_param_type "**Type:** `{}` — {}"
+    signature_help_untyped "not specified"
+    signature_help_used_fields "**Used in template body fields:**"
+    signature_help_not_used "This parameter is not used in the template body."
+    signature_help_field "- `{}`: `{}`"
+    signature_help_field_same "- `{}`"
+
+    code_action_insert_inherited "Insert all {} inherited fields"
+    code_action_insert_parent "Insert all {} fields from parent"
+    code_action_select_fields_prompt "Select fields to insert..."
+    code_action_select_fields "Select fields"
+
+    log_server_ready "YTL Server {} (Cached CST) is ready"
+    log_scanning_workspace "Scanning workspace: {}"
+    log_diagnostics_header "--- Diagnostics for {} ---"
+    log_line_format "[{}] Line {}: {}"
+
+    block_duplicate_name "YTL: duplicate block name"
+    block_duplicate_name_msg "Block name '{}' is already used in this declaration."
+
+    reference_error_depth "Reference depth exceeds {}."
+    reference_error_block_not_found "Block '{}' not found."
+    reference_error_field_not_found "Field '{}' not found in block '{}'."
+    reference_error_cycle "Reference cycle: {}."
+    reference_error_type_mismatch "Field '{}' expects type '{}' but '{}' resolves to '{}'."
+
+    rename_invalid_name "YTL: invalid name for rename"
+    rename_invalid_name_msg "Name '{}' is not a valid YTL identifier. Use letters, digits, '_' or '-', without spaces, '>', ':', or quotes, and do not use keywords or built-in types."
+    rename_not_renameable "YTL: rename is not available here"
+    rename_not_renameable_msg "Only user-defined names of templates, realms, blocks, fields, and variables can be renamed."
+
+    append_explicit_type "YTL: type is not allowed on an appended field"
+    append_explicit_type_msg "Field '+{}' inherits its type from '{}' automatically. Remove '> {}'."
+    append_field_not_found "YTL: appended field has no declaration"
+    append_field_not_found_msg "Field '{}' is not declared in the current scope, so '+{}' cannot inherit a type."
+    append_field_untyped "YTL: cannot inherit type for appended field"
+    append_field_untyped_msg "Field '{}' has no explicit type after '>', so '+{}' has no type to inherit."
+    append_missing_name "YTL: missing field name after '+'"
+    append_missing_name_msg "Write '+<name> <value>' with the name of an existing field in this scope."
+    remove_field_not_found "YTL: removed field has no declaration"
+    remove_field_not_found_msg "Field '{}' is not declared in the current scope, so '-{}' cannot remove elements."
+    remove_field_not_array "YTL: cannot remove elements from a non-array field"
+    remove_field_not_array_msg "Field '{}' must be an array to use '-{}'."
+    remove_missing_name "YTL: missing field name after '-'"
+    remove_missing_name_msg "Write '-<name> [<values>]' with the name of an existing array field in this scope."
+    remove_would_empty "YTL: removal would leave the array empty"
+    remove_would_empty_msg "Cannot remove all elements from '{}': at least one element must remain."
+    append_legacy_syntax "YTL: removed ':[+...]' syntax"
+    append_legacy_syntax_msg "Inline ':[+...]' syntax is no longer supported. Put each appended value on a separate line as '+<name> <value>'."
+    hover_append_title "**Appending `+{}` to `{}`**"
+    hover_append_type_line "Inherited type: `{}`"
+    hover_append_missing_type "Field `{}` has no explicit type after `>` to inherit."
+    hover_append_not_found "Field `{}` is not declared in the current scope."
+    inlay_append_one "+{} element"
+    inlay_append_few "+{} elements"
+    inlay_append_many "+{} elements"

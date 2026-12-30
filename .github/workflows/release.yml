@@ -1,0 +1,201 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag for archives and GitHub Release (for example v0.5.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.artifact }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            artifact: windows-x64
+            vscode_target: win32-x64
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-musl
+            artifact: linux-x64
+            vscode_target: linux-x64
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+            artifact: macos-x64
+            vscode_target: darwin-x64
+          - os: macos-15
+            target: aarch64-apple-darwin
+            artifact: macos-arm64
+            vscode_target: darwin-arm64
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install extension dependencies
+        run: npm ci
+
+      - name: Install vsce
+        run: npm install --global @vscode/vsce@4.1.1
+
+      - name: Install musl tools
+        if: matrix.target == 'x86_64-unknown-linux-musl'
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+
+      - name: Configure musl linker
+        if: matrix.target == 'x86_64-unknown-linux-musl'
+        shell: bash
+        run: echo "CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER=musl-gcc" >> "$GITHUB_ENV"
+
+      - name: Run Rust tests
+        run: cargo test --workspace --locked
+
+      - name: Build release binaries
+        run: cargo build --release --locked --workspace --target ${{ matrix.target }}
+
+      - name: Smoke test Windows binaries
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          & "target/${{ matrix.target }}/release/ytl.exe" --version
+          & "target/${{ matrix.target }}/release/ytl.exe" format --help | Out-Null
+
+      - name: Smoke test Unix binaries
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          "target/${{ matrix.target }}/release/ytl" --version
+          "target/${{ matrix.target }}/release/ytl" format --help >/dev/null
+
+      - name: Package archive (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $stage = Join-Path $env:RUNNER_TEMP 'stage'
+          $dist = Join-Path $env:RUNNER_TEMP 'dist'
+          if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
+          New-Item -ItemType Directory -Force $stage | Out-Null
+          New-Item -ItemType Directory -Force $dist | Out-Null
+          Copy-Item "target/${{ matrix.target }}/release/ytl.exe" $stage
+          Copy-Item "target/${{ matrix.target }}/release/ytl-lsp.exe" $stage
+          Copy-Item "LICENSE" $stage
+          Copy-Item ".github/release-README.md" (Join-Path $stage 'README.md')
+          Compress-Archive -Path (Join-Path $stage '*') -DestinationPath (Join-Path $dist "ytl-$env:RELEASE_TAG-${{ matrix.artifact }}.zip")
+
+      - name: Package archive (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/stage"
+          dist="$RUNNER_TEMP/dist"
+          rm -rf "$stage"
+          mkdir -p "$stage" "$dist"
+          cp "target/${{ matrix.target }}/release/ytl" "$stage/"
+          cp "target/${{ matrix.target }}/release/ytl-lsp" "$stage/"
+          cp LICENSE "$stage/"
+          cp .github/release-README.md "$stage/README.md"
+          chmod +x "$stage/ytl" "$stage/ytl-lsp"
+          tar -C "$stage" -czf "$dist/ytl-$RELEASE_TAG-${{ matrix.artifact }}.tar.gz" README.md LICENSE ytl ytl-lsp
+
+      - name: Build VSIX (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dist = Join-Path $env:RUNNER_TEMP 'dist'
+          New-Item -ItemType Directory -Force $dist | Out-Null
+          if (Test-Path bin) { Remove-Item bin -Recurse -Force }
+          New-Item -ItemType Directory -Force bin | Out-Null
+          Copy-Item "target/${{ matrix.target }}/release/ytl.exe" bin/ytl.exe
+          Copy-Item "target/${{ matrix.target }}/release/ytl-lsp.exe" bin/ytl-lsp.exe
+          $vsix = Join-Path $dist "ytl-$env:RELEASE_TAG-${{ matrix.artifact }}.vsix"
+          vsce package --target ${{ matrix.vscode_target }} --out $vsix
+
+      - name: Build VSIX (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          dist="$RUNNER_TEMP/dist"
+          mkdir -p "$dist"
+          rm -rf bin
+          mkdir -p bin
+          cp "target/${{ matrix.target }}/release/ytl" bin/ytl
+          cp "target/${{ matrix.target }}/release/ytl-lsp" bin/ytl-lsp
+          chmod +x bin/ytl bin/ytl-lsp
+          vsce package --target ${{ matrix.vscode_target }} --out "$dist/ytl-$RELEASE_TAG-${{ matrix.artifact }}.vsix"
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.artifact }}
+          path: ${{ runner.temp }}/dist/*
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd release-assets
+          sha256sum *.zip *.tar.gz *.vsix | sort -k2 > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Create or update GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" release-assets/* --clobber
+          else
+            gh release create "$RELEASE_TAG" release-assets/* --title "YTL $RELEASE_TAG" --generate-notes --target "$GITHUB_SHA"
+          fi

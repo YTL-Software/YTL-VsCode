@@ -1,0 +1,326 @@
+# ============================================================================
+# YTL security + metadata decoder stress fixture.
+# Every typed value below uses the mandatory `>` operator.
+# Untyped lookalike values are ordinary strings/identifiers on purpose.
+# This file is expected to produce WARNINGS, but no ERROR diagnostics.
+# ============================================================================
+
+AllStrictTypes:
+    ipv4_public > ipv4 1.1.1.1
+    ipv4_private > ipv4 10.20.30.40
+    ipv4_loopback > ipv4 127.1.2.3
+    ipv4_link_local > ipv4 169.254.1.1
+    ipv4_metadata > ipv4 169.254.169.254
+    ipv4_multicast > ipv4 224.0.0.251
+    ipv4_broadcast > ipv4 255.255.255.255
+    ipv6_public > ipv6 2606:4700:4700::1111
+    ipv6_ula > ipv6 fd00::1
+    ipv6_link_local > ipv6 fe80::1
+    ipv6_metadata > ipv6 fd00:ec2::254
+    ipv6_multicast > ipv6 ff02::1
+    cidr_private > cidr 10.0.0.0/8
+    cidr_public > cidr 1.1.1.0/24
+    cidr_any > cidr 0.0.0.0/0
+    cidr_metadata > cidr 169.254.169.0/24
+    cidr_v6_doc > cidr 2001:db8::/32
+    mac_vendor_vmware > mac 00:0C:29:AA:BB:CC
+    mac_vendor_raspberry > mac B8:27:EB:11:22:33
+    mac_broadcast > mac ff:ff:ff:ff:ff:ff
+    mac_multicast > mac 01:00:5E:00:00:01
+    uuid_v1 > uuid f47ac10b-58cc-11d4-a716-446655440000
+    uuid_v3 > uuid f47ac10b-58cc-3372-a567-0e02b2c3d479
+    uuid_v4 > uuid 9f1c2d3e-4a5b-4c6d-8e7f-0123456789ab
+    uuid_v5 > uuid f47ac10b-58cc-5372-a567-0e02b2c3d479
+    uuid_v7 > uuid 018f6e2c-1a2b-7c3d-8e4f-5a6b7c8d9e0f
+    port_ssh > port 22
+    port_http > port 80
+    port_redis > port 6379
+    port_docker > port 2375
+    port_teapot > port 418
+    port_ephemeral > port 49152
+    url_public > url https://example.com/api/v1/items
+    url_metadata > url http://169.254.169.254/latest/meta-data/
+    url_internal > url https://metadata.google.internal/computeMetadata/v1/
+    url_oast > url https://demo.burpcollaborator.net/callback
+    url_wildcard > url https://127.0.0.1.nip.io/admin
+    url_credentials > url https://user:secret@example.com/private
+    url_redis > url https://cache.example.com:6379/
+    url_http_public > url http://example.com/plain
+    regex_clean > regex y'^[a-z0-9_-]{1,64}$'
+    regex_unicode > regex y'^\p{L}+$'
+    regex_redos > regex y'(a+)+$'
+    regex_greedy > regex y'^.*$'
+    regex_alternative > regex y'^admin|user$'
+    regex_dot > regex y'^https?://example.com$'
+    contact > email security@example.com
+
+Ipv4MetadataAndReserved:
+    unspecified > ipv4 0.0.0.0
+    this_network > ipv4 0.1.2.3
+    loopback_start > ipv4 127.0.0.0
+    loopback_end > ipv4 127.255.255.255
+    cloud_metadata > ipv4 169.254.169.254
+    cloud_metadata_alias > ipv4 100.100.100.200
+    link_local > ipv4 169.254.10.20
+    ietf_protocol > ipv4 192.0.0.8
+    test_net_one > ipv4 192.0.2.44
+    benchmark > ipv4 198.18.7.7
+    test_net_two > ipv4 198.51.100.9
+    test_net_three > ipv4 203.0.113.77
+    six_to_four_relay > ipv4 192.88.99.1
+    shared_cgnat > ipv4 100.64.1.1
+    multicast_low > ipv4 224.0.0.1
+    multicast_high > ipv4 239.255.255.250
+    class_e > ipv4 240.0.0.1
+    limited_broadcast > ipv4 255.255.255.255
+    public_cloudflare > ipv4 1.1.1.1
+    public_google > ipv4 8.8.8.8
+    private_ten > ipv4 10.10.10.10
+    private_172 > ipv4 172.16.5.4
+    private_192 > ipv4 192.168.100.200
+
+    ipv4_pool > ipv4 [
+        192.0.2.1,
+        198.51.100.2,
+        203.0.113.3,
+        169.254.169.254
+    ]
+
+Ipv6MetadataAndReserved:
+    unspecified > ipv6 ::
+    loopback > ipv6 ::1
+    unique_local > ipv6 fd12:3456:789a::1
+    aws_metadata > ipv6 fd00:ec2::254
+    documentation > ipv6 2001:db8::1
+    link_local > ipv6 fe80::abcd
+    multicast > ipv6 ff02::1
+    ipv4_mapped_metadata > ipv6 ::ffff:169.254.169.254
+    ipv4_mapped_private > ipv6 ::ffff:10.1.2.3
+    six_to_four_metadata > ipv6 2002:a9fe:a9fe::1
+    teredo_metadata > ipv6 2001:0:0:0:0:0:5601:5601
+    site_local > ipv6 fec0::1
+    discard_only > ipv6 100::1
+    benchmark > ipv6 2001:2::1
+    nat64_metadata > ipv6 64:ff9b::a9fe:a9fe
+    eui64_vendor > ipv6 2a00:1450:4001:081b:0211:22ff:fe33:4455
+    public_cloudflare > ipv6 2606:4700:4700::1111
+    public_google > ipv6 2001:4860:4860::8888
+
+    ipv6_pool > ipv6 [
+        2001:db8::10,
+        fd00::20,
+        fe80::30,
+        2606:4700:4700::1111
+    ]
+
+CidrMetadataAndWideRanges:
+    any_v4 > cidr 0.0.0.0/0
+    huge_v4 > cidr 1.1.1.1/1
+    private_v4 > cidr 10.0.0.0/8
+    public_v4 > cidr 1.1.1.0/24
+    link_local_v4 > cidr 169.254.0.0/16
+    loopback_v4 > cidr 127.0.0.0/8
+    cgnat_v4 > cidr 100.64.0.0/10
+    metadata_v4 > cidr 169.254.169.0/24
+    host_bits_v4 > cidr 192.168.1.42/24
+    any_v6 > cidr ::/0
+    official_v6 > cidr 2000::/3
+    metadata_v6 > cidr fd00:ec2::/64
+    link_local_v6 > cidr fe80::/10
+    documentation_v6 > cidr 2001:db8::/32
+    host_bits_v6 > cidr 2001:db8::1/64
+    nat64_host > cidr 64:ff9b::a9fe:a9fe/128
+
+    cidr_pool > cidr [
+        0.0.0.0/0,
+        10.0.0.0/8,
+        169.254.169.0/24,
+        192.168.1.42/24
+    ]
+
+MacAndUuidMetadata:
+    zero > mac 00:00:00:00:00:00
+    broadcast > mac FF:FF:FF:FF:FF:FF
+    spanning_tree > mac 01:80:C2:00:00:00
+    lacp > mac 01:80:C2:00:00:02
+    lldp > mac 01:80:C2:00:00:0E
+    vrrp > mac 00:00:5E:00:01:10
+    hsrp > mac 00:00:0C:07:AC:01
+    dummy_dead > mac DE:AD:BE:EF:00:01
+    dummy_sequence > mac 12:34:56:78:90:AB
+    loopback_interface > mac 02:00:4C:4F:4F:50
+    ipv4_multicast > mac 01:00:5E:00:00:01
+    ipv6_multicast > mac 33:33:00:00:00:01
+    vmware > mac 00:0C:29:11:22:33
+    raspberry > mac B8:27:EB:44:55:66
+    cisco > mac 00:1A:2B:77:88:99
+    apple > mac F0:18:98:AA:BB:CC
+    nil > uuid 00000000-0000-0000-0000-000000000000
+    max > uuid ffffffff-ffff-ffff-ffff-ffffffffffff
+    v1_known > uuid f47ac10b-58cc-11d4-a716-446655440000
+    v1_random_node > uuid f47ac10b-58cc-11d4-b716-446655440000
+    v3_md5 > uuid f47ac10b-58cc-3372-a567-0e02b2c3d479
+    v4_random > uuid 9f1c2d3e-4a5b-4c6d-8e7f-0123456789ab
+    v4_dummy > uuid 550e8400-e29b-41d4-a716-446655440000
+    v5_sha1 > uuid f47ac10b-58cc-5372-a567-0e02b2c3d479
+    v7_past > uuid 018f6e2c-1a2b-7c3d-8e4f-5a6b7c8d9e0f
+    v7_future > uuid ffffffff-ffff-7fff-8fff-ffffffffffff
+
+    mac_rack > mac [
+        00:0C:29:01:02:03,
+        00:1A:2B:04:05:06,
+        01:00:5E:00:00:05
+    ]
+
+    uuid_pool > uuid [
+        018f6e2c-1a2b-7c3d-8e4f-5a6b7c8d9e0f,
+        9f1c2d3e-4a5b-4c6d-8e7f-0123456789ab,
+        00000000-0000-0000-0000-000000000000
+    ]
+
+UrlPortRegexVectors:
+    localhost_http > url http://localhost:8080/admin
+    metadata_aws > url http://169.254.169.254/latest/meta-data/iam/
+    metadata_gcp > url http://metadata.google.internal/computeMetadata/v1/
+    metadata_azure > url http://169.254.169.254/metadata/instance?api-version=2021-02-01
+    wildcard_nip > url https://10.0.0.1.nip.io/
+    wildcard_sslip > url https://127.0.0.1.sslip.io/
+    oast_burp > url https://abc.burpcollaborator.net/x
+    oast_interact > url https://oast.example.net/ping
+    credentials > url https://admin:password@example.com/
+    dangerous_port > url https://example.com:11211/
+    docker_api > url http://127.0.0.1:2375/containers/json
+    cleartext_http > url http://example.com/login
+    safe_https > url https://example.com/login
+    ws_socket > url wss://example.com/socket
+
+    port_pool > port [
+        0,
+        22,
+        80,
+        443,
+        3389,
+        6379,
+        9200,
+        11211,
+        27017,
+        49152,
+        65535
+    ]
+
+    regex_pool > regex [
+        y'^[a-z0-9_-]{1,64}$',
+        y'^\p{L}+$',
+        y'^[A-Z][A-Za-z0-9]{7,31}$',
+        y'^(?:[A-Z]{2,4}-\d{3,6})$'
+    ]
+
+ArraysAndReferences:
+    mirror_private > ipv4 *Ipv4MetadataAndReserved.private_192
+    mirror_metadata > ipv4 *Ipv4MetadataAndReserved.cloud_metadata
+    mirror_cidr > cidr *CidrMetadataAndWideRanges.metadata_v4
+    mirror_uuid > uuid *MacAndUuidMetadata.v4_random
+    mirror_mac > mac *MacAndUuidMetadata.vmware
+    mirror_port > port *AllStrictTypes.port_ssh
+    inherited_metadata *Ipv4MetadataAndReserved.cloud_metadata
+    inherited_cidr *CidrMetadataAndWideRanges.any_v4
+    inherited_uuid *MacAndUuidMetadata.nil
+    inherited_mac *MacAndUuidMetadata.broadcast
+    inherited_regex *AllStrictTypes.regex_clean
+
+    nested_reference_block:
+        deep_field > port 22
+        deep_alias > port *ArraysAndReferences.nested_reference_block.deep_field
+
+UntypedLookalikesMustStayPlain:
+    plain_ipv4 169.254.169.254
+    plain_ipv6 fd00:ec2::254
+    plain_cidr 0.0.0.0/0
+    plain_uuid f47ac10b-58cc-11d4-a716-446655440000
+    plain_mac ff:ff:ff:ff:ff:ff
+    plain_port 22
+    plain_url http://169.254.169.254/latest/meta-data/
+    plain_url_internal http://metadata.google.internal/
+    plain_regex y'(a+)+$'
+    plain_regex_greedy y'^.*$'
+    plain_quoted_ip "169.254.169.254"
+    plain_quoted_cidr "0.0.0.0/0"
+    plain_quoted_uuid "f47ac10b-58cc-11d4-a716-446655440000"
+    plain_range 1~65535
+    plain_percent 99%
+    plain_vector (10, 5, 2)
+    plain_number 42
+    plain_negative -17
+    plain_float 3.14159
+    plain_boolean @true
+    plain_string hello-world
+    plain_callsign GameNode_1
+    plain_dotted reference.path.value
+    plain_spaced "ordinary text with spaces"
+    plain_backslash "C:\\Program Files\\YTL\\config.ytl"
+    plain_emoji "🔥 war room"
+    plain_cyrillic "обычная строка"
+    plain_empty ""
+
+ProtocolMetadataMatrix:
+    mac_stp > mac 01:80:C2:00:00:00
+    mac_lacp > mac 01:80:C2:00:00:02
+    mac_vrrp > mac 00:00:5E:00:01:64
+    mac_hsrp > mac 00:00:0C:07:AC:0A
+    mac_dummy > mac DE:AD:BE:EF:12:34
+    mac_multicast > mac 33:33:00:00:00:02
+    mac_vendor_vmware > mac 00:50:56:AB:CD:EF
+    mac_vendor_qemu > mac 52:54:00:12:34:56
+    uuid_v1_loopback > uuid f47ac10b-58cc-11d4-a716-446655440001
+    uuid_v3_dns > uuid 6fa459ea-ee8a-3ca4-894e-db77e160355e
+    uuid_v4_private > uuid 2f1c3d4e-5a6b-4c7d-9e8f-001122334455
+    uuid_v5_url > uuid 886313e1-3b8a-5372-9b90-0c9aee199e5d
+    uuid_v7_recent > uuid 0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b
+    port_telnet > port 23
+    port_smb > port 445
+    port_rdp > port 3389
+    port_vnc > port 5900
+    port_elastic > port 9200
+    port_mongo > port 27017
+    port_coffee > port 2324
+    port_pigeon > port 1149
+    port_evil > port 3514
+    port_truths > port 1925
+    port_zero > port 0
+    port_max > port 65535
+    cidr_host_bits > cidr 10.1.2.3/8
+    cidr_v6_host_bits > cidr 2a00:1450::1/32
+    cidr_metadata_v6 > cidr fd00:ec2::254/128
+    cidr_nat64 > cidr 64:ff9b::a9fe:a9fe/128
+    url_metadata_alias > url http://100.100.100.200/latest/meta-data/
+    url_internal_docker > url http://host.docker.internal:2375/
+    url_internal_kubernetes > url https://kubernetes.default.svc/
+    url_oast_interactsh > url https://abc123.oast.fun/ping
+    url_cleartext > url http://api.example.com/v1/health
+    regex_redos_group > regex y'^(\w+\s?)*$'
+    regex_redos_alt > regex y'^(\w|\d)+$'
+    regex_unescaped_dot > regex y'^www.example.com$'
+    regex_anchors > regex y'^[A-Z]{2}[0-9]{4}$'
+
+BaseValuesAndNesting:
+    scalar_int 1337
+    scalar_float 13.37
+    scalar_bool_true @true
+    scalar_bool_false @false
+    scalar_range 13~30
+    scalar_percent 25%
+    scalar_vector (10, 5, 2)
+    scalar_rgba (255, 0, 0, 255)
+    scalar_list (1, 2, 3)
+    scalar_env $DB_HOST
+    scalar_path C:\YTL\config.ytl
+
+    level_one:
+        level_two:
+            level_three:
+                level_four:
+                    level_five:
+                        inner_ip > ipv4 169.254.169.254
+                        inner_mac > mac ff:ff:ff:ff:ff:ff
+                        inner_plain 169.254.169.254
+                        inner_text "deep unicode 🔥 и кириллица"

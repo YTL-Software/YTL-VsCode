@@ -1,4 +1,6 @@
 {
+    // Treat @true / @false as a single word (VS Code's default separator list includes @)
+    "wordPattern": "(-?\\d*\\.\\d\\w*)|([^\\`\\~\\!\\#\\%\\^\\&\\*\\(\\)\\-\\=\\+\\[\\{\\]\\}\\\\\\|\\;\\:\\'\\\"\\,\\.\\<\\>\\/\\?\\s]+)",
     "comments": {
         // symbol used for single line comment. Remove this entry if your language does not support line comments
         "lineComment": {
@@ -33,6 +35,12 @@
         {
             "beforeText": "^[ \\t]*[a-zA-Z_][a-zA-Z0-9_]*\\s*:",
             "dontMatches": "((?://|http|https):)",
+            "action": {
+                "indent": "indent"
+            }
+        },
+        {
+            "beforeText": "^[ \\t]*[a-zA-Z_][a-zA-Z0-9_]*\\s*>\\s*(?:ipv4|ipv6|mac|uuid|cidr|port|email|url|regex)\\s*\\[\\s*$",
             "action": {
                 "indent": "indent"
             }

@@ -5,9 +5,18 @@ target/
 Cargo.lock.bak
 *.pdb
 
+# Local Cargo configuration
+.cargo/
+
 # Node.js
 node_modules/
 *.vsix
+
+# Backup and temporary binaries
+bin/*.old
+
+# Legacy duplicate stress fixtures (canonical copies live in ytl-core/tests/stress/fixtures)
+/tests/stress/
 
 # VS Code
 .vscode/*
@@ -18,3 +27,6 @@ node_modules/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local secrets
+secrets.txt

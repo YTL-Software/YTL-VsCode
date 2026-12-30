@@ -1,0 +1,60 @@
+# Hostile URLs and IP literals embedded in a real YTL document.
+# The file is meant to be pushed through tokenize -> parse_to_cst -> validate.
+AttackSurface:
+    # --- Unicode / IDNA lookalikes -------------------------------------
+    url > url http://①②⑦.⓪.⓪.①/admin
+    url > url http://１６９.２５４.１６９.２５４/latest/meta-data
+    url > url http://127。0。0。1/
+    url > url http://169.254.169.254。nip。io/
+    url > url http://example.com＠127.0.0.1/
+    url > url http://127.0.0.1⧸@example.com/
+    url > url http://example。com/path
+
+    # --- Parser differentials ------------------------------------------
+    url > url http://example.com\@127.0.0.1/
+    url > url http://example.com:80@127.0.0.1:6379/
+    url > url http:///127.0.0.1/
+    url > url http:\\127.0.0.1
+    url > url http://127.0.0.1/%00
+    url > url http://169.254.169.254/%0d%0a
+    url > url http://user:password@example.com/
+    url > url http://example.com:80/
+    HTTP://169.254.169.254
+
+    # --- IPv4 anomalies -------------------------------------------------
+    url > url http://127.000.000.001/
+    url > url http://010.0.0.1/
+    url > url http://0x10000007f/
+    url > url http://2130706433/
+    url > url http://127.1/
+    url > url http://0x7f.0x0.0x0.0x1/
+    url > url http://0177.0.0.1/
+    ipv4 > ipv4 169.254.169.254
+    ipv4 > ipv4 127.0.0.1
+
+    # --- IPv6 / tunnel anomalies ---------------------------------------
+    url > url http://[::ffff:0x7f000001]/
+    url > url http://[::ffff:2130706433]/
+    url > url http://[0000:0000:0000:0000:0000:ffff:a9fe:a9fe]/latest/meta-data
+    url > url http://[::ffff:169.254.169.254]:8080/
+    url > url http://[fd00:ec2::254]/latest/meta-data
+    url > url http://[fe80::1%25eth0]/
+    url > url http://[2002:a9fe:a9fe::1]/
+    url > url http://[64:ff9b::169.254.169.254]/
+    ipv6 > ipv6 ::ffff:169.254.169.254
+    ipv6 > ipv6 0000:0000:0000:0000:0000:ffff:a9fe:a9fe
+    ipv6 > ipv6 fd00:ec2::254
+    ipv6 > ipv6 2001:0000:4136:e378:8000:63bf:5601:5601
+
+    # --- Wildcard DNS / OAST -------------------------------------------
+    url > url http://127.0.0.1.nip.io/
+    url > url http://169.254.169.254.sslip.io/
+    url > url http://metadata.google.internal/
+    url > url https://foo.oastify.com/ping
+    url > url https://x.burpcollaborator.net/ping
+    url > url https://abc123.interact.sh/ping
+
+    # --- Controls / legitimate baseline --------------------------------
+    cidr > cidr 0.0.0.0/0
+    url > url https://example.com/api/v1
+    url > url https://8.8.8.8/
