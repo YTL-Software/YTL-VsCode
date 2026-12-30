@@ -166,7 +166,9 @@ fn ssrf_payload_fixture_survives_full_pipeline_and_is_flagged() {
 #[test]
 fn malformed_fixture_reports_diagnostics_and_preserves_bytes() {
     let locale = load_locale("en");
-    let text = fixture("malformed_stress.ytl");
+    let text = fixture("malformed_stress.ytl")
+        .replace("\r\n", "\n")
+        .replacen('\n', "\r\n", 3);
 
     assert!(
         text.starts_with('\u{FEFF}'),

@@ -68,8 +68,8 @@ fn formats_full_document_and_preserves_resolved_values() {
 
 #[test]
 fn formats_valid_complex_fixture_idempotently() {
-    let source = include_str!("stress/fixtures/valid_complex.ytl");
-    let formatted = format_source(source).unwrap();
+    let source = include_str!("stress/fixtures/valid_complex.ytl").replace("\r\n", "\n");
+    let formatted = format_source(&source).unwrap();
     assert_eq!(format_source(&formatted).unwrap(), formatted);
     assert!(formatted.contains("Server{NetworkNode, Metrics}:\n"));
     assert!(formatted.contains("    Const MaxPlayers 64\n"));
