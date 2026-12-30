@@ -34,7 +34,7 @@ jobs:
             target: x86_64-apple-darwin
             artifact: macos-x64
             vscode_target: darwin-x64
-          - os: macos-26
+          - os: macos-15-intel
             target: aarch64-apple-darwin
             artifact: macos-arm64
             vscode_target: darwin-arm64
@@ -93,8 +93,13 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: |
-          "target/${{ matrix.target }}/release/ytl" --version
-          "target/${{ matrix.target }}/release/ytl" format --help >/dev/null
+          if [ "${{ matrix.target }}" = "aarch64-apple-darwin" ]; then
+            file "target/${{ matrix.target }}/release/ytl" | grep -q arm64
+            file "target/${{ matrix.target }}/release/ytl-lsp" | grep -q arm64
+          else
+            "target/${{ matrix.target }}/release/ytl" --version
+            "target/${{ matrix.target }}/release/ytl" format --help >/dev/null
+          fi
 
       - name: Package archive (Windows)
         if: runner.os == 'Windows'
