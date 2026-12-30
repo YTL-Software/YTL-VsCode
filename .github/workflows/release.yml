@@ -199,3 +199,35 @@ jobs:
           else
             gh release create "$RELEASE_TAG" release-assets/* --title "YTL $RELEASE_TAG" --generate-notes --target "$GITHUB_SHA"
           fi
+
+  publish-marketplace:
+    name: Publish VS Code Marketplace
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Publish platform-specific VSIX packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          packages=(release-assets/*.vsix)
+          if [ "${#packages[@]}" -ne 4 ]; then
+            echo "Expected 4 VSIX packages, found ${#packages[@]}" >&2
+            exit 1
+          fi
+          npx --yes @vscode/vsce@4.1.1 publish --oidc --skip-duplicate --packagePath "${packages[@]}"
