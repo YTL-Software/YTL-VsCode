@@ -194,11 +194,14 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" release-assets/* --clobber
-          else
-            gh release create "$RELEASE_TAG" release-assets/* --title "YTL $RELEASE_TAG" --generate-notes --target "$GITHUB_SHA"
+          existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq ".[] | select(.tag_name == \"$RELEASE_TAG\") | .id")
+          if [ -n "$existing" ]; then
+            for id in $existing; do
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
+            done
           fi
+          gh release create "$RELEASE_TAG" release-assets/* --title "YTL $RELEASE_TAG" --generate-notes --target "$GITHUB_SHA"
 
   publish-marketplace:
     name: Publish VS Code Marketplace
