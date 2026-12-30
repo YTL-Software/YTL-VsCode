@@ -34,7 +34,7 @@ jobs:
             target: x86_64-apple-darwin
             artifact: macos-x64
             vscode_target: darwin-x64
-          - os: macos-15
+          - os: macos-26
             target: aarch64-apple-darwin
             artifact: macos-arm64
             vscode_target: darwin-arm64
